@@ -1,0 +1,251 @@
+{
+ "incident": "test-15",
+ "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+ "tickets": [
+  {
+   "title": "shop-api v2.14.0 deploy crashes on missing pricing_v3 module, breaking checkout",
+   "severity": "P1",
+   "services": [
+    "shop-api"
+   ],
+   "start_time": "2026-11-28T13:36:00Z",
+   "alerts": [
+    "433ead8e1f1a21c0",
+    "ee7c959918329206"
+   ],
+   "cause": "bad_deploy_or_config_change",
+   "cause_summary": "Deploy of shop-api v2.14.0 introduced a reference to a missing pricing_v3 module, crashing the service and refusing checkout/cart/orders requests.",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "logs/systemd.log",
+     "line": "Nov 28 13:36:05 api-1 shop-api[7100]: ModuleNotFoundError: No module named 'pricing_v3'"
+    },
+    {
+     "file": "logs/systemd.log",
+     "line": "Nov 28 13:36:05 api-1 systemd[1]: shop-api.service: Main process exited, code=exited, status=1/FAILURE"
+    },
+    {
+     "file": "logs/nginx-error.log",
+     "line": "2026/11/28 13:36:01 [error] 902#902: *8000 connect() failed (111: Connection refused) while reading response header from upstream, client: 10.0.3.23, server: shop.example.test, request: \"GET /api/checkout HTTP/1.1\", upstream: \"http://10.0.2.5:8000/api/checkout\", host: \"shop.example.test\""
+    }
+   ],
+   "next_steps": [
+    "Roll back shop-api to v2.13.2 immediately to restore checkout/cart/orders.",
+    "Verify the pricing_v3 module exists or fix the import before redeploying v2.14.0.",
+    "Monitor shop-api restarts and 5xx rate after rollback."
+   ]
+  }
+ ],
+ "trace": [
+  {
+   "tool": "search_logs",
+   "args": {
+    "query": "shop-api|api-1|5xx|connection refused|timeout|fatal|error"
+   },
+   "result": {
+    "matches": [
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/28 13:36:01 [error] 902#902: *8000 connect() failed (111: Connection refused) while reading response header from upstream, client: 10.0.3.23, server: shop.example.test, request: \"GET /api/checkout HTTP/1.1\", upstream: \"http://10.0.2.5:8000/api/checkout\", host: \"shop.example.test\""
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/28 13:37:11 [error] 902#902: *8003 connect() failed (111: Connection refused) while reading response header from upstream, client: 10.0.3.11, server: shop.example.test, request: \"GET /api/cart HTTP/1.1\", upstream: \"http://10.0.2.5:8000/api/cart\", host: \"shop.example.test\""
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/28 13:37:56 [error] 902#902: *8006 connect() failed (111: Connection refused) while reading response header from upstream, client: 10.0.3.72, server: shop.example.test, request: \"GET /api/checkout HTTP/1.1\", upstream: \"http://10.0.2.5:8000/api/checkout\", host: \"shop.example.test\""
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/28 13:38:44 [error] 902#902: *8009 connect() failed (111: Connection refused) while reading response header from upstream, client: 10.0.3.82, server: shop.example.test, request: \"GET /api/cart HTTP/1.1\", upstream: \"http://10.0.2.5:8000/api/cart\", host: \"shop.example.test\""
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/28 13:39:36 [error] 902#902: *8012 connect() failed (111: Connection refused) while reading response header from upstream, client: 10.0.3.90, server: shop.example.test, request: \"GET /api/cart HTTP/1.1\", upstream: \"http://10.0.2.5:8000/api/cart\", host: \"shop.example.test\""
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/28 13:40:36 [error] 902#902: *8015 connect() failed (111: Connection refused) while reading response header from upstream, client: 10.0.3.28, server: shop.example.test, request: \"GET /api/orders HTTP/1.1\", upstream: \"http://10.0.2.5:8000/api/orders\", host: \"shop.example.test\""
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 28 13:33:20 api-1 systemd[1]: Started shop-api.service - Shop API (v2.14.0)."
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 28 13:36:05 api-1 shop-api[7100]: ModuleNotFoundError: No module named 'pricing_v3'"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 28 13:36:05 api-1 systemd[1]: shop-api.service: Main process exited, code=exited, status=1/FAILURE"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 28 13:36:05 api-1 systemd[1]: shop-api.service: Scheduled restart job, restart counter is at 1."
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 28 13:36:50 api-1 shop-api[7101]: ModuleNotFoundError: No module named 'pricing_v3'"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 28 13:36:50 api-1 systemd[1]: shop-api.service: Main process exited, code=exited, status=1/FAILURE"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 28 13:36:50 api-1 systemd[1]: shop-api.service: Scheduled restart job, restart counter is at 2."
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 28 13:37:35 api-1 shop-api[7102]: ModuleNotFoundError: No module named 'pricing_v3'"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 28 13:37:35 api-1 systemd[1]: shop-api.service: Main process exited, code=exited, status=1/FAILURE"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 28 13:37:35 api-1 systemd[1]: shop-api.service: Scheduled restart job, restart counter is at 3."
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 28 13:38:20 api-1 shop-api[7103]: ModuleNotFoundError: No module named 'pricing_v3'"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 28 13:38:20 api-1 systemd[1]: shop-api.service: Main process exited, code=exited, status=1/FAILURE"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 28 13:38:20 api-1 systemd[1]: shop-api.service: Scheduled restart job, restart counter is at 4."
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 28 13:39:05 api-1 shop-api[7104]: ModuleNotFoundError: No module named 'pricing_v3'"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 28 13:39:05 api-1 systemd[1]: shop-api.service: Main process exited, code=exited, status=1/FAILURE"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 28 13:39:05 api-1 systemd[1]: shop-api.service: Scheduled restart job, restart counter is at 5."
+     }
+    ],
+    "total_matches": 22,
+    "files": [
+     "logs/nginx-access.log",
+     "logs/nginx-error.log",
+     "logs/postgresql.log",
+     "logs/systemd.log"
+    ]
+   }
+  },
+  {
+   "tool": "recent_changes",
+   "args": {
+    "service": "shop-api"
+   },
+   "result": {
+    "changes": [
+     {
+      "time": "2026-11-28T13:33:00Z",
+      "type": "deploy",
+      "service": "shop-api",
+      "description": "Deploy shop-api v2.14.0 (was v2.13.2): new pricing module, ORDERS_SCHEMA=v3",
+      "author": "pipeline"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "submit_ticket",
+   "args": {
+    "title": "shop-api v2.14.0 deploy crashes on missing pricing_v3 module, breaking checkout",
+    "severity": "P1",
+    "services": [
+     "shop-api"
+    ],
+    "start_time": "2026-11-28T13:36:00Z",
+    "alerts": [
+     "433ead8e1f1a21c0",
+     "ee7c959918329206"
+    ],
+    "cause": "bad_deploy_or_config_change",
+    "cause_summary": "Deploy of shop-api v2.14.0 introduced a reference to a missing pricing_v3 module, crashing the service and refusing checkout/cart/orders requests.",
+    "confidence": 0.95,
+    "evidence": [
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 28 13:36:05 api-1 shop-api[7100]: ModuleNotFoundError: No module named 'pricing_v3'"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 28 13:36:05 api-1 systemd[1]: shop-api.service: Main process exited, code=exited, status=1/FAILURE"
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/28 13:36:01 [error] 902#902: *8000 connect() failed (111: Connection refused) while reading response header from upstream, client: 10.0.3.23, server: shop.example.test, request: \"GET /api/checkout HTTP/1.1\", upstream: \"http://10.0.2.5:8000/api/checkout\", host: \"shop.example.test\""
+     }
+    ],
+    "next_steps": "[\"Roll back shop-api to v2.13.2 immediately to restore checkout/cart/orders.\"], [\"Verify the pricing_v3 module exists or fix the import before redeploying v2.14.0.\"], [\"Monitor shop-api restarts and 5xx rate after rollback.\"]"
+   },
+   "result": {
+    "accepted": false,
+    "errors": [
+     "next_steps: Input should be a valid list"
+    ]
+   }
+  },
+  {
+   "tool": "submit_ticket",
+   "args": {
+    "title": "shop-api v2.14.0 deploy crashes on missing pricing_v3 module, breaking checkout",
+    "severity": "P1",
+    "services": [
+     "shop-api"
+    ],
+    "start_time": "2026-11-28T13:36:00Z",
+    "alerts": [
+     "433ead8e1f1a21c0",
+     "ee7c959918329206"
+    ],
+    "cause": "bad_deploy_or_config_change",
+    "cause_summary": "Deploy of shop-api v2.14.0 introduced a reference to a missing pricing_v3 module, crashing the service and refusing checkout/cart/orders requests.",
+    "confidence": 0.95,
+    "evidence": [
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 28 13:36:05 api-1 shop-api[7100]: ModuleNotFoundError: No module named 'pricing_v3'"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 28 13:36:05 api-1 systemd[1]: shop-api.service: Main process exited, code=exited, status=1/FAILURE"
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/28 13:36:01 [error] 902#902: *8000 connect() failed (111: Connection refused) while reading response header from upstream, client: 10.0.3.23, server: shop.example.test, request: \"GET /api/checkout HTTP/1.1\", upstream: \"http://10.0.2.5:8000/api/checkout\", host: \"shop.example.test\""
+     }
+    ],
+    "next_steps": [
+     "Roll back shop-api to v2.13.2 immediately to restore checkout/cart/orders.",
+     "Verify the pricing_v3 module exists or fix the import before redeploying v2.14.0.",
+     "Monitor shop-api restarts and 5xx rate after rollback."
+    ]
+   },
+   "result": {
+    "accepted": true,
+    "ticket_number": 1
+   }
+  }
+ ],
+ "tool_calls": 4,
+ "final_message": "Ticket 1 filed and accepted for the shop-api bad deploy fault. The remaining alerts (slow archive growth, single grafana restart, staging probe) are noise and excluded.\n\nDone \u2014 one ticket filed for the shop-api v2.14.0 bad deploy causing checkout failures (P1).",
+ "latency_s": 74.51,
+ "tokens_in": 21725,
+ "tokens_out": 3508,
+ "cost_usd": 0.0,
+ "error": null
+}

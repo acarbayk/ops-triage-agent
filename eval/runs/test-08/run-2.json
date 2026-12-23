@@ -1,0 +1,131 @@
+{
+ "incident": "test-08",
+ "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+ "tickets": [
+  {
+   "title": "Expired internal API certificate breaks nginx TLS and orders",
+   "severity": "P1",
+   "services": [
+    "nginx"
+   ],
+   "start_time": "2026-11-21T07:31:00Z",
+   "alerts": [
+    "bf14de78f9fca5fc",
+    "f8546010f0007789"
+   ],
+   "cause": "certificate_expiry",
+   "cause_summary": "The internal API upstream certificate has expired, so nginx cannot complete TLS handshakes to api.internal.example.test:8443, causing 5xx errors on /api/orders.",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "logs/nginx-error.log",
+     "line": "2026/11/21 07:31:03 [error] 902#902: *9600 upstream SSL certificate verify error: (10:certificate has expired) while SSL handshaking to upstream, client: 10.0.3.30, server: shop.example.test, request: \"GET /api/orders HTTP/1.1\", upstream: \"https://api.internal.example.test:8443/api/orders\", host: \"shop.example.test\""
+    },
+    {
+     "file": "logs/nginx-error.log",
+     "line": "2026/11/21 07:32:18 [error] 902#902: *9603 upstream SSL certificate verify error: (10:certificate has expired) while SSL handshaking to upstream, client: 10.0.3.33, server: shop.example.test, request: \"GET /api/orders HTTP/1.1\", upstream: \"https://api.internal.example.test:8443/api/orders\", host: \"shop.example.test\""
+    }
+   ],
+   "next_steps": [
+    "Renew/replace the expired TLS certificate for api.internal.example.test:8443 and reload nginx.",
+    "Verify TLS handshakes to the internal API upstream succeed and 5xx rate drops.",
+    "Add certificate expiry monitoring/alerting to prevent recurrence."
+   ]
+  }
+ ],
+ "trace": [
+  {
+   "tool": "search_logs",
+   "args": {
+    "query": "tls|ssl|handshake|5xx|upstream|refused|error|fail"
+   },
+   "result": {
+    "matches": [
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/21 07:31:03 [error] 902#902: *9600 upstream SSL certificate verify error: (10:certificate has expired) while SSL handshaking to upstream, client: 10.0.3.30, server: shop.example.test, request: \"GET /api/orders HTTP/1.1\", upstream: \"https://api.internal.example.test:8443/api/orders\", host: \"shop.example.test\""
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/21 07:31:28 [error] 902#902: *9601 upstream SSL certificate verify error: (10:certificate has expired) while SSL handshaking to upstream, client: 10.0.3.31, server: shop.example.test, request: \"GET /api/orders HTTP/1.1\", upstream: \"https://api.internal.example.test:8443/api/orders\", host: \"shop.example.test\""
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/21 07:31:53 [error] 902#902: *9602 upstream SSL certificate verify error: (10:certificate has expired) while SSL handshaking to upstream, client: 10.0.3.32, server: shop.example.test, request: \"GET /api/orders HTTP/1.1\", upstream: \"https://api.internal.example.test:8443/api/orders\", host: \"shop.example.test\""
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/21 07:32:18 [error] 902#902: *9603 upstream SSL certificate verify error: (10:certificate has expired) while SSL handshaking to upstream, client: 10.0.3.33, server: shop.example.test, request: \"GET /api/orders HTTP/1.1\", upstream: \"https://api.internal.example.test:8443/api/orders\", host: \"shop.example.test\""
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/21 07:32:43 [error] 902#902: *9604 upstream SSL certificate verify error: (10:certificate has expired) while SSL handshaking to upstream, client: 10.0.3.34, server: shop.example.test, request: \"GET /api/orders HTTP/1.1\", upstream: \"https://api.internal.example.test:8443/api/orders\", host: \"shop.example.test\""
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/21 07:33:08 [error] 902#902: *9605 upstream SSL certificate verify error: (10:certificate has expired) while SSL handshaking to upstream, client: 10.0.3.35, server: shop.example.test, request: \"GET /api/orders HTTP/1.1\", upstream: \"https://api.internal.example.test:8443/api/orders\", host: \"shop.example.test\""
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/21 07:33:33 [error] 902#902: *9606 upstream SSL certificate verify error: (10:certificate has expired) while SSL handshaking to upstream, client: 10.0.3.36, server: shop.example.test, request: \"GET /api/orders HTTP/1.1\", upstream: \"https://api.internal.example.test:8443/api/orders\", host: \"shop.example.test\""
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/21 07:33:58 [error] 902#902: *9607 upstream SSL certificate verify error: (10:certificate has expired) while SSL handshaking to upstream, client: 10.0.3.37, server: shop.example.test, request: \"GET /api/orders HTTP/1.1\", upstream: \"https://api.internal.example.test:8443/api/orders\", host: \"shop.example.test\""
+     }
+    ],
+    "total_matches": 8,
+    "files": [
+     "logs/nginx-access.log",
+     "logs/nginx-error.log",
+     "logs/postgresql.log",
+     "logs/systemd.log"
+    ]
+   }
+  },
+  {
+   "tool": "submit_ticket",
+   "args": {
+    "title": "Expired internal API certificate breaks nginx TLS and orders",
+    "severity": "P1",
+    "services": [
+     "nginx"
+    ],
+    "start_time": "2026-11-21T07:31:00Z",
+    "alerts": [
+     "bf14de78f9fca5fc",
+     "f8546010f0007789"
+    ],
+    "cause": "certificate_expiry",
+    "cause_summary": "The internal API upstream certificate has expired, so nginx cannot complete TLS handshakes to api.internal.example.test:8443, causing 5xx errors on /api/orders.",
+    "confidence": 0.95,
+    "evidence": [
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/21 07:31:03 [error] 902#902: *9600 upstream SSL certificate verify error: (10:certificate has expired) while SSL handshaking to upstream, client: 10.0.3.30, server: shop.example.test, request: \"GET /api/orders HTTP/1.1\", upstream: \"https://api.internal.example.test:8443/api/orders\", host: \"shop.example.test\""
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/21 07:32:18 [error] 902#902: *9603 upstream SSL certificate verify error: (10:certificate has expired) while SSL handshaking to upstream, client: 10.0.3.33, server: shop.example.test, request: \"GET /api/orders HTTP/1.1\", upstream: \"https://api.internal.example.test:8443/api/orders\", host: \"shop.example.test\""
+     }
+    ],
+    "next_steps": [
+     "Renew/replace the expired TLS certificate for api.internal.example.test:8443 and reload nginx.",
+     "Verify TLS handshakes to the internal API upstream succeed and 5xx rate drops.",
+     "Add certificate expiry monitoring/alerting to prevent recurrence."
+    ]
+   },
+   "result": {
+    "accepted": true,
+    "ticket_number": 1
+   }
+  }
+ ],
+ "tool_calls": 2,
+ "final_message": "Ticket filed and accepted. One ticket covers the expired internal API certificate causing nginx TLS failures and 5xx errors on orders; the staging scrape flapping was excluded as noise.",
+ "latency_s": 36.85,
+ "tokens_in": 9683,
+ "tokens_out": 2066,
+ "cost_usd": 0.0,
+ "error": null
+}

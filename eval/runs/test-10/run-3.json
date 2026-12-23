@@ -1,0 +1,192 @@
+{
+ "incident": "test-10",
+ "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+ "tickets": [
+  {
+   "title": "Payment gateway paygate.example.test returning 503, checkout failing",
+   "severity": "P1",
+   "services": [
+    "shop-api"
+   ],
+   "start_time": "2026-11-23T10:50:00Z",
+   "alerts": [
+    "a5c530c7992f3894",
+    "25cf3adf6c22f3e8"
+   ],
+   "cause": "upstream_dependency_down",
+   "cause_summary": "paygate.example.test is returning 503 Service Unavailable, causing shop-api payment calls to fail and checkout success rate to drop below 40%.",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "logs/systemd.log",
+     "line": "Nov 23 10:50:03 api-1 shop-api[812]: payment gateway request failed: 503 Service Unavailable from https://paygate.example.test/v1/charges (attempt 3/3)"
+    },
+    {
+     "file": "logs/nginx-access.log",
+     "line": "10.0.3.80 - - [23/Nov/2026:10:50:03 +0000] \"POST /api/checkout HTTP/1.1\" 502 157 \"-\" \"Mozilla/5.0\" rt=3.925 urt=3.100"
+    },
+    {
+     "file": "logs/systemd.log",
+     "line": "Nov 23 10:50:03 api-1 shop-api[812]: circuit breaker open for paygate: 20 failures in 60s"
+    }
+   ],
+   "next_steps": [
+    "Check paygate.example.test status and contact the payment gateway provider to restore the service.",
+    "Verify shop-api circuit breaker configuration and failover behavior for paygate.",
+    "Monitor checkout success rate and payment gateway error rate until paygate recovers."
+   ]
+  }
+ ],
+ "trace": [
+  {
+   "tool": "search_logs",
+   "args": {
+    "query": "error|fail|refused|timeout|paygate|checkout|certificate|dns|connection"
+   },
+   "result": {
+    "matches": [
+     {
+      "file": "logs/nginx-access.log",
+      "line": "10.0.3.80 - - [23/Nov/2026:10:50:03 +0000] \"POST /api/checkout HTTP/1.1\" 502 157 \"-\" \"Mozilla/5.0\" rt=3.925 urt=3.100"
+     },
+     {
+      "file": "logs/nginx-access.log",
+      "line": "10.0.3.81 - - [23/Nov/2026:10:50:23 +0000] \"POST /api/checkout HTTP/1.1\" 502 157 \"-\" \"Mozilla/5.0\" rt=3.108 urt=3.100"
+     },
+     {
+      "file": "logs/nginx-access.log",
+      "line": "10.0.3.82 - - [23/Nov/2026:10:50:43 +0000] \"POST /api/checkout HTTP/1.1\" 502 157 \"-\" \"Mozilla/5.0\" rt=3.906 urt=3.100"
+     },
+     {
+      "file": "logs/nginx-access.log",
+      "line": "10.0.3.83 - - [23/Nov/2026:10:51:03 +0000] \"POST /api/checkout HTTP/1.1\" 502 157 \"-\" \"Mozilla/5.0\" rt=3.985 urt=3.100"
+     },
+     {
+      "file": "logs/nginx-access.log",
+      "line": "10.0.3.84 - - [23/Nov/2026:10:51:23 +0000] \"POST /api/checkout HTTP/1.1\" 502 157 \"-\" \"Mozilla/5.0\" rt=3.454 urt=3.100"
+     },
+     {
+      "file": "logs/nginx-access.log",
+      "line": "10.0.3.85 - - [23/Nov/2026:10:51:43 +0000] \"POST /api/checkout HTTP/1.1\" 502 157 \"-\" \"Mozilla/5.0\" rt=4.027 urt=3.100"
+     },
+     {
+      "file": "logs/nginx-access.log",
+      "line": "10.0.3.86 - - [23/Nov/2026:10:52:03 +0000] \"POST /api/checkout HTTP/1.1\" 502 157 \"-\" \"Mozilla/5.0\" rt=3.953 urt=3.100"
+     },
+     {
+      "file": "logs/nginx-access.log",
+      "line": "10.0.3.87 - - [23/Nov/2026:10:52:23 +0000] \"POST /api/checkout HTTP/1.1\" 502 157 \"-\" \"Mozilla/5.0\" rt=3.536 urt=3.100"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 23 10:50:03 api-1 shop-api[812]: payment gateway request failed: 503 Service Unavailable from https://paygate.example.test/v1/charges (attempt 3/3)"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 23 10:50:03 api-1 shop-api[812]: circuit breaker open for paygate: 20 failures in 60s"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 23 10:50:23 api-1 shop-api[812]: payment gateway request failed: 503 Service Unavailable from https://paygate.example.test/v1/charges (attempt 3/3)"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 23 10:50:43 api-1 shop-api[812]: payment gateway request failed: 503 Service Unavailable from https://paygate.example.test/v1/charges (attempt 3/3)"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 23 10:51:03 api-1 shop-api[812]: payment gateway request failed: 503 Service Unavailable from https://paygate.example.test/v1/charges (attempt 3/3)"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 23 10:51:03 api-1 shop-api[812]: circuit breaker open for paygate: 20 failures in 60s"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 23 10:51:23 api-1 shop-api[812]: payment gateway request failed: 503 Service Unavailable from https://paygate.example.test/v1/charges (attempt 3/3)"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 23 10:51:43 api-1 shop-api[812]: payment gateway request failed: 503 Service Unavailable from https://paygate.example.test/v1/charges (attempt 3/3)"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 23 10:52:03 api-1 shop-api[812]: payment gateway request failed: 503 Service Unavailable from https://paygate.example.test/v1/charges (attempt 3/3)"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 23 10:52:03 api-1 shop-api[812]: circuit breaker open for paygate: 20 failures in 60s"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 23 10:52:23 api-1 shop-api[812]: payment gateway request failed: 503 Service Unavailable from https://paygate.example.test/v1/charges (attempt 3/3)"
+     }
+    ],
+    "total_matches": 19,
+    "files": [
+     "logs/nginx-access.log",
+     "logs/nginx-error.log",
+     "logs/postgresql.log",
+     "logs/systemd.log"
+    ]
+   }
+  },
+  {
+   "tool": "recent_changes",
+   "args": {
+    "service": "shop-api"
+   },
+   "result": {
+    "changes": []
+   }
+  },
+  {
+   "tool": "submit_ticket",
+   "args": {
+    "title": "Payment gateway paygate.example.test returning 503, checkout failing",
+    "severity": "P1",
+    "services": [
+     "shop-api"
+    ],
+    "start_time": "2026-11-23T10:50:00Z",
+    "alerts": [
+     "a5c530c7992f3894",
+     "25cf3adf6c22f3e8"
+    ],
+    "cause": "upstream_dependency_down",
+    "cause_summary": "paygate.example.test is returning 503 Service Unavailable, causing shop-api payment calls to fail and checkout success rate to drop below 40%.",
+    "confidence": 0.95,
+    "evidence": [
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 23 10:50:03 api-1 shop-api[812]: payment gateway request failed: 503 Service Unavailable from https://paygate.example.test/v1/charges (attempt 3/3)"
+     },
+     {
+      "file": "logs/nginx-access.log",
+      "line": "10.0.3.80 - - [23/Nov/2026:10:50:03 +0000] \"POST /api/checkout HTTP/1.1\" 502 157 \"-\" \"Mozilla/5.0\" rt=3.925 urt=3.100"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 23 10:50:03 api-1 shop-api[812]: circuit breaker open for paygate: 20 failures in 60s"
+     }
+    ],
+    "next_steps": [
+     "Check paygate.example.test status and contact the payment gateway provider to restore the service.",
+     "Verify shop-api circuit breaker configuration and failover behavior for paygate.",
+     "Monitor checkout success rate and payment gateway error rate until paygate recovers."
+    ]
+   },
+   "result": {
+    "accepted": true,
+    "ticket_number": 1
+   }
+  }
+ ],
+ "tool_calls": 3,
+ "final_message": "One ticket filed for the single real fault. The remaining alerts (LowSwapUsage on tools-1, IcmpProbeSlowStaging on staging, ArchiveVolumeFilling growing 0.4%/day) are noise or background and were excluded.\n\nTicket 1 accepted: payment gateway paygate.example.test returning 503, causing checkout failures on shop-api (P1, upstream_dependency_down).",
+ "latency_s": 41.48,
+ "tokens_in": 15383,
+ "tokens_out": 1990,
+ "cost_usd": 0.0,
+ "error": null
+}

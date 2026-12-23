@@ -1,0 +1,385 @@
+{
+ "incident": "test-14",
+ "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+ "tickets": [
+  {
+   "title": "TLS certificate expired on shop.example.test public site",
+   "severity": "P1",
+   "services": [
+    "nginx",
+    "blackbox"
+   ],
+   "start_time": "2026-11-27T18:29:00Z",
+   "alerts": [
+    "103a8b6339d2c470",
+    "ec0042238c753561"
+   ],
+   "cause": "certificate_expiry",
+   "cause_summary": "The TLS certificate for shop.example.test expired and certbot renewal failed, causing SSL handshake failures and blocking HTTPS access to the public site.",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "logs/nginx-error.log",
+     "line": "2026/11/27 18:29:00 [info] 902#902: *9500 SSL_do_handshake() failed (SSL: error:0A000415:SSL routines::sslv3 alert certificate expired:SSL alert number 46) while SSL handshaking, client: 198.51.100.20, server: shop.example.test"
+    },
+    {
+     "file": "logs/systemd.log",
+     "line": "Nov 27 18:29:02 edge-1 nginx[912]: nginx: [warn] the certificate \"/etc/letsencrypt/live/shop.example.test/fullchain.pem\" has expired (notAfter=Dec 24 00:00:00 2026 GMT)"
+    },
+    {
+     "file": "logs/systemd.log",
+     "line": "Nov 27 17:59:00 edge-1 certbot[1822]: Failed to renew certificate shop.example.test with error: Some challenges have failed."
+    }
+   ],
+   "next_steps": [
+    "Renew and reload the TLS certificate for shop.example.test on edge-1",
+    "Investigate and fix the certbot renewal automation that failed at 17:59",
+    "Verify the HTTPS probe for shop.example.test passes after reload"
+   ]
+  },
+  {
+   "title": "shop-api api-1 CPU saturated causing high latency and checkout timeouts",
+   "severity": "P2",
+   "services": [
+    "shop-api"
+   ],
+   "start_time": "2026-11-27T18:27:00Z",
+   "alerts": [
+    "0e0cbaab60d2651c",
+    "f1aadcbf73ee5c69"
+   ],
+   "cause": "cpu_saturation",
+   "cause_summary": "shop-api api-1 CPU usage spiked to ~98%, driving p95 latency above 4 seconds and causing upstream timeouts on checkout requests.",
+   "confidence": 0.85,
+   "evidence": [
+    {
+     "file": "logs/nginx-error.log",
+     "line": "2026/11/27 18:29:15 [error] 902#902: *9100 upstream timed out (110: Connection timed out) while reading response header from upstream, client: 10.0.3.40, server: shop.example.test, request: \"GET /api/checkout HTTP/1.1\", upstream: \"http://10.0.2.5:8000/api/checkout\", host: \"shop.example.test\""
+    },
+    {
+     "file": "logs/nginx-error.log",
+     "line": "2026/11/27 18:30:25 [error] 902#902: *9101 upstream timed out (110: Connection timed out) while reading response header from upstream, client: 10.0.3.41, server: shop.example.test, request: \"GET /api/checkout HTTP/1.1\", upstream: \"http://10.0.2.5:8000/api/checkout\", host: \"shop.example.test\""
+    }
+   ],
+   "next_steps": [
+    "Identify the process consuming CPU on api-1 and throttle or scale it",
+    "Scale out shop-api instances to relieve load on api-1",
+    "Monitor p95 latency and upstream timeout rate after scaling"
+   ]
+  }
+ ],
+ "trace": [
+  {
+   "tool": "search_logs",
+   "args": {
+    "query": "error|fail|refused|timeout|expired|certificate|ssl|cert"
+   },
+   "result": {
+    "matches": [
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/27 18:29:00 [info] 902#902: *9500 SSL_do_handshake() failed (SSL: error:0A000415:SSL routines::sslv3 alert certificate expired:SSL alert number 46) while SSL handshaking, client: 198.51.100.20, server: shop.example.test"
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/27 18:29:15 [error] 902#902: *9100 upstream timed out (110: Connection timed out) while reading response header from upstream, client: 10.0.3.40, server: shop.example.test, request: \"GET /api/checkout HTTP/1.1\", upstream: \"http://10.0.2.5:8000/api/checkout\", host: \"shop.example.test\""
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/27 18:29:20 [info] 902#902: *9501 SSL_do_handshake() failed (SSL: error:0A000415:SSL routines::sslv3 alert certificate expired:SSL alert number 46) while SSL handshaking, client: 198.51.100.21, server: shop.example.test"
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/27 18:29:40 [info] 902#902: *9502 SSL_do_handshake() failed (SSL: error:0A000415:SSL routines::sslv3 alert certificate expired:SSL alert number 46) while SSL handshaking, client: 198.51.100.22, server: shop.example.test"
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/27 18:30:00 [info] 902#902: *9503 SSL_do_handshake() failed (SSL: error:0A000415:SSL routines::sslv3 alert certificate expired:SSL alert number 46) while SSL handshaking, client: 198.51.100.23, server: shop.example.test"
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/27 18:30:20 [info] 902#902: *9504 SSL_do_handshake() failed (SSL: error:0A000415:SSL routines::sslv3 alert certificate expired:SSL alert number 46) while SSL handshaking, client: 198.51.100.24, server: shop.example.test"
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/27 18:30:25 [error] 902#902: *9101 upstream timed out (110: Connection timed out) while reading response header from upstream, client: 10.0.3.41, server: shop.example.test, request: \"GET /api/checkout HTTP/1.1\", upstream: \"http://10.0.2.5:8000/api/checkout\", host: \"shop.example.test\""
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/27 18:30:40 [info] 902#902: *9505 SSL_do_handshake() failed (SSL: error:0A000415:SSL routines::sslv3 alert certificate expired:SSL alert number 46) while SSL handshaking, client: 198.51.100.25, server: shop.example.test"
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/27 18:31:00 [info] 902#902: *9506 SSL_do_handshake() failed (SSL: error:0A000415:SSL routines::sslv3 alert certificate expired:SSL alert number 46) while SSL handshaking, client: 198.51.100.26, server: shop.example.test"
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/27 18:31:03 [error] 902#902: *9102 upstream timed out (110: Connection timed out) while reading response header from upstream, client: 10.0.3.42, server: shop.example.test, request: \"GET /api/checkout HTTP/1.1\", upstream: \"http://10.0.2.5:8000/api/checkout\", host: \"shop.example.test\""
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/27 18:31:20 [info] 902#902: *9507 SSL_do_handshake() failed (SSL: error:0A000415:SSL routines::sslv3 alert certificate expired:SSL alert number 46) while SSL handshaking, client: 198.51.100.27, server: shop.example.test"
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/27 18:31:40 [info] 902#902: *9508 SSL_do_handshake() failed (SSL: error:0A000415:SSL routines::sslv3 alert certificate expired:SSL alert number 46) while SSL handshaking, client: 198.51.100.28, server: shop.example.test"
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/27 18:32:00 [info] 902#902: *9509 SSL_do_handshake() failed (SSL: error:0A000415:SSL routines::sslv3 alert certificate expired:SSL alert number 46) while SSL handshaking, client: 198.51.100.29, server: shop.example.test"
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/27 18:32:09 [error] 902#902: *9103 upstream timed out (110: Connection timed out) while reading response header from upstream, client: 10.0.3.43, server: shop.example.test, request: \"GET /api/checkout HTTP/1.1\", upstream: \"http://10.0.2.5:8000/api/checkout\", host: \"shop.example.test\""
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/27 18:33:14 [error] 902#902: *9104 upstream timed out (110: Connection timed out) while reading response header from upstream, client: 10.0.3.44, server: shop.example.test, request: \"GET /api/checkout HTTP/1.1\", upstream: \"http://10.0.2.5:8000/api/checkout\", host: \"shop.example.test\""
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 27 17:59:00 edge-1 certbot[1822]: Failed to renew certificate shop.example.test with error: Some challenges have failed."
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 27 18:00:50 edge-1 systemd[1]: certbot.service: Failed with result 'exit-code'."
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 27 18:29:02 edge-1 nginx[912]: nginx: [warn] the certificate \"/etc/letsencrypt/live/shop.example.test/fullchain.pem\" has expired (notAfter=Dec 24 00:00:00 2026 GMT)"
+     }
+    ],
+    "total_matches": 18,
+    "files": [
+     "logs/nginx-access.log",
+     "logs/nginx-error.log",
+     "logs/postgresql.log",
+     "logs/systemd.log"
+    ]
+   }
+  },
+  {
+   "tool": "get_metric",
+   "args": {
+    "name": "cpu",
+    "instance": "api-1"
+   },
+   "result": {
+    "series": [
+     {
+      "metric": "node_cpu_busy_ratio",
+      "labels": {
+       "instance": "api-1"
+      },
+      "points": [
+       [
+        "2026-11-27T17:47:00Z",
+        0.378
+       ],
+       [
+        "2026-11-27T17:51:00Z",
+        0.3805
+       ],
+       [
+        "2026-11-27T17:55:00Z",
+        0.3814
+       ],
+       [
+        "2026-11-27T17:59:00Z",
+        0.3767
+       ],
+       [
+        "2026-11-27T18:03:00Z",
+        0.3811
+       ],
+       [
+        "2026-11-27T18:07:00Z",
+        0.3805
+       ],
+       [
+        "2026-11-27T18:11:00Z",
+        0.3766
+       ],
+       [
+        "2026-11-27T18:15:00Z",
+        0.3816
+       ],
+       [
+        "2026-11-27T18:19:00Z",
+        0.525
+       ],
+       [
+        "2026-11-27T18:23:00Z",
+        0.8349
+       ],
+       [
+        "2026-11-27T18:27:00Z",
+        0.9837
+       ],
+       [
+        "2026-11-27T18:31:00Z",
+        0.9775
+       ],
+       [
+        "2026-11-27T18:35:00Z",
+        0.9759
+       ],
+       [
+        "2026-11-27T18:39:00Z",
+        0.9773
+       ],
+       [
+        "2026-11-27T18:43:00Z",
+        0.9741
+       ],
+       [
+        "2026-11-27T18:47:00Z",
+        0.9843
+       ]
+      ],
+      "min": 0.3766,
+      "max": 0.9863
+     }
+    ]
+   }
+  },
+  {
+   "tool": "read_runbook",
+   "args": {
+    "topic": "certificate"
+   },
+   "result": {
+    "error": "no runbook certificate",
+    "topics": [
+     "tls-certificates"
+    ]
+   }
+  },
+  {
+   "tool": "read_runbook",
+   "args": {
+    "topic": "cpu"
+   },
+   "result": {
+    "error": "no runbook cpu",
+    "topics": [
+     "cpu-saturation"
+    ]
+   }
+  },
+  {
+   "tool": "recent_changes",
+   "args": {
+    "service": "shop-api"
+   },
+   "result": {
+    "changes": []
+   }
+  },
+  {
+   "tool": "read_runbook",
+   "args": {
+    "topic": "tls-certificates"
+   },
+   "result": {
+    "topic": "tls-certificates",
+    "text": "TLS certificates\n\nSymptoms: 'certificate has expired', 'SSL_do_handshake() failed', clients refusing connections, an expiry alert firing before the failures.\nChecks: certificate not-after date, renewal job logs, which hostname is affected.\nSeverity: P1 for the public site, P3 for internal tools.\nFirst actions: renew and reload the certificate, then fix the renewal automation.\n"
+   }
+  },
+  {
+   "tool": "read_runbook",
+   "args": {
+    "topic": "cpu-saturation"
+   },
+   "result": {
+    "error": "investigation budget used up; call submit_ticket now"
+   }
+  },
+  {
+   "tool": "submit_ticket",
+   "args": {
+    "title": "TLS certificate expired on shop.example.test public site",
+    "severity": "P1",
+    "services": [
+     "nginx",
+     "blackbox"
+    ],
+    "start_time": "2026-11-27T18:29:00Z",
+    "alerts": [
+     "103a8b6339d2c470",
+     "ec0042238c753561"
+    ],
+    "cause": "certificate_expiry",
+    "cause_summary": "The TLS certificate for shop.example.test expired and certbot renewal failed, causing SSL handshake failures and blocking HTTPS access to the public site.",
+    "confidence": 0.95,
+    "evidence": [
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/27 18:29:00 [info] 902#902: *9500 SSL_do_handshake() failed (SSL: error:0A000415:SSL routines::sslv3 alert certificate expired:SSL alert number 46) while SSL handshaking, client: 198.51.100.20, server: shop.example.test"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 27 18:29:02 edge-1 nginx[912]: nginx: [warn] the certificate \"/etc/letsencrypt/live/shop.example.test/fullchain.pem\" has expired (notAfter=Dec 24 00:00:00 2026 GMT)"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 27 17:59:00 edge-1 certbot[1822]: Failed to renew certificate shop.example.test with error: Some challenges have failed."
+     }
+    ],
+    "next_steps": [
+     "Renew and reload the TLS certificate for shop.example.test on edge-1",
+     "Investigate and fix the certbot renewal automation that failed at 17:59",
+     "Verify the HTTPS probe for shop.example.test passes after reload"
+    ]
+   },
+   "result": {
+    "accepted": true,
+    "ticket_number": 1
+   }
+  },
+  {
+   "tool": "submit_ticket",
+   "args": {
+    "title": "shop-api api-1 CPU saturated causing high latency and checkout timeouts",
+    "severity": "P2",
+    "services": [
+     "shop-api"
+    ],
+    "start_time": "2026-11-27T18:27:00Z",
+    "alerts": [
+     "0e0cbaab60d2651c",
+     "f1aadcbf73ee5c69"
+    ],
+    "cause": "cpu_saturation",
+    "cause_summary": "shop-api api-1 CPU usage spiked to ~98%, driving p95 latency above 4 seconds and causing upstream timeouts on checkout requests.",
+    "confidence": 0.85,
+    "evidence": [
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/27 18:29:15 [error] 902#902: *9100 upstream timed out (110: Connection timed out) while reading response header from upstream, client: 10.0.3.40, server: shop.example.test, request: \"GET /api/checkout HTTP/1.1\", upstream: \"http://10.0.2.5:8000/api/checkout\", host: \"shop.example.test\""
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/27 18:30:25 [error] 902#902: *9101 upstream timed out (110: Connection timed out) while reading response header from upstream, client: 10.0.3.41, server: shop.example.test, request: \"GET /api/checkout HTTP/1.1\", upstream: \"http://10.0.2.5:8000/api/checkout\", host: \"shop.example.test\""
+     }
+    ],
+    "next_steps": [
+     "Identify the process consuming CPU on api-1 and throttle or scale it",
+     "Scale out shop-api instances to relieve load on api-1",
+     "Monitor p95 latency and upstream timeout rate after scaling"
+    ]
+   },
+   "result": {
+    "accepted": true,
+    "ticket_number": 2
+   }
+  }
+ ],
+ "tool_calls": 8,
+ "final_message": "",
+ "latency_s": 186.39,
+ "tokens_in": 29763,
+ "tokens_out": 10022,
+ "cost_usd": 0.0,
+ "error": null
+}

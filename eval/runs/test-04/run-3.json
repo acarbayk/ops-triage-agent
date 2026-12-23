@@ -1,0 +1,394 @@
+{
+ "incident": "test-04",
+ "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+ "tickets": [
+  {
+   "title": "Redis cache-1 down causing shop-api connection failures",
+   "severity": "P2",
+   "services": [
+    "redis",
+    "shop-api"
+   ],
+   "start_time": "2026-11-17T08:06:00Z",
+   "alerts": [
+    "1c4047cf797755d7",
+    "e5e6c098d3688bc8"
+   ],
+   "cause": "cache_down",
+   "cause_summary": "Redis on cache-1 crashed (exit status=1/FAILURE) and shop-api repeatedly gets connection refused to cache-1:6379, driving high API latency.",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "logs/systemd.log",
+     "line": "Nov 17 08:05:53 cache-1 systemd[1]: redis-server.service: Main process exited, code=exited, status=1/FAILURE"
+    },
+    {
+     "file": "logs/systemd.log",
+     "line": "Nov 17 08:06:10 api-1 shop-api[812]: redis.exceptions.ConnectionError: Error 111 connecting to cache-1:6379. Connection refused."
+    }
+   ],
+   "next_steps": [
+    "Restart redis-server on cache-1 and confirm redis_up returns to 1.",
+    "Inspect redis-server logs on cache-1 to find why it exited with status=1.",
+    "Monitor shop-api latency after Redis recovers."
+   ]
+  }
+ ],
+ "trace": [
+  {
+   "tool": "search_logs",
+   "args": {
+    "query": "error|fail|refused|timeout|space|memory|expired|deadlock|down|unavailable|connection"
+   },
+   "result": {
+    "matches": [
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 17 08:05:53 cache-1 systemd[1]: redis-server.service: Main process exited, code=exited, status=1/FAILURE"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 17 08:06:10 api-1 shop-api[812]: redis.exceptions.ConnectionError: Error 111 connecting to cache-1:6379. Connection refused."
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 17 08:06:35 api-1 shop-api[812]: redis.exceptions.ConnectionError: Error 111 connecting to cache-1:6379. Connection refused."
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 17 08:07:00 api-1 shop-api[812]: redis.exceptions.ConnectionError: Error 111 connecting to cache-1:6379. Connection refused."
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 17 08:07:25 api-1 shop-api[812]: redis.exceptions.ConnectionError: Error 111 connecting to cache-1:6379. Connection refused."
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 17 08:07:50 api-1 shop-api[812]: redis.exceptions.ConnectionError: Error 111 connecting to cache-1:6379. Connection refused."
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 17 08:08:15 api-1 shop-api[812]: redis.exceptions.ConnectionError: Error 111 connecting to cache-1:6379. Connection refused."
+     }
+    ],
+    "total_matches": 7,
+    "files": [
+     "logs/nginx-access.log",
+     "logs/nginx-error.log",
+     "logs/postgresql.log",
+     "logs/systemd.log"
+    ]
+   }
+  },
+  {
+   "tool": "recent_changes",
+   "args": {},
+   "result": {
+    "changes": [
+     {
+      "time": "2026-11-14T19:32:00Z",
+      "type": "config",
+      "service": "grafana",
+      "description": "Update dashboard folder permissions",
+      "author": "a.kaya"
+     },
+     {
+      "time": "2026-11-15T00:06:00Z",
+      "type": "deploy",
+      "service": "docs-site",
+      "description": "Deploy docs-site v0.9.4",
+      "author": "pipeline"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "search_logs",
+   "args": {
+    "file": "postgresql",
+    "query": "error|fail|connection|slow|timeout|CPU|load"
+   },
+   "result": {
+    "matches": [],
+    "total_matches": 0,
+    "files": [
+     "logs/nginx-access.log",
+     "logs/nginx-error.log",
+     "logs/postgresql.log",
+     "logs/systemd.log"
+    ]
+   }
+  },
+  {
+   "tool": "get_metric",
+   "args": {
+    "name": "postgres",
+    "instance": "db-1"
+   },
+   "result": {
+    "error": "no metric matching postgres",
+    "available": [
+     "http_request_p95_seconds",
+     "node_cpu_busy_ratio",
+     "node_memory_available_ratio",
+     "probe_ssl_cert_days_left",
+     "redis_up",
+     "up"
+    ]
+   }
+  },
+  {
+   "tool": "get_metric",
+   "args": {
+    "name": "redis_up",
+    "instance": "cache-1"
+   },
+   "result": {
+    "series": [
+     {
+      "metric": "redis_up",
+      "labels": {
+       "instance": "cache-1"
+      },
+      "points": [
+       [
+        "2026-11-17T07:26:00Z",
+        0.9908
+       ],
+       [
+        "2026-11-17T07:30:00Z",
+        1.0092
+       ],
+       [
+        "2026-11-17T07:34:00Z",
+        1.002
+       ],
+       [
+        "2026-11-17T07:38:00Z",
+        0.9959
+       ],
+       [
+        "2026-11-17T07:42:00Z",
+        1.0043
+       ],
+       [
+        "2026-11-17T07:46:00Z",
+        1.0096
+       ],
+       [
+        "2026-11-17T07:50:00Z",
+        0.9991
+       ],
+       [
+        "2026-11-17T07:54:00Z",
+        1.0042
+       ],
+       [
+        "2026-11-17T07:58:00Z",
+        0.992
+       ],
+       [
+        "2026-11-17T08:02:00Z",
+        1.0005
+       ],
+       [
+        "2026-11-17T08:06:00Z",
+        0.0
+       ],
+       [
+        "2026-11-17T08:10:00Z",
+        0.0
+       ],
+       [
+        "2026-11-17T08:14:00Z",
+        0.0
+       ],
+       [
+        "2026-11-17T08:18:00Z",
+        0.0
+       ],
+       [
+        "2026-11-17T08:22:00Z",
+        0.0
+       ],
+       [
+        "2026-11-17T08:26:00Z",
+        0.0
+       ]
+      ],
+      "min": 0.0,
+      "max": 1.0096
+     }
+    ]
+   }
+  },
+  {
+   "tool": "get_metric",
+   "args": {
+    "name": "node_cpu_busy_ratio",
+    "instance": "db-1"
+   },
+   "result": {
+    "series": [
+     {
+      "metric": "node_cpu_busy_ratio",
+      "labels": {
+       "instance": "db-1"
+      },
+      "points": [
+       [
+        "2026-11-17T07:26:00Z",
+        0.3009
+       ],
+       [
+        "2026-11-17T07:30:00Z",
+        0.3019
+       ],
+       [
+        "2026-11-17T07:34:00Z",
+        0.3005
+       ],
+       [
+        "2026-11-17T07:38:00Z",
+        0.3013
+       ],
+       [
+        "2026-11-17T07:42:00Z",
+        0.2993
+       ],
+       [
+        "2026-11-17T07:46:00Z",
+        0.2982
+       ],
+       [
+        "2026-11-17T07:50:00Z",
+        0.2973
+       ],
+       [
+        "2026-11-17T07:54:00Z",
+        0.3028
+       ],
+       [
+        "2026-11-17T07:58:00Z",
+        0.298
+       ],
+       [
+        "2026-11-17T08:02:00Z",
+        0.2989
+       ],
+       [
+        "2026-11-17T08:06:00Z",
+        0.2997
+       ],
+       [
+        "2026-11-17T08:10:00Z",
+        0.8683
+       ],
+       [
+        "2026-11-17T08:14:00Z",
+        0.8547
+       ],
+       [
+        "2026-11-17T08:18:00Z",
+        0.8621
+       ],
+       [
+        "2026-11-17T08:22:00Z",
+        0.8637
+       ],
+       [
+        "2026-11-17T08:26:00Z",
+        0.8545
+       ]
+      ],
+      "min": 0.2973,
+      "max": 0.8683
+     }
+    ]
+   }
+  },
+  {
+   "tool": "search_logs",
+   "args": {
+    "query": "postgres|postgresql|db-1|cpu|load"
+   },
+   "result": {
+    "error": "investigation budget used up; call submit_ticket now"
+   }
+  },
+  {
+   "tool": "submit_ticket",
+   "args": {
+    "title": "Redis cache-1 down causing shop-api connection failures",
+    "severity": "P2",
+    "services": [
+     "redis",
+     "shop-api"
+    ],
+    "start_time": "2026-11-17T08:06:00Z",
+    "alerts": [
+     "1c4047cf797755d7",
+     "e5e6c098d3688bc8"
+    ],
+    "cause": "cache_down",
+    "cause_summary": "Redis on cache-1 crashed (exit status=1/FAILURE) and shop-api repeatedly gets connection refused to cache-1:6379, driving high API latency.",
+    "confidence": 0.95,
+    "evidence": [
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 17 08:05:53 cache-1 systemd[1]: redis-server.service: Main process exited, code=exited, status=1/FAILURE"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 17 08:06:10 api-1 shop-api[812]: redis.exceptions.ConnectionError: Error 111 connecting to cache-1:6379. Connection refused."
+     }
+    ],
+    "next_steps": [
+     "Restart redis-server on cache-1 and confirm redis_up returns to 1.",
+     "Inspect redis-server logs on cache-1 to find why it exited with status=1.",
+     "Monitor shop-api latency after Redis recovers."
+    ]
+   },
+   "result": {
+    "accepted": true,
+    "ticket_number": 1
+   }
+  },
+  {
+   "tool": "submit_ticket",
+   "args": {
+    "title": "PostgreSQL db-1 CPU saturation above 80 percent",
+    "severity": "P2",
+    "services": [
+     "postgres"
+    ],
+    "start_time": "2026-11-17T08:10:00Z",
+    "alerts": [
+     "e36c82791ab82791"
+    ],
+    "cause": "cpu_saturation",
+    "cause_summary": "PostgreSQL node db-1 CPU busy ratio spiked from ~30% to ~86% at 08:10 UTC, triggering PostgresLoadHigh.",
+    "confidence": 0.9,
+    "evidence": [],
+    "next_steps": [
+     "Identify the query or workload driving db-1 CPU to ~86% using pg_stat_activity.",
+     "Consider scaling db-1 or optimizing the heavy query.",
+     "Monitor CPU to confirm it returns to baseline ~30%."
+    ]
+   },
+   "result": {
+    "accepted": false,
+    "errors": [
+     "evidence: List should have at least 1 item after validation, not 0"
+    ]
+   }
+  }
+ ],
+ "tool_calls": 8,
+ "final_message": "",
+ "latency_s": 104.31,
+ "tokens_in": 17453,
+ "tokens_out": 4994,
+ "cost_usd": 0.0,
+ "error": null
+}

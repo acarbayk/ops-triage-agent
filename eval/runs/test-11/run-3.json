@@ -1,0 +1,194 @@
+{
+ "incident": "test-11",
+ "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+ "tickets": [
+  {
+   "title": "PostgreSQL connection pool exhausted causing shop-api checkout failures",
+   "severity": "P1",
+   "services": [
+    "postgres",
+    "shop-api"
+   ],
+   "start_time": "2026-11-24T01:26:00Z",
+   "alerts": [
+    "4c6ac64848712f92",
+    "8a9e2d5138a474e6"
+   ],
+   "cause": "database_connections_exhausted",
+   "cause_summary": "PostgreSQL max_connections (100) is saturated, rejecting shop and reports connections, which drives shop-api 5xx errors on checkout and orders.",
+   "confidence": 0.9,
+   "evidence": [
+    {
+     "file": "logs/postgresql.log",
+     "line": "2026-11-24 01:26:03.000 UTC [5000] shop@shopdb FATAL:  sorry, too many clients already"
+    },
+    {
+     "file": "logs/postgresql.log",
+     "line": "2026-11-24 01:26:04.000 UTC [5100] shop@shopdb FATAL:  remaining connection slots are reserved for non-replication superuser connections"
+    },
+    {
+     "file": "logs/nginx-error.log",
+     "line": "2026/11/24 01:28:04 [error] 902#902: *8000 upstream sent too big header while reading response header from upstream, client: 10.0.3.73, server: shop.example.test, request: \"GET /api/checkout HTTP/1.1\", upstream: \"http://10.0.2.5:8000/api/checkout\", host: \"shop.example.test\""
+    }
+   ],
+   "next_steps": [
+    "Free or kill idle/long-running PostgreSQL connections on db-1 to restore slots.",
+    "Identify and fix the connection leak (shop@shopdb and reports@shopdb holding slots).",
+    "Monitor shop-api 5xx rate and checkout/orders success after recovery."
+   ]
+  }
+ ],
+ "trace": [
+  {
+   "tool": "search_logs",
+   "args": {
+    "query": "error|fail|refused|timeout|connection|deadlock|fatal|panic"
+   },
+   "result": {
+    "matches": [
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/24 01:28:04 [error] 902#902: *8000 upstream sent too big header while reading response header from upstream, client: 10.0.3.73, server: shop.example.test, request: \"GET /api/checkout HTTP/1.1\", upstream: \"http://10.0.2.5:8000/api/checkout\", host: \"shop.example.test\""
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/24 01:28:58 [error] 902#902: *8003 upstream sent too big header while reading response header from upstream, client: 10.0.3.82, server: shop.example.test, request: \"GET /api/products HTTP/1.1\", upstream: \"http://10.0.2.5:8000/api/products\", host: \"shop.example.test\""
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/24 01:30:03 [error] 902#902: *8006 upstream sent too big header while reading response header from upstream, client: 10.0.3.63, server: shop.example.test, request: \"GET /api/products HTTP/1.1\", upstream: \"http://10.0.2.5:8000/api/products\", host: \"shop.example.test\""
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/24 01:30:45 [error] 902#902: *8009 upstream sent too big header while reading response header from upstream, client: 10.0.3.49, server: shop.example.test, request: \"GET /api/cart HTTP/1.1\", upstream: \"http://10.0.2.5:8000/api/cart\", host: \"shop.example.test\""
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/24 01:31:52 [error] 902#902: *8012 upstream sent too big header while reading response header from upstream, client: 10.0.3.19, server: shop.example.test, request: \"GET /api/checkout HTTP/1.1\", upstream: \"http://10.0.2.5:8000/api/checkout\", host: \"shop.example.test\""
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/24 01:32:43 [error] 902#902: *8015 upstream sent too big header while reading response header from upstream, client: 10.0.3.66, server: shop.example.test, request: \"GET /api/orders HTTP/1.1\", upstream: \"http://10.0.2.5:8000/api/orders\", host: \"shop.example.test\""
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-24 01:22:00.000 UTC [4902] LOG:  could not receive data from client: Connection reset by peer"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-24 01:26:03.000 UTC [5000] shop@shopdb FATAL:  sorry, too many clients already"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-24 01:26:04.000 UTC [5100] shop@shopdb FATAL:  remaining connection slots are reserved for non-replication superuser connections"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-24 01:26:12.000 UTC [5001] shop@shopdb FATAL:  sorry, too many clients already"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-24 01:26:19.000 UTC [5002] reports@shopdb FATAL:  sorry, too many clients already"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-24 01:26:20.000 UTC [5102] shop@shopdb FATAL:  remaining connection slots are reserved for non-replication superuser connections"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-24 01:26:26.000 UTC [5003] reports@shopdb FATAL:  sorry, too many clients already"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-24 01:26:31.000 UTC [5004] shop@shopdb FATAL:  sorry, too many clients already"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-24 01:26:32.000 UTC [5104] shop@shopdb FATAL:  remaining connection slots are reserved for non-replication superuser connections"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-24 01:26:40.000 UTC [5005] reports@shopdb FATAL:  sorry, too many clients already"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-24 01:26:44.000 UTC [5006] reports@shopdb FATAL:  sorry, too many clients already"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-24 01:26:45.000 UTC [5106] shop@shopdb FATAL:  remaining connection slots are reserved for non-replication superuser connections"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-24 01:26:52.000 UTC [5007] shop@shopdb FATAL:  sorry, too many clients already"
+     }
+    ],
+    "total_matches": 19,
+    "files": [
+     "logs/nginx-access.log",
+     "logs/nginx-error.log",
+     "logs/postgresql.log",
+     "logs/systemd.log"
+    ]
+   }
+  },
+  {
+   "tool": "recent_changes",
+   "args": {
+    "service": "postgres"
+   },
+   "result": {
+    "changes": []
+   }
+  },
+  {
+   "tool": "submit_ticket",
+   "args": {
+    "title": "PostgreSQL connection pool exhausted causing shop-api checkout failures",
+    "severity": "P1",
+    "services": [
+     "postgres",
+     "shop-api"
+    ],
+    "start_time": "2026-11-24T01:26:00Z",
+    "alerts": [
+     "4c6ac64848712f92",
+     "8a9e2d5138a474e6"
+    ],
+    "cause": "database_connections_exhausted",
+    "cause_summary": "PostgreSQL max_connections (100) is saturated, rejecting shop and reports connections, which drives shop-api 5xx errors on checkout and orders.",
+    "confidence": 0.9,
+    "evidence": [
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-24 01:26:03.000 UTC [5000] shop@shopdb FATAL:  sorry, too many clients already"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-24 01:26:04.000 UTC [5100] shop@shopdb FATAL:  remaining connection slots are reserved for non-replication superuser connections"
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/24 01:28:04 [error] 902#902: *8000 upstream sent too big header while reading response header from upstream, client: 10.0.3.73, server: shop.example.test, request: \"GET /api/checkout HTTP/1.1\", upstream: \"http://10.0.2.5:8000/api/checkout\", host: \"shop.example.test\""
+     }
+    ],
+    "next_steps": [
+     "Free or kill idle/long-running PostgreSQL connections on db-1 to restore slots.",
+     "Identify and fix the connection leak (shop@shopdb and reports@shopdb holding slots).",
+     "Monitor shop-api 5xx rate and checkout/orders success after recovery."
+    ]
+   },
+   "result": {
+    "accepted": true,
+    "ticket_number": 1
+   }
+  }
+ ],
+ "tool_calls": 3,
+ "final_message": "Ticket 1 filed for the PostgreSQL connection exhaustion causing shop-api checkout failures.",
+ "latency_s": 45.75,
+ "tokens_in": 14813,
+ "tokens_out": 2547,
+ "cost_usd": 0.0,
+ "error": null
+}

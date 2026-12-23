@@ -1,12 +1,78 @@
 # ops-triage-agent
 
-An agent that reads Prometheus Alertmanager alerts, searches logs, metrics and recent
-changes, groups related alerts and files one ticket per group. This repository holds
-the evaluation set the agent is built and scored against. The agent itself comes in a
-later part.
+An agent that reads a batch of Prometheus Alertmanager alerts, investigates with four tools
+over the incident's logs, metrics, changes and runbooks, groups related alerts and files one
+validated ticket per group.
 
-**The incidents are generated and hold no company data.** Every host, service, address,
-person and message in them is invented (`example.test` names and documentation IP ranges).
+## Held-out score
+
+Scored once on the 15 test incidents, 3 runs each (45 runs), with `nvidia/nemotron-3.5-super-vl-120b-a12b`
+on 2026-12-24. The test split was not used to tune anything. Full results are in
+[eval/REPORT.md](eval/REPORT.md) and [eval/results.json](eval/results.json).
+
+| Score | Agent | Rule baseline |
+|---|---|---|
+| **Cause accuracy** (headline) | **94.1%** | 41.2% |
+| Grouping pairwise F1 | 0.904 | 0.671 |
+| Evidence rate | 80.4% | 35.3% |
+| Severity match | 49.0% | 35.3% |
+| Latency per run | 65.4 s | under 0.01 s |
+| Cost per run | $0 (free trial key; 18,789 tokens in, 3,365 out) | $0 |
+
+Read the numbers with care. Severity is the weak spot: the agent often rates P1 where the
+answer key says P2. Latency was measured with three runs in parallel on a shared trial key.
+The incidents are generated, so the score says how the agent does on this set, not on real
+production traffic. The agent quoted 2 evidence lines out of 125 that are not in the logs.
+
+**This code was built with AI coding agents under the direction of its owner.** The incident
+data is generated and holds no company data.
+
+## How the model was chosen
+
+Nemotron 3.5 Lightning and Nemotron 3.5 Super VL were compared on the 10 dev incidents (3 runs
+each, results in `eval/dev/`). The prompt changed three times, against dev only.
+
+| Prompt | Lightning cause accuracy | Super VL cause accuracy | Super VL severity match |
+|---|---|---|---|
+| v1 | 55.6% (11 of 30 runs hit rate limits) | 69.4% | 44.4% |
+| v2 | 58.3% | 100.0% | 50.0% |
+| v3 (frozen, used on test) | not run | 94.4% | 63.9% |
+
+I kept v3 because it raised severity match by 14 points while cause accuracy stayed within
+the noise of 3 runs. Super VL was chosen for its higher cause accuracy.
+
+## Run it
+
+```
+python -m pip install -e ".[dev]"
+python -m pytest
+export NVIDIA_API_KEY=...        # any OpenAI-compatible key works
+python -m triage run dev-01      # TRIAGE_MODEL, TRIAGE_BASE_URL, TRIAGE_API_KEY pick the model
+python -m triage baseline dev-01
+python -m triage eval --split dev --runs 3 --out eval/dev/mine
+python -m triage eval --split test --runs 3   # writes eval/results.json and eval/REPORT.md
+```
+
+Settings: `TRIAGE_MODEL` (default `nvidia/nemotron-3.5-lightning-30b-a3b`), `TRIAGE_BASE_URL`
+(default NVIDIA's endpoint), `TRIAGE_API_KEY` or `NVIDIA_API_KEY`, and `TRIAGE_PRICE_IN` and
+`TRIAGE_PRICE_OUT` (dollars per million tokens, for the cost score). The test split should run
+once, at the end; change prompts only against dev.
+
+## How the agent works
+
+- `triage/agent.py` is the loop. It sends the alert batch to a chat model with five tools and
+  allows 8 tool calls per run in total. Six can be investigation; two stay free for
+  `submit_ticket`.
+- `search_logs`, `get_metric`, `recent_changes` and `read_runbook` (`triage/tools.py`) read the
+  incident's files and the runbooks in `triage/runbooks/`.
+- `submit_ticket` validates with Pydantic (`triage/ticket.py`, fields in
+  [docs/ticket-template.md](docs/ticket-template.md)) and returns errors to the model so it can fix
+  and resubmit.
+- `triage/baseline.py` is the rule baseline: the same service within 10 minutes is one group,
+  keywords in alerts and nearby log lines map to causes.
+- `triage/scoring.py` holds the scores; their definitions are at the end of `eval/REPORT.md`.
+- Saved agent runs with every tool call are in `eval/runs/` (test) and `eval/dev/v3-super-vl/runs/`
+  (dev), one file per run, for a demo to replay.
 
 ## The evaluation set
 

@@ -1,0 +1,358 @@
+{
+ "incident": "test-12",
+ "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+ "tickets": [
+  {
+   "title": "High packet loss and latency between api-1 and db-1",
+   "severity": "P2",
+   "services": [
+    "network",
+    "shop-api"
+   ],
+   "start_time": "2026-11-25T05:37:10Z",
+   "alerts": [
+    "4fa1647e9ff3c293",
+    "4932225b6c17b77a",
+    "59459ed3d962fdab"
+   ],
+   "cause": "network_loss_or_latency",
+   "cause_summary": "api-1 eth0 transmit queue timeout and carrier loss caused ~30% packet loss and ~800ms RTT to db-1, degrading shop-api.",
+   "confidence": 0.9,
+   "evidence": [
+    {
+     "file": "logs/systemd.log",
+     "line": "Nov 25 05:37:10 api-1 kernel: NETDEV WATCHDOG: eth0 (ena): transmit queue 0 timed out"
+    },
+    {
+     "file": "logs/systemd.log",
+     "line": "Nov 25 05:37:12 api-1 systemd-networkd[501]: eth0: Lost carrier"
+    },
+    {
+     "file": "logs/postgresql.log",
+     "line": "2026-11-25 05:38:02.000 UTC [7000] LOG:  could not receive data from client: Connection timed out"
+    }
+   ],
+   "next_steps": [
+    "Inspect api-1 eth0 interface and switch port for errors/discards; replace cable or port if faulty.",
+    "Route shop-api traffic away from the lossy api-1->db-1 path if a redundant path exists.",
+    "Monitor packet loss and RTT until restored; escalate to network team if carrier flaps persist."
+   ]
+  }
+ ],
+ "trace": [
+  {
+   "tool": "search_logs",
+   "args": {
+    "query": "error|fail|refused|timeout|packet|loss|latency|unreachable|dropped"
+   },
+   "result": {
+    "matches": [],
+    "total_matches": 0,
+    "files": [
+     "logs/nginx-access.log",
+     "logs/nginx-error.log",
+     "logs/postgresql.log",
+     "logs/systemd.log"
+    ]
+   }
+  },
+  {
+   "tool": "search_logs",
+   "args": {
+    "query": "packet|loss|latency|network|db-1|api-1|connection|slow|timeout"
+   },
+   "result": {
+    "matches": [
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-25 05:38:02.000 UTC [7000] LOG:  could not receive data from client: Connection timed out"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-25 05:38:02.000 UTC [7000] shop@shopdb LOG:  unexpected EOF on client connection with an open transaction"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-25 05:38:24.000 UTC [7001] LOG:  could not receive data from client: Connection timed out"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-25 05:38:24.000 UTC [7001] shop@shopdb LOG:  unexpected EOF on client connection with an open transaction"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-25 05:38:46.000 UTC [7002] LOG:  could not receive data from client: Connection timed out"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-25 05:38:46.000 UTC [7002] shop@shopdb LOG:  unexpected EOF on client connection with an open transaction"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-25 05:39:08.000 UTC [7003] LOG:  could not receive data from client: Connection timed out"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-25 05:39:08.000 UTC [7003] shop@shopdb LOG:  unexpected EOF on client connection with an open transaction"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-25 05:39:30.000 UTC [7004] LOG:  could not receive data from client: Connection timed out"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-25 05:39:30.000 UTC [7004] shop@shopdb LOG:  unexpected EOF on client connection with an open transaction"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-25 05:39:52.000 UTC [7005] LOG:  could not receive data from client: Connection timed out"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-25 05:39:52.000 UTC [7005] shop@shopdb LOG:  unexpected EOF on client connection with an open transaction"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 25 04:58:51 db-1 systemd[1]: Started logrotate.service - Rotate log files."
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 25 05:15:18 db-1 systemd[1]: Started logrotate.service - Rotate log files."
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 25 05:32:23 db-1 systemd[1]: Started logrotate.service - Rotate log files."
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 25 05:37:10 api-1 kernel: NETDEV WATCHDOG: eth0 (ena): transmit queue 0 timed out"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 25 05:37:12 api-1 systemd-networkd[501]: eth0: Lost carrier"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 25 05:37:18 api-1 systemd-networkd[501]: eth0: Gained carrier"
+     }
+    ],
+    "total_matches": 18,
+    "files": [
+     "logs/nginx-access.log",
+     "logs/nginx-error.log",
+     "logs/postgresql.log",
+     "logs/systemd.log"
+    ]
+   }
+  },
+  {
+   "tool": "get_metric",
+   "args": {
+    "name": "network",
+    "instance": "api-1"
+   },
+   "result": {
+    "series": [
+     {
+      "metric": "network_packet_loss_ratio",
+      "labels": {
+       "path": "api-1->db-1"
+      },
+      "points": [
+       [
+        "2026-11-25T04:58:00Z",
+        0.0
+       ],
+       [
+        "2026-11-25T05:02:00Z",
+        0.0
+       ],
+       [
+        "2026-11-25T05:06:00Z",
+        0.0
+       ],
+       [
+        "2026-11-25T05:10:00Z",
+        0.0
+       ],
+       [
+        "2026-11-25T05:14:00Z",
+        0.0
+       ],
+       [
+        "2026-11-25T05:18:00Z",
+        0.0
+       ],
+       [
+        "2026-11-25T05:22:00Z",
+        0.0
+       ],
+       [
+        "2026-11-25T05:26:00Z",
+        0.0
+       ],
+       [
+        "2026-11-25T05:30:00Z",
+        0.0
+       ],
+       [
+        "2026-11-25T05:34:00Z",
+        0.0
+       ],
+       [
+        "2026-11-25T05:38:00Z",
+        0.2289
+       ],
+       [
+        "2026-11-25T05:42:00Z",
+        0.3432
+       ],
+       [
+        "2026-11-25T05:46:00Z",
+        0.3385
+       ],
+       [
+        "2026-11-25T05:50:00Z",
+        0.3369
+       ],
+       [
+        "2026-11-25T05:54:00Z",
+        0.3392
+       ],
+       [
+        "2026-11-25T05:58:00Z",
+        0.341
+       ]
+      ],
+      "min": 0.0,
+      "max": 0.3432
+     },
+     {
+      "metric": "network_rtt_ms",
+      "labels": {
+       "path": "api-1->db-1"
+      },
+      "points": [
+       [
+        "2026-11-25T04:58:00Z",
+        0.595
+       ],
+       [
+        "2026-11-25T05:02:00Z",
+        0.5982
+       ],
+       [
+        "2026-11-25T05:06:00Z",
+        0.6019
+       ],
+       [
+        "2026-11-25T05:10:00Z",
+        0.5944
+       ],
+       [
+        "2026-11-25T05:14:00Z",
+        0.6047
+       ],
+       [
+        "2026-11-25T05:18:00Z",
+        0.6057
+       ],
+       [
+        "2026-11-25T05:22:00Z",
+        0.6045
+       ],
+       [
+        "2026-11-25T05:26:00Z",
+        0.5975
+       ],
+       [
+        "2026-11-25T05:30:00Z",
+        0.5958
+       ],
+       [
+        "2026-11-25T05:34:00Z",
+        0.6015
+       ],
+       [
+        "2026-11-25T05:38:00Z",
+        550.1367
+       ],
+       [
+        "2026-11-25T05:42:00Z",
+        822.8203
+       ],
+       [
+        "2026-11-25T05:46:00Z",
+        826.5027
+       ],
+       [
+        "2026-11-25T05:50:00Z",
+        827.3003
+       ],
+       [
+        "2026-11-25T05:54:00Z",
+        816.7518
+       ],
+       [
+        "2026-11-25T05:58:00Z",
+        814.7998
+       ]
+      ],
+      "min": 0.5942,
+      "max": 827.3003
+     }
+    ]
+   }
+  },
+  {
+   "tool": "submit_ticket",
+   "args": {
+    "title": "High packet loss and latency between api-1 and db-1",
+    "severity": "P2",
+    "services": [
+     "network",
+     "shop-api"
+    ],
+    "start_time": "2026-11-25T05:37:10Z",
+    "alerts": [
+     "4fa1647e9ff3c293",
+     "4932225b6c17b77a",
+     "59459ed3d962fdab"
+    ],
+    "cause": "network_loss_or_latency",
+    "cause_summary": "api-1 eth0 transmit queue timeout and carrier loss caused ~30% packet loss and ~800ms RTT to db-1, degrading shop-api.",
+    "confidence": 0.9,
+    "evidence": [
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 25 05:37:10 api-1 kernel: NETDEV WATCHDOG: eth0 (ena): transmit queue 0 timed out"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 25 05:37:12 api-1 systemd-networkd[501]: eth0: Lost carrier"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-25 05:38:02.000 UTC [7000] LOG:  could not receive data from client: Connection timed out"
+     }
+    ],
+    "next_steps": [
+     "Inspect api-1 eth0 interface and switch port for errors/discards; replace cable or port if faulty.",
+     "Route shop-api traffic away from the lossy api-1->db-1 path if a redundant path exists.",
+     "Monitor packet loss and RTT until restored; escalate to network team if carrier flaps persist."
+    ]
+   },
+   "result": {
+    "accepted": true,
+    "ticket_number": 1
+   }
+  }
+ ],
+ "tool_calls": 4,
+ "final_message": "Ticket 1 filed for the network fault between api-1 and db-1; the SSL cert and staging NTP alerts were correctly excluded as noise.",
+ "latency_s": 65.17,
+ "tokens_in": 19130,
+ "tokens_out": 3198,
+ "cost_usd": 0.0,
+ "error": null
+}
