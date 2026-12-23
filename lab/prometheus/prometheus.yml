@@ -1,0 +1,9 @@
+global: {scrape_interval: 5s, evaluation_interval: 5s}
+rule_files: [rules.yml]
+alerting:
+  alertmanagers: [{static_configs: [{targets: ["alertmanager:9093"]}]}]
+scrape_configs:
+  - job_name: shop-api
+    static_configs: [{targets: ["shop-api:8000"]}]
+  - job_name: postgres
+    static_configs: [{targets: ["postgres-exporter:9187"]}]

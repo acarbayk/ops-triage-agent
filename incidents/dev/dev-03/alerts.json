@@ -1,0 +1,93 @@
+{
+  "version": "4",
+  "groupKey": "{}:{severity=~\"critical|warning|info\"}",
+  "truncatedAlerts": 0,
+  "status": "firing",
+  "receiver": "ops-triage",
+  "groupLabels": {},
+  "commonLabels": {},
+  "commonAnnotations": {},
+  "externalURL": "http://alertmanager.example.test:9093",
+  "alerts": [
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "IcmpProbeSlowStaging",
+        "instance": "probe-1",
+        "service": "blackbox",
+        "severity": "info"
+      },
+      "annotations": {
+        "summary": "Staging gateway ping round trip at 38 ms"
+      },
+      "startsAt": "2026-11-06T10:04:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=IcmpProbeSlowStaging",
+      "fingerprint": "02b2443f98a71186"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "HostCpuSaturated",
+        "instance": "api-1",
+        "service": "shop-api",
+        "severity": "warning"
+      },
+      "annotations": {
+        "summary": "CPU usage on api-1 above 95% for 10 minutes"
+      },
+      "startsAt": "2026-11-06T10:05:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=HostCpuSaturated",
+      "fingerprint": "99558be831d277c9"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "JobRunLate",
+        "instance": "tools-1",
+        "service": "cron",
+        "severity": "info"
+      },
+      "annotations": {
+        "summary": "Weekly log-cleanup job started 4 minutes late"
+      },
+      "startsAt": "2026-11-06T10:07:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=JobRunLate",
+      "fingerprint": "8ccecb7f686774bb"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "ContainerRestartedOnce",
+        "instance": "tools-1",
+        "service": "grafana",
+        "severity": "info"
+      },
+      "annotations": {
+        "summary": "Container grafana restarted once in the last hour"
+      },
+      "startsAt": "2026-11-06T10:08:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=ContainerRestartedOnce",
+      "fingerprint": "698e12f6d9d2333a"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "ApiLatencyHigh",
+        "instance": "api-1",
+        "service": "shop-api",
+        "severity": "warning"
+      },
+      "annotations": {
+        "summary": "shop-api p95 latency above 4 seconds"
+      },
+      "startsAt": "2026-11-06T10:08:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=ApiLatencyHigh",
+      "fingerprint": "90a1160d7587f487"
+    }
+  ]
+}

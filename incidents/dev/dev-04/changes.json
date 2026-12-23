@@ -1,0 +1,16 @@
+[
+  {
+    "time": "2026-11-05T05:31:00Z",
+    "type": "deploy",
+    "service": "docs-site",
+    "description": "Deploy docs-site v0.9.4",
+    "author": "pipeline"
+  },
+  {
+    "time": "2026-11-05T06:01:00Z",
+    "type": "config",
+    "service": "prometheus",
+    "description": "Add scrape job for staging-1",
+    "author": "a.kaya"
+  }
+]

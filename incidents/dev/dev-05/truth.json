@@ -1,0 +1,31 @@
+{
+  "id": "dev-05",
+  "split": "dev",
+  "groups": [
+    {
+      "alerts": [
+        "edb33e067e076fdc",
+        "ac3d294e0e3d2033"
+      ],
+      "cause": "database_locks",
+      "severity": "P2",
+      "evidence": [
+        {
+          "file": "logs/postgresql.log",
+          "line": "2026-11-08 16:30:00.000 UTC [6100] shop@shopdb LOG:  process 6100 still waiting for ShareLock on transaction 99231 after 1000.102 ms"
+        },
+        {
+          "file": "logs/postgresql.log",
+          "line": "2026-11-08 16:32:12.000 UTC [6107] shop@shopdb ERROR:  deadlock detected"
+        },
+        {
+          "file": "logs/postgresql.log",
+          "line": "2026-11-08 16:33:40.000 UTC [6021] shop@shopdb LOG:  duration: 412551.220 ms  statement: SELECT * FROM inventory WHERE sku = 'SKU-2291' FOR UPDATE"
+        }
+      ]
+    }
+  ],
+  "unrelated_alerts": [
+    "a9dee46d64964cfe"
+  ]
+}

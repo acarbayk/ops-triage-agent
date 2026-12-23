@@ -1,0 +1,12 @@
+2026-11-21 06:51:52.000 UTC [1100] LOG:  checkpoint starting: time
+2026-11-21 06:52:23.000 UTC [1100] LOG:  checkpoint complete: wrote 412 buffers (2.5%); write=30.012 s, sync=0.004 s
+2026-11-21 07:02:58.000 UTC [1101] LOG:  checkpoint starting: time
+2026-11-21 07:03:29.000 UTC [1101] LOG:  checkpoint complete: wrote 412 buffers (2.5%); write=30.012 s, sync=0.004 s
+2026-11-21 07:13:46.000 UTC [1102] LOG:  checkpoint starting: time
+2026-11-21 07:14:17.000 UTC [1102] LOG:  checkpoint complete: wrote 412 buffers (2.5%); write=30.012 s, sync=0.004 s
+2026-11-21 07:24:06.000 UTC [1103] LOG:  checkpoint starting: time
+2026-11-21 07:24:37.000 UTC [1103] LOG:  checkpoint complete: wrote 412 buffers (2.5%); write=30.012 s, sync=0.004 s
+2026-11-21 07:35:14.000 UTC [1104] LOG:  checkpoint starting: time
+2026-11-21 07:35:45.000 UTC [1104] LOG:  checkpoint complete: wrote 412 buffers (2.5%); write=30.012 s, sync=0.004 s
+2026-11-21 07:46:23.000 UTC [1105] LOG:  checkpoint starting: time
+2026-11-21 07:46:54.000 UTC [1105] LOG:  checkpoint complete: wrote 412 buffers (2.5%); write=30.012 s, sync=0.004 s

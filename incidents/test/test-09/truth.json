@@ -1,0 +1,28 @@
+{
+  "id": "test-09",
+  "split": "test",
+  "groups": [
+    {
+      "alerts": [
+        "bfd27e3eacf58e2c",
+        "d2365ab63bcbd36c"
+      ],
+      "cause": "dns_failure",
+      "severity": "P2",
+      "evidence": [
+        {
+          "file": "logs/systemd.log",
+          "line": "Nov 22 22:09:00 edge-1 systemd-resolved[612]: Server returned error: SERVFAIL, retrying transaction with reduced feature level UDP."
+        },
+        {
+          "file": "logs/nginx-error.log",
+          "line": "2026/11/22 22:09:04 [error] 902#902: *9700 payments.internal.example.test could not be resolved (2: Server failure), client: 10.0.3.70, server: shop.example.test, request: \"POST /api/checkout HTTP/1.1\""
+        }
+      ]
+    }
+  ],
+  "unrelated_alerts": [
+    "733898e0e1ba0475",
+    "134a9be20ce2cf7a"
+  ]
+}

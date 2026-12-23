@@ -1,0 +1,17 @@
+2026-11-11 01:35:51.000 UTC [1100] LOG:  checkpoint starting: time
+2026-11-11 01:36:22.000 UTC [1100] LOG:  checkpoint complete: wrote 412 buffers (2.5%); write=30.012 s, sync=0.004 s
+2026-11-11 01:46:26.000 UTC [1101] LOG:  checkpoint starting: time
+2026-11-11 01:46:57.000 UTC [1101] LOG:  checkpoint complete: wrote 412 buffers (2.5%); write=30.012 s, sync=0.004 s
+2026-11-11 01:57:38.000 UTC [1102] LOG:  checkpoint starting: time
+2026-11-11 01:58:09.000 UTC [1102] LOG:  checkpoint complete: wrote 412 buffers (2.5%); write=30.012 s, sync=0.004 s
+2026-11-11 02:08:36.000 UTC [1103] LOG:  checkpoint starting: time
+2026-11-11 02:09:07.000 UTC [1103] LOG:  checkpoint complete: wrote 412 buffers (2.5%); write=30.012 s, sync=0.004 s
+2026-11-11 02:19:49.000 UTC [1104] LOG:  checkpoint starting: time
+2026-11-11 02:20:11.000 UTC [8200] reports@shopdb LOG:  duration: 41000.300 ms  statement: SELECT o.customer_id, sum(i.price * i.qty) FROM orders o JOIN order_items i ON i.order_id = o.id GROUP BY o.customer_id
+2026-11-11 02:20:20.000 UTC [1104] LOG:  checkpoint complete: wrote 412 buffers (2.5%); write=30.012 s, sync=0.004 s
+2026-11-11 02:21:11.000 UTC [8201] reports@shopdb LOG:  duration: 44300.301 ms  statement: SELECT o.customer_id, sum(i.price * i.qty) FROM orders o JOIN order_items i ON i.order_id = o.id GROUP BY o.customer_id
+2026-11-11 02:22:11.000 UTC [8202] reports@shopdb LOG:  duration: 47600.302 ms  statement: SELECT o.customer_id, sum(i.price * i.qty) FROM orders o JOIN order_items i ON i.order_id = o.id GROUP BY o.customer_id
+2026-11-11 02:23:11.000 UTC [8203] reports@shopdb LOG:  duration: 50900.303 ms  statement: SELECT o.customer_id, sum(i.price * i.qty) FROM orders o JOIN order_items i ON i.order_id = o.id GROUP BY o.customer_id
+2026-11-11 02:24:11.000 UTC [8204] reports@shopdb LOG:  duration: 54200.304 ms  statement: SELECT o.customer_id, sum(i.price * i.qty) FROM orders o JOIN order_items i ON i.order_id = o.id GROUP BY o.customer_id
+2026-11-11 02:30:24.000 UTC [1105] LOG:  checkpoint starting: time
+2026-11-11 02:30:55.000 UTC [1105] LOG:  checkpoint complete: wrote 412 buffers (2.5%); write=30.012 s, sync=0.004 s

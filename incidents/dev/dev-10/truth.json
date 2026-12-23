@@ -1,0 +1,34 @@
+{
+  "id": "dev-10",
+  "split": "dev",
+  "groups": [
+    {
+      "alerts": [
+        "a4e5e3fdb92bfc95",
+        "9e423113f42228cf",
+        "3cc3adf228019a3c"
+      ],
+      "cause": "network_loss_or_latency",
+      "severity": "P2",
+      "evidence": [
+        {
+          "file": "logs/systemd.log",
+          "line": "Nov 13 21:46:10 api-1 kernel: NETDEV WATCHDOG: eth0 (ena): transmit queue 0 timed out"
+        },
+        {
+          "file": "logs/postgresql.log",
+          "line": "2026-11-13 21:47:02.000 UTC [7000] LOG:  could not receive data from client: Connection timed out"
+        },
+        {
+          "file": "logs/postgresql.log",
+          "line": "2026-11-13 21:47:24.000 UTC [7001] shop@shopdb LOG:  unexpected EOF on client connection with an open transaction"
+        }
+      ]
+    }
+  ],
+  "unrelated_alerts": [
+    "5552e0ef36e6b5bf",
+    "17e5e4b43fb44fb3",
+    "6286fb8b157090f4"
+  ]
+}

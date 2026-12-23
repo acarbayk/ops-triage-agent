@@ -1,0 +1,25 @@
+2026-11-07 08:40:17.000 UTC [1100] LOG:  checkpoint starting: time
+2026-11-07 08:40:48.000 UTC [1100] LOG:  checkpoint complete: wrote 412 buffers (2.5%); write=30.012 s, sync=0.004 s
+2026-11-07 08:51:26.000 UTC [1101] LOG:  checkpoint starting: time
+2026-11-07 08:51:57.000 UTC [1101] LOG:  checkpoint complete: wrote 412 buffers (2.5%); write=30.012 s, sync=0.004 s
+2026-11-07 09:02:00.000 UTC [1102] LOG:  checkpoint starting: time
+2026-11-07 09:02:31.000 UTC [1102] LOG:  checkpoint complete: wrote 412 buffers (2.5%); write=30.012 s, sync=0.004 s
+2026-11-07 09:13:21.000 UTC [1103] LOG:  checkpoint starting: time
+2026-11-07 09:13:52.000 UTC [1103] LOG:  checkpoint complete: wrote 412 buffers (2.5%); write=30.012 s, sync=0.004 s
+2026-11-07 09:16:00.000 UTC [4902] LOG:  could not receive data from client: Connection reset by peer
+2026-11-07 09:20:00.000 UTC [5000] shop@shopdb FATAL:  sorry, too many clients already
+2026-11-07 09:20:01.000 UTC [5100] shop@shopdb FATAL:  remaining connection slots are reserved for non-replication superuser connections
+2026-11-07 09:20:07.000 UTC [5001] shop@shopdb FATAL:  sorry, too many clients already
+2026-11-07 09:20:16.000 UTC [5002] shop@shopdb FATAL:  sorry, too many clients already
+2026-11-07 09:20:17.000 UTC [5102] shop@shopdb FATAL:  remaining connection slots are reserved for non-replication superuser connections
+2026-11-07 09:20:23.000 UTC [5003] reports@shopdb FATAL:  sorry, too many clients already
+2026-11-07 09:20:29.000 UTC [5004] shop@shopdb FATAL:  sorry, too many clients already
+2026-11-07 09:20:30.000 UTC [5104] shop@shopdb FATAL:  remaining connection slots are reserved for non-replication superuser connections
+2026-11-07 09:20:38.000 UTC [5005] shop@shopdb FATAL:  sorry, too many clients already
+2026-11-07 09:20:43.000 UTC [5006] shop@shopdb FATAL:  sorry, too many clients already
+2026-11-07 09:20:44.000 UTC [5106] shop@shopdb FATAL:  remaining connection slots are reserved for non-replication superuser connections
+2026-11-07 09:20:53.000 UTC [5007] reports@shopdb FATAL:  sorry, too many clients already
+2026-11-07 09:24:59.000 UTC [1104] LOG:  checkpoint starting: time
+2026-11-07 09:25:30.000 UTC [1104] LOG:  checkpoint complete: wrote 412 buffers (2.5%); write=30.012 s, sync=0.004 s
+2026-11-07 09:35:16.000 UTC [1105] LOG:  checkpoint starting: time
+2026-11-07 09:35:47.000 UTC [1105] LOG:  checkpoint complete: wrote 412 buffers (2.5%); write=30.012 s, sync=0.004 s

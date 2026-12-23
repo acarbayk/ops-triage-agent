@@ -1,0 +1,93 @@
+{
+  "version": "4",
+  "groupKey": "{}:{severity=~\"critical|warning|info\"}",
+  "truncatedAlerts": 0,
+  "status": "firing",
+  "receiver": "ops-triage",
+  "groupLabels": {},
+  "commonLabels": {},
+  "commonAnnotations": {},
+  "externalURL": "http://alertmanager.example.test:9093",
+  "alerts": [
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "ContainerRestartedOnce",
+        "instance": "tools-1",
+        "service": "grafana",
+        "severity": "info"
+      },
+      "annotations": {
+        "summary": "Container grafana restarted once in the last hour"
+      },
+      "startsAt": "2026-11-26T13:59:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=ContainerRestartedOnce",
+      "fingerprint": "77cc766316eefbd1"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "HostMemoryCritical",
+        "instance": "api-1",
+        "service": "shop-api",
+        "severity": "critical"
+      },
+      "annotations": {
+        "summary": "Available memory on api-1 below 4% for 5 minutes"
+      },
+      "startsAt": "2026-11-26T14:03:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=HostMemoryCritical",
+      "fingerprint": "8746f01ee47c4064"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "PostgresLocksWaiting",
+        "instance": "db-1",
+        "service": "postgres",
+        "severity": "warning"
+      },
+      "annotations": {
+        "summary": "More than 20 PostgreSQL sessions waiting on locks"
+      },
+      "startsAt": "2026-11-26T14:05:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=PostgresLocksWaiting",
+      "fingerprint": "e08ed8ad121478b0"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "ServiceRestarting",
+        "instance": "api-1",
+        "service": "shop-api",
+        "severity": "warning"
+      },
+      "annotations": {
+        "summary": "shop-api restarted 3 times in 10 minutes"
+      },
+      "startsAt": "2026-11-26T14:07:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=ServiceRestarting",
+      "fingerprint": "d19feab0ada88392"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "CheckoutSlow",
+        "instance": "api-1",
+        "service": "shop-api",
+        "severity": "warning"
+      },
+      "annotations": {
+        "summary": "Checkout p95 latency above 10 seconds"
+      },
+      "startsAt": "2026-11-26T14:07:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=CheckoutSlow",
+      "fingerprint": "e36870ecc1aef421"
+    }
+  ]
+}

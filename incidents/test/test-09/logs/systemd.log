@@ -1,0 +1,9 @@
+Nov 22 21:29:22 db-1 systemd[1]: Started logrotate.service - Rotate log files.
+Nov 22 21:46:31 db-1 systemd[1]: Started logrotate.service - Rotate log files.
+Nov 22 22:03:57 db-1 systemd[1]: Started logrotate.service - Rotate log files.
+Nov 22 22:08:00 probe-1 blackbox_exporter[390]: probe to staging-gw succeeded in 38 ms
+Nov 22 22:08:30 edge-1 systemd-resolved[612]: Using degraded feature set UDP instead of UDP+EDNS0 for DNS server 10.0.0.2.
+Nov 22 22:09:00 edge-1 systemd-resolved[612]: Server returned error: SERVFAIL, retrying transaction with reduced feature level UDP.
+Nov 22 22:09:30 edge-1 systemd-resolved[612]: Server returned error: SERVFAIL, retrying transaction with reduced feature level UDP.
+Nov 22 22:10:00 edge-1 systemd-resolved[612]: Server returned error: SERVFAIL, retrying transaction with reduced feature level UDP.
+Nov 22 22:12:00 mail-1 certbot[1500]: Certificate mail.example.test not yet due for renewal; 38 days remain

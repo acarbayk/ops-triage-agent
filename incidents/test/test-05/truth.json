@@ -1,0 +1,31 @@
+{
+  "id": "test-05",
+  "split": "test",
+  "groups": [
+    {
+      "alerts": [
+        "1938bd14711b7561",
+        "542f03a3c3963a08"
+      ],
+      "cause": "bad_deploy_or_config_change",
+      "severity": "P2",
+      "evidence": [
+        {
+          "file": "logs/systemd.log",
+          "line": "Nov 18 17:54:55 edge-1 nginx[3301]: nginx: [emerg] unknown directive \"proxy_pas\" in /etc/nginx/conf.d/shop.conf:14"
+        },
+        {
+          "file": "logs/systemd.log",
+          "line": "Nov 18 17:54:57 edge-1 systemd[1]: Failed to reload nginx.service - A high performance web server."
+        },
+        {
+          "file": "logs/nginx-access.log",
+          "line": "10.0.3.60 - - [18/Nov/2026:17:55:00 +0000] \"GET /api/products HTTP/1.1\" 404 146 \"-\" \"Mozilla/5.0\" rt=0.001 urt=-"
+        }
+      ]
+    }
+  ],
+  "unrelated_alerts": [
+    "a58c636f10f97dbc"
+  ]
+}

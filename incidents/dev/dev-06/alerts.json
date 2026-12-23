@@ -1,0 +1,109 @@
+{
+  "version": "4",
+  "groupKey": "{}:{severity=~\"critical|warning|info\"}",
+  "truncatedAlerts": 0,
+  "status": "firing",
+  "receiver": "ops-triage",
+  "groupLabels": {},
+  "commonLabels": {},
+  "commonAnnotations": {},
+  "externalURL": "http://alertmanager.example.test:9093",
+  "alerts": [
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "IcmpProbeSlowStaging",
+        "instance": "probe-1",
+        "service": "blackbox",
+        "severity": "info"
+      },
+      "annotations": {
+        "summary": "Staging gateway ping round trip at 38 ms"
+      },
+      "startsAt": "2026-11-09T10:56:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=IcmpProbeSlowStaging",
+      "fingerprint": "550ef2667a7173aa"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "StagingScrapeFlapping",
+        "instance": "staging-1",
+        "service": "prometheus",
+        "severity": "info"
+      },
+      "annotations": {
+        "summary": "Scrape target staging-1:9100 flapped twice in an hour"
+      },
+      "startsAt": "2026-11-09T10:56:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=StagingScrapeFlapping",
+      "fingerprint": "590f7e2fab13b86f"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "LowSwapUsage",
+        "instance": "tools-1",
+        "service": "node",
+        "severity": "info"
+      },
+      "annotations": {
+        "summary": "Swap usage on tools-1 at 12%"
+      },
+      "startsAt": "2026-11-09T10:57:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=LowSwapUsage",
+      "fingerprint": "cde55bf2b93a7179"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "ContainerRestartedOnce",
+        "instance": "tools-1",
+        "service": "grafana",
+        "severity": "info"
+      },
+      "annotations": {
+        "summary": "Container grafana restarted once in the last hour"
+      },
+      "startsAt": "2026-11-09T10:57:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=ContainerRestartedOnce",
+      "fingerprint": "ee8e98f2203a016a"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "ApiHighErrorRate",
+        "instance": "api-1",
+        "service": "shop-api",
+        "severity": "critical"
+      },
+      "annotations": {
+        "summary": "shop-api 5xx rate above 50%"
+      },
+      "startsAt": "2026-11-09T11:02:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=ApiHighErrorRate",
+      "fingerprint": "772f1bfad0eeba59"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "ServiceFlapping",
+        "instance": "api-1",
+        "service": "shop-api",
+        "severity": "critical"
+      },
+      "annotations": {
+        "summary": "shop-api restarted 6 times in 5 minutes"
+      },
+      "startsAt": "2026-11-09T11:03:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=ServiceFlapping",
+      "fingerprint": "3fbc0b576ca5821f"
+    }
+  ]
+}

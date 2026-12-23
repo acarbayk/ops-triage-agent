@@ -1,0 +1,49 @@
+{
+  "id": "test-13",
+  "split": "test",
+  "groups": [
+    {
+      "alerts": [
+        "8746f01ee47c4064",
+        "d19feab0ada88392"
+      ],
+      "cause": "memory_exhaustion",
+      "severity": "P2",
+      "evidence": [
+        {
+          "file": "logs/systemd.log",
+          "line": "Nov 26 14:05:29 api-1 kernel: Out of memory: Killed process 4100 (gunicorn) total-vm:6200000kB, anon-rss:5100000kB, file-rss:0kB, shmem-rss:0kB, UID:998"
+        },
+        {
+          "file": "logs/systemd.log",
+          "line": "Nov 26 14:07:09 api-1 systemd[1]: shop-api.service: A process of this unit has been killed by the OOM killer."
+        }
+      ]
+    },
+    {
+      "alerts": [
+        "e08ed8ad121478b0",
+        "e36870ecc1aef421"
+      ],
+      "cause": "database_locks",
+      "severity": "P2",
+      "evidence": [
+        {
+          "file": "logs/postgresql.log",
+          "line": "2026-11-26 14:04:00.000 UTC [6100] shop@shopdb LOG:  process 6100 still waiting for ShareLock on transaction 99231 after 1000.102 ms"
+        },
+        {
+          "file": "logs/postgresql.log",
+          "line": "2026-11-26 14:06:12.000 UTC [6107] shop@shopdb ERROR:  deadlock detected"
+        },
+        {
+          "file": "logs/postgresql.log",
+          "line": "2026-11-26 14:07:40.000 UTC [6021] shop@shopdb LOG:  duration: 412551.220 ms  statement: SELECT * FROM inventory WHERE sku = 'SKU-2291' FOR UPDATE"
+        }
+      ]
+    }
+  ],
+  "unrelated_alerts": [
+    "77cc766316eefbd1"
+  ]
+}

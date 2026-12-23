@@ -1,0 +1,5 @@
+Nov  7 08:40:35 db-1 systemd[1]: Started logrotate.service - Rotate log files.
+Nov  7 08:57:29 db-1 systemd[1]: Started logrotate.service - Rotate log files.
+Nov  7 09:14:26 db-1 systemd[1]: Started logrotate.service - Rotate log files.
+Nov  7 09:22:00 backup-1 backup-rotate[2110]: archive rotation kept 14 daily snapshots; volume at 71%
+Nov  7 09:22:00 probe-1 blackbox_exporter[390]: probe to staging-gw succeeded in 38 ms

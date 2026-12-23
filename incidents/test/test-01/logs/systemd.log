@@ -1,0 +1,16 @@
+Nov 14 03:38:32 db-1 systemd[1]: Started logrotate.service - Rotate log files.
+Nov 14 03:55:12 db-1 systemd[1]: Started logrotate.service - Rotate log files.
+Nov 14 04:12:40 db-1 systemd[1]: Started logrotate.service - Rotate log files.
+Nov 14 04:17:00 tools-1 systemd[1]: log-cleanup.timer: Triggering unit log-cleanup.service (delayed by RandomizedDelaySec).
+Nov 14 04:20:01 worker-1 kernel: Out of memory: Killed process 4100 (python3) total-vm:6200000kB, anon-rss:5100000kB, file-rss:0kB, shmem-rss:0kB, UID:998
+Nov 14 04:20:02 worker-1 systemd[1]: report-worker.service: A process of this unit has been killed by the OOM killer.
+Nov 14 04:20:04 worker-1 systemd[1]: report-worker.service: Failed with result 'oom-kill'.
+Nov 14 04:20:09 worker-1 systemd[1]: report-worker.service: Scheduled restart job, restart counter is at 1.
+Nov 14 04:22:28 worker-1 kernel: Out of memory: Killed process 4137 (python3) total-vm:6201000kB, anon-rss:5100900kB, file-rss:0kB, shmem-rss:0kB, UID:998
+Nov 14 04:22:29 worker-1 systemd[1]: report-worker.service: A process of this unit has been killed by the OOM killer.
+Nov 14 04:22:31 worker-1 systemd[1]: report-worker.service: Failed with result 'oom-kill'.
+Nov 14 04:22:36 worker-1 systemd[1]: report-worker.service: Scheduled restart job, restart counter is at 2.
+Nov 14 04:24:03 worker-1 kernel: Out of memory: Killed process 4174 (python3) total-vm:6202000kB, anon-rss:5101800kB, file-rss:0kB, shmem-rss:0kB, UID:998
+Nov 14 04:24:04 worker-1 systemd[1]: report-worker.service: A process of this unit has been killed by the OOM killer.
+Nov 14 04:24:06 worker-1 systemd[1]: report-worker.service: Failed with result 'oom-kill'.
+Nov 14 04:24:11 worker-1 systemd[1]: report-worker.service: Scheduled restart job, restart counter is at 3.

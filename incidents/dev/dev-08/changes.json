@@ -1,0 +1,23 @@
+[
+  {
+    "time": "2026-11-08T07:40:00Z",
+    "type": "deploy",
+    "service": "backup-agent",
+    "description": "Upgrade backup-agent to 3.2.1",
+    "author": "pipeline"
+  },
+  {
+    "time": "2026-11-09T20:32:00Z",
+    "type": "config",
+    "service": "grafana",
+    "description": "Update dashboard folder permissions",
+    "author": "a.kaya"
+  },
+  {
+    "time": "2026-11-10T02:17:00Z",
+    "type": "config",
+    "service": "report-batch",
+    "description": "Move report-batch.timer from 03:30 to 02:17 to match new finance deadline",
+    "author": "finance-automation"
+  }
+]

@@ -1,0 +1,77 @@
+{
+  "version": "4",
+  "groupKey": "{}:{severity=~\"critical|warning|info\"}",
+  "truncatedAlerts": 0,
+  "status": "firing",
+  "receiver": "ops-triage",
+  "groupLabels": {},
+  "commonLabels": {},
+  "commonAnnotations": {},
+  "externalURL": "http://alertmanager.example.test:9093",
+  "alerts": [
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "PostgresConnectionsHigh",
+        "instance": "db-1",
+        "service": "postgres",
+        "severity": "critical"
+      },
+      "annotations": {
+        "summary": "PostgreSQL connections at 100% of max_connections (100)"
+      },
+      "startsAt": "2026-11-07T09:20:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=PostgresConnectionsHigh",
+      "fingerprint": "f97dc6a986c353c0"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "ApiHighErrorRate",
+        "instance": "api-1",
+        "service": "shop-api",
+        "severity": "critical"
+      },
+      "annotations": {
+        "summary": "shop-api 5xx rate above 25%"
+      },
+      "startsAt": "2026-11-07T09:22:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=ApiHighErrorRate",
+      "fingerprint": "411d9e6b16e4b1bf"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "ArchiveVolumeFilling",
+        "instance": "backup-1",
+        "service": "backup",
+        "severity": "warning"
+      },
+      "annotations": {
+        "summary": "Volume /srv/archive on backup-1 is 71% full and growing 0.4% a day"
+      },
+      "startsAt": "2026-11-07T09:23:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=ArchiveVolumeFilling",
+      "fingerprint": "7f133bb10733fb78"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "IcmpProbeSlowStaging",
+        "instance": "probe-1",
+        "service": "blackbox",
+        "severity": "info"
+      },
+      "annotations": {
+        "summary": "Staging gateway ping round trip at 38 ms"
+      },
+      "startsAt": "2026-11-07T09:23:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=IcmpProbeSlowStaging",
+      "fingerprint": "ac1c2b4cbce5c1a9"
+    }
+  ]
+}

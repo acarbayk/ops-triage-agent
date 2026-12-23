@@ -1,0 +1,51 @@
+{
+  "id": "dev-09",
+  "split": "dev",
+  "groups": [
+    {
+      "alerts": [
+        "5ba405469ba34539",
+        "5050edfbf47c18d4"
+      ],
+      "cause": "upstream_dependency_down",
+      "severity": "P2",
+      "evidence": [
+        {
+          "file": "logs/systemd.log",
+          "line": "Nov 12 13:08:03 api-1 shop-api[812]: payment gateway request failed: 503 Service Unavailable from https://paygate.example.test/v1/charges (attempt 3/3)"
+        },
+        {
+          "file": "logs/systemd.log",
+          "line": "Nov 12 13:09:03 api-1 shop-api[812]: circuit breaker open for paygate: 20 failures in 60s"
+        }
+      ]
+    },
+    {
+      "alerts": [
+        "2c634b9739321b06",
+        "8789cf4b862cc0aa",
+        "ee873cc1280a05f1"
+      ],
+      "cause": "cache_down",
+      "severity": "P2",
+      "evidence": [
+        {
+          "file": "logs/systemd.log",
+          "line": "Nov 12 13:09:53 cache-1 systemd[1]: redis-server.service: Main process exited, code=exited, status=1/FAILURE"
+        },
+        {
+          "file": "logs/systemd.log",
+          "line": "Nov 12 13:09:54 cache-1 redis-server[1402]: # Can't open the append only file: Permission denied"
+        },
+        {
+          "file": "logs/systemd.log",
+          "line": "Nov 12 13:10:10 api-1 shop-api[812]: redis.exceptions.ConnectionError: Error 111 connecting to cache-1:6379. Connection refused."
+        }
+      ]
+    }
+  ],
+  "unrelated_alerts": [
+    "0c7de1cf498b9d7a",
+    "3d983442a2aa8976"
+  ]
+}

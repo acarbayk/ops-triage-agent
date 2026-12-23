@@ -1,0 +1,22 @@
+Nov 28 12:56:31 db-1 systemd[1]: Started logrotate.service - Rotate log files.
+Nov 28 13:13:07 db-1 systemd[1]: Started logrotate.service - Rotate log files.
+Nov 28 13:29:00 backup-1 backup-rotate[2110]: archive rotation kept 14 daily snapshots; volume at 71%
+Nov 28 13:30:55 db-1 systemd[1]: Started logrotate.service - Rotate log files.
+Nov 28 13:33:20 api-1 systemd[1]: Started shop-api.service - Shop API (v2.14.0).
+Nov 28 13:34:00 tools-1 dockerd[880]: container grafana restarted by user (docker restart grafana)
+Nov 28 13:36:05 api-1 shop-api[7100]: ModuleNotFoundError: No module named 'pricing_v3'
+Nov 28 13:36:05 api-1 systemd[1]: shop-api.service: Main process exited, code=exited, status=1/FAILURE
+Nov 28 13:36:05 api-1 systemd[1]: shop-api.service: Scheduled restart job, restart counter is at 1.
+Nov 28 13:36:50 api-1 shop-api[7101]: ModuleNotFoundError: No module named 'pricing_v3'
+Nov 28 13:36:50 api-1 systemd[1]: shop-api.service: Main process exited, code=exited, status=1/FAILURE
+Nov 28 13:36:50 api-1 systemd[1]: shop-api.service: Scheduled restart job, restart counter is at 2.
+Nov 28 13:37:35 api-1 shop-api[7102]: ModuleNotFoundError: No module named 'pricing_v3'
+Nov 28 13:37:35 api-1 systemd[1]: shop-api.service: Main process exited, code=exited, status=1/FAILURE
+Nov 28 13:37:35 api-1 systemd[1]: shop-api.service: Scheduled restart job, restart counter is at 3.
+Nov 28 13:38:20 api-1 shop-api[7103]: ModuleNotFoundError: No module named 'pricing_v3'
+Nov 28 13:38:20 api-1 systemd[1]: shop-api.service: Main process exited, code=exited, status=1/FAILURE
+Nov 28 13:38:20 api-1 systemd[1]: shop-api.service: Scheduled restart job, restart counter is at 4.
+Nov 28 13:39:00 probe-1 blackbox_exporter[390]: probe to staging-gw succeeded in 38 ms
+Nov 28 13:39:05 api-1 shop-api[7104]: ModuleNotFoundError: No module named 'pricing_v3'
+Nov 28 13:39:05 api-1 systemd[1]: shop-api.service: Main process exited, code=exited, status=1/FAILURE
+Nov 28 13:39:05 api-1 systemd[1]: shop-api.service: Scheduled restart job, restart counter is at 5.

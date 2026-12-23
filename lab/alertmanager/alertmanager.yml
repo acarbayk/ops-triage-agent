@@ -1,0 +1,8 @@
+route:
+  receiver: capture
+  group_by: [alertname]
+  group_wait: 5s
+  repeat_interval: 1h
+receivers:
+  - name: capture
+    webhook_configs: [{url: "http://host.docker.internal:5001/alerts", send_resolved: false}]

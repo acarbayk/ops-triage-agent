@@ -1,0 +1,23 @@
+Nov  9 10:22:14 db-1 systemd[1]: Started logrotate.service - Rotate log files.
+Nov  9 10:39:15 db-1 systemd[1]: Started logrotate.service - Rotate log files.
+Nov  9 10:55:00 probe-1 blackbox_exporter[390]: probe to staging-gw succeeded in 38 ms
+Nov  9 10:55:00 staging-1 node_exporter[455]: caller=collector.go msg="collector took longer than expected" collector=filesystem
+Nov  9 10:56:00 tools-1 dockerd[880]: container grafana restarted by user (docker restart grafana)
+Nov  9 10:56:00 tools-1 kernel: swapped 12% of idle pages to disk; no memory pressure
+Nov  9 10:56:03 db-1 systemd[1]: Started logrotate.service - Rotate log files.
+Nov  9 10:59:20 api-1 systemd[1]: Started shop-api.service - Shop API (v2.14.0).
+Nov  9 11:02:05 api-1 shop-api[7100]: ModuleNotFoundError: No module named 'pricing_v3'
+Nov  9 11:02:05 api-1 systemd[1]: shop-api.service: Main process exited, code=exited, status=1/FAILURE
+Nov  9 11:02:05 api-1 systemd[1]: shop-api.service: Scheduled restart job, restart counter is at 1.
+Nov  9 11:02:50 api-1 shop-api[7101]: ModuleNotFoundError: No module named 'pricing_v3'
+Nov  9 11:02:50 api-1 systemd[1]: shop-api.service: Main process exited, code=exited, status=1/FAILURE
+Nov  9 11:02:50 api-1 systemd[1]: shop-api.service: Scheduled restart job, restart counter is at 2.
+Nov  9 11:03:35 api-1 shop-api[7102]: ModuleNotFoundError: No module named 'pricing_v3'
+Nov  9 11:03:35 api-1 systemd[1]: shop-api.service: Main process exited, code=exited, status=1/FAILURE
+Nov  9 11:03:35 api-1 systemd[1]: shop-api.service: Scheduled restart job, restart counter is at 3.
+Nov  9 11:04:20 api-1 shop-api[7103]: ModuleNotFoundError: No module named 'pricing_v3'
+Nov  9 11:04:20 api-1 systemd[1]: shop-api.service: Main process exited, code=exited, status=1/FAILURE
+Nov  9 11:04:20 api-1 systemd[1]: shop-api.service: Scheduled restart job, restart counter is at 4.
+Nov  9 11:05:05 api-1 shop-api[7104]: ModuleNotFoundError: No module named 'pricing_v3'
+Nov  9 11:05:05 api-1 systemd[1]: shop-api.service: Main process exited, code=exited, status=1/FAILURE
+Nov  9 11:05:05 api-1 systemd[1]: shop-api.service: Scheduled restart job, restart counter is at 5.

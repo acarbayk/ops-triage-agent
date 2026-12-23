@@ -1,0 +1,109 @@
+{
+  "version": "4",
+  "groupKey": "{}:{severity=~\"critical|warning|info\"}",
+  "truncatedAlerts": 0,
+  "status": "firing",
+  "receiver": "ops-triage",
+  "groupLabels": {},
+  "commonLabels": {},
+  "commonAnnotations": {},
+  "externalURL": "http://alertmanager.example.test:9093",
+  "alerts": [
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "DnsLookupFailures",
+        "instance": "edge-1",
+        "service": "nginx",
+        "severity": "critical"
+      },
+      "annotations": {
+        "summary": "DNS resolution failing for internal.example.test names"
+      },
+      "startsAt": "2026-11-11T02:15:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=DnsLookupFailures",
+      "fingerprint": "2223236fac9ad3b2"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "ArchiveVolumeFilling",
+        "instance": "backup-1",
+        "service": "backup",
+        "severity": "warning"
+      },
+      "annotations": {
+        "summary": "Volume /srv/archive on backup-1 is 71% full and growing 0.4% a day"
+      },
+      "startsAt": "2026-11-11T02:16:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=ArchiveVolumeFilling",
+      "fingerprint": "94dc9b774921a4bc"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "DbCpuHigh",
+        "instance": "db-1",
+        "service": "postgres",
+        "severity": "warning"
+      },
+      "annotations": {
+        "summary": "db-1 CPU above 90% for 10 minutes"
+      },
+      "startsAt": "2026-11-11T02:17:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=DbCpuHigh",
+      "fingerprint": "96196397adfc1d29"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "ApiHighErrorRate",
+        "instance": "edge-1",
+        "service": "nginx",
+        "severity": "warning"
+      },
+      "annotations": {
+        "summary": "nginx 5xx rate above 15%"
+      },
+      "startsAt": "2026-11-11T02:17:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=ApiHighErrorRate",
+      "fingerprint": "ddf72d09fd93d9f7"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "SlowQueries",
+        "instance": "db-1",
+        "service": "postgres",
+        "severity": "warning"
+      },
+      "annotations": {
+        "summary": "More than 10 queries slower than 30 seconds"
+      },
+      "startsAt": "2026-11-11T02:19:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=SlowQueries",
+      "fingerprint": "b0dd067f18bc2d69"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "CheckoutSlow",
+        "instance": "api-1",
+        "service": "shop-api",
+        "severity": "warning"
+      },
+      "annotations": {
+        "summary": "Checkout p95 latency above 5 seconds"
+      },
+      "startsAt": "2026-11-11T02:21:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=CheckoutSlow",
+      "fingerprint": "c10dc4bff6b62352"
+    }
+  ]
+}

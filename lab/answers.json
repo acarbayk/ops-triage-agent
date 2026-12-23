@@ -1,0 +1,14 @@
+{
+  "disk_full": {"severity": "P1", "evidence_patterns": ["No space left on device"]},
+  "memory_exhaustion": {"severity": "P2", "evidence_patterns": ["Out of memory", "OOMKilled"]},
+  "cpu_saturation": {"severity": "P3", "evidence_patterns": ["upstream timed out"]},
+  "database_connections_exhausted": {"severity": "P1", "evidence_patterns": ["too many clients already", "remaining connection slots"]},
+  "database_locks": {"severity": "P2", "evidence_patterns": ["still waiting for ShareLock", "deadlock detected"]},
+  "bad_deploy_or_config_change": {"severity": "P2", "evidence_patterns": ["unknown directive", "emerg"]},
+  "certificate_expiry": {"severity": "P1", "evidence_patterns": ["certificate has expired", "certificate expired"]},
+  "dns_failure": {"severity": "P2", "evidence_patterns": ["could not be resolved", "host not found in upstream"]},
+  "upstream_dependency_down": {"severity": "P2", "evidence_patterns": ["paygate", "Connection refused"]},
+  "network_loss_or_latency": {"severity": "P2", "evidence_patterns": ["Connection timed out", "unexpected EOF"]},
+  "cache_down": {"severity": "P3", "evidence_patterns": ["connecting to redis", "Connection refused"]},
+  "scheduled_job_overload": {"severity": "P3", "evidence_patterns": ["duration:"]}
+}

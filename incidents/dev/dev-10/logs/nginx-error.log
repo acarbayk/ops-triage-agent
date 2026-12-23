@@ -1,0 +1,2 @@
+2026/11/13 21:12:37 [warn] 902#902: *100 a client request body is buffered to a temporary file /var/lib/nginx/body/0000000011, client: 10.0.3.83, server: shop.example.test, request: "POST /api/cart HTTP/1.1"
+2026/11/13 21:35:08 [warn] 902#902: *101 a client request body is buffered to a temporary file /var/lib/nginx/body/0000000011, client: 10.0.3.94, server: shop.example.test, request: "POST /api/cart HTTP/1.1"

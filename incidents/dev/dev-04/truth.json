@@ -1,0 +1,28 @@
+{
+  "id": "dev-04",
+  "split": "dev",
+  "groups": [
+    {
+      "alerts": [
+        "f97dc6a986c353c0",
+        "411d9e6b16e4b1bf"
+      ],
+      "cause": "database_connections_exhausted",
+      "severity": "P1",
+      "evidence": [
+        {
+          "file": "logs/postgresql.log",
+          "line": "2026-11-07 09:20:00.000 UTC [5000] shop@shopdb FATAL:  sorry, too many clients already"
+        },
+        {
+          "file": "logs/postgresql.log",
+          "line": "2026-11-07 09:20:17.000 UTC [5102] shop@shopdb FATAL:  remaining connection slots are reserved for non-replication superuser connections"
+        }
+      ]
+    }
+  ],
+  "unrelated_alerts": [
+    "7f133bb10733fb78",
+    "ac1c2b4cbce5c1a9"
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "version": "4",
+  "groupKey": "{}:{severity=~\"critical|warning|info\"}",
+  "truncatedAlerts": 0,
+  "status": "firing",
+  "receiver": "ops-triage",
+  "groupLabels": {},
+  "commonLabels": {},
+  "commonAnnotations": {},
+  "externalURL": "http://alertmanager.example.test:9093",
+  "alerts": [
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "LowSwapUsage",
+        "instance": "tools-1",
+        "service": "node",
+        "severity": "info"
+      },
+      "annotations": {
+        "summary": "Swap usage on tools-1 at 12%"
+      },
+      "startsAt": "2026-11-19T01:54:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=LowSwapUsage",
+      "fingerprint": "3f90f43f845efb90"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "ArchiveVolumeFilling",
+        "instance": "backup-1",
+        "service": "backup",
+        "severity": "warning"
+      },
+      "annotations": {
+        "summary": "Volume /srv/archive on backup-1 is 71% full and growing 0.4% a day"
+      },
+      "startsAt": "2026-11-19T01:55:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=ArchiveVolumeFilling",
+      "fingerprint": "6f86a5b63549dbf0"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "StagingScrapeFlapping",
+        "instance": "staging-1",
+        "service": "prometheus",
+        "severity": "info"
+      },
+      "annotations": {
+        "summary": "Scrape target staging-1:9100 flapped twice in an hour"
+      },
+      "startsAt": "2026-11-19T01:58:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=StagingScrapeFlapping",
+      "fingerprint": "14ef5192a33bdd8b"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "DbCpuHigh",
+        "instance": "db-1",
+        "service": "postgres",
+        "severity": "warning"
+      },
+      "annotations": {
+        "summary": "db-1 CPU above 90% for 10 minutes"
+      },
+      "startsAt": "2026-11-19T02:00:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=DbCpuHigh",
+      "fingerprint": "d0fb6338ca9eac88"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "SslCertExpiresSoon",
+        "instance": "mail-1",
+        "service": "postfix",
+        "severity": "warning"
+      },
+      "annotations": {
+        "summary": "Certificate mail.example.test expires in 38 days"
+      },
+      "startsAt": "2026-11-19T02:01:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=SslCertExpiresSoon",
+      "fingerprint": "cc9e699ce0cbd54a"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "SlowQueries",
+        "instance": "db-1",
+        "service": "postgres",
+        "severity": "warning"
+      },
+      "annotations": {
+        "summary": "More than 10 queries slower than 30 seconds"
+      },
+      "startsAt": "2026-11-19T02:02:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=SlowQueries",
+      "fingerprint": "60455a648ebbab02"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "CheckoutSlow",
+        "instance": "api-1",
+        "service": "shop-api",
+        "severity": "warning"
+      },
+      "annotations": {
+        "summary": "Checkout p95 latency above 5 seconds"
+      },
+      "startsAt": "2026-11-19T02:04:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=CheckoutSlow",
+      "fingerprint": "fb70f7e3605a5815"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "id": "test-04",
+  "split": "test",
+  "groups": [
+    {
+      "alerts": [
+        "1c4047cf797755d7",
+        "e5e6c098d3688bc8",
+        "e36c82791ab82791"
+      ],
+      "cause": "cache_down",
+      "severity": "P3",
+      "evidence": [
+        {
+          "file": "logs/systemd.log",
+          "line": "Nov 17 08:05:53 cache-1 systemd[1]: redis-server.service: Main process exited, code=exited, status=1/FAILURE"
+        },
+        {
+          "file": "logs/systemd.log",
+          "line": "Nov 17 08:05:54 cache-1 redis-server[1402]: # Can't open the append only file: Permission denied"
+        },
+        {
+          "file": "logs/systemd.log",
+          "line": "Nov 17 08:06:10 api-1 shop-api[812]: redis.exceptions.ConnectionError: Error 111 connecting to cache-1:6379. Connection refused."
+        }
+      ]
+    }
+  ],
+  "unrelated_alerts": [
+    "91c3b9c3a9b05dde",
+    "a05c2a1535726783"
+  ]
+}

@@ -1,0 +1,16 @@
+[
+  {
+    "time": "2026-11-12T09:18:00Z",
+    "type": "deploy",
+    "service": "backup-agent",
+    "description": "Upgrade backup-agent to 3.2.1",
+    "author": "pipeline"
+  },
+  {
+    "time": "2026-11-13T11:39:00Z",
+    "type": "config",
+    "service": "prometheus",
+    "description": "Add scrape job for staging-1",
+    "author": "a.kaya"
+  }
+]

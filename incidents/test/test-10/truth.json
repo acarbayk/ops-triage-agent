@@ -1,0 +1,29 @@
+{
+  "id": "test-10",
+  "split": "test",
+  "groups": [
+    {
+      "alerts": [
+        "a5c530c7992f3894",
+        "25cf3adf6c22f3e8"
+      ],
+      "cause": "upstream_dependency_down",
+      "severity": "P2",
+      "evidence": [
+        {
+          "file": "logs/systemd.log",
+          "line": "Nov 23 10:50:03 api-1 shop-api[812]: payment gateway request failed: 503 Service Unavailable from https://paygate.example.test/v1/charges (attempt 3/3)"
+        },
+        {
+          "file": "logs/systemd.log",
+          "line": "Nov 23 10:51:03 api-1 shop-api[812]: circuit breaker open for paygate: 20 failures in 60s"
+        }
+      ]
+    }
+  ],
+  "unrelated_alerts": [
+    "c189b1db6c688232",
+    "05671aea807443e0",
+    "745d8089adcb4a60"
+  ]
+}

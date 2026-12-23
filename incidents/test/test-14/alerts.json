@@ -1,0 +1,110 @@
+{
+  "version": "4",
+  "groupKey": "{}:{severity=~\"critical|warning|info\"}",
+  "truncatedAlerts": 0,
+  "status": "firing",
+  "receiver": "ops-triage",
+  "groupLabels": {},
+  "commonLabels": {},
+  "commonAnnotations": {},
+  "externalURL": "http://alertmanager.example.test:9093",
+  "alerts": [
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "LowSwapUsage",
+        "instance": "tools-1",
+        "service": "node",
+        "severity": "info"
+      },
+      "annotations": {
+        "summary": "Swap usage on tools-1 at 12%"
+      },
+      "startsAt": "2026-11-27T18:26:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=LowSwapUsage",
+      "fingerprint": "02e938153aa04ca9"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "HostCpuSaturated",
+        "instance": "api-1",
+        "service": "shop-api",
+        "severity": "warning"
+      },
+      "annotations": {
+        "summary": "CPU usage on api-1 above 95% for 10 minutes"
+      },
+      "startsAt": "2026-11-27T18:27:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=HostCpuSaturated",
+      "fingerprint": "0e0cbaab60d2651c"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "CertificateExpired",
+        "instance": "edge-1",
+        "service": "nginx",
+        "severity": "critical",
+        "domain": "shop.example.test"
+      },
+      "annotations": {
+        "summary": "TLS certificate for shop.example.test expired"
+      },
+      "startsAt": "2026-11-27T18:29:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=CertificateExpired",
+      "fingerprint": "103a8b6339d2c470"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "StagingScrapeFlapping",
+        "instance": "staging-1",
+        "service": "prometheus",
+        "severity": "info"
+      },
+      "annotations": {
+        "summary": "Scrape target staging-1:9100 flapped twice in an hour"
+      },
+      "startsAt": "2026-11-27T18:30:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=StagingScrapeFlapping",
+      "fingerprint": "bea2c38b62d791cc"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "ProbeFailing",
+        "instance": "probe-1",
+        "service": "blackbox",
+        "severity": "critical"
+      },
+      "annotations": {
+        "summary": "HTTPS probe for https://shop.example.test failing"
+      },
+      "startsAt": "2026-11-27T18:30:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=ProbeFailing",
+      "fingerprint": "ec0042238c753561"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "ApiLatencyHigh",
+        "instance": "api-1",
+        "service": "shop-api",
+        "severity": "warning"
+      },
+      "annotations": {
+        "summary": "shop-api p95 latency above 4 seconds"
+      },
+      "startsAt": "2026-11-27T18:30:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=ApiLatencyHigh",
+      "fingerprint": "f1aadcbf73ee5c69"
+    }
+  ]
+}

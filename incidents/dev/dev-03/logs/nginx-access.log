@@ -1,0 +1,105 @@
+10.0.3.69 - - [06/Nov/2026:09:25:05 +0000] "GET / HTTP/1.1" 200 5192 "-" "Mozilla/5.0" rt=0.154 urt=0.152
+10.0.3.85 - - [06/Nov/2026:09:26:28 +0000] "GET /static/app.js HTTP/1.1" 304 4252 "-" "Mozilla/5.0" rt=0.011 urt=0.009
+10.0.3.68 - - [06/Nov/2026:09:26:32 +0000] "GET /static/app.js HTTP/1.1" 200 6026 "-" "Mozilla/5.0" rt=0.033 urt=0.031
+10.0.3.11 - - [06/Nov/2026:09:28:24 +0000] "GET / HTTP/1.1" 200 1030 "-" "Mozilla/5.0" rt=0.069 urt=0.067
+10.0.3.98 - - [06/Nov/2026:09:29:17 +0000] "GET /api/products HTTP/1.1" 200 2621 "-" "Mozilla/5.0" rt=0.120 urt=0.118
+10.0.3.63 - - [06/Nov/2026:09:29:31 +0000] "GET /api/orders HTTP/1.1" 304 4592 "-" "Mozilla/5.0" rt=0.019 urt=0.017
+10.0.3.42 - - [06/Nov/2026:09:29:45 +0000] "GET /api/orders HTTP/1.1" 304 3083 "-" "Mozilla/5.0" rt=0.030 urt=0.028
+10.0.3.59 - - [06/Nov/2026:09:29:51 +0000] "GET /api/products HTTP/1.1" 200 870 "-" "Mozilla/5.0" rt=0.102 urt=0.100
+10.0.3.39 - - [06/Nov/2026:09:29:52 +0000] "GET /api/orders HTTP/1.1" 200 8034 "-" "Mozilla/5.0" rt=0.032 urt=0.030
+10.0.3.74 - - [06/Nov/2026:09:29:57 +0000] "GET / HTTP/1.1" 200 1834 "-" "Mozilla/5.0" rt=0.147 urt=0.145
+10.0.3.17 - - [06/Nov/2026:09:30:18 +0000] "GET / HTTP/1.1" 304 2093 "-" "Mozilla/5.0" rt=0.108 urt=0.106
+10.0.3.58 - - [06/Nov/2026:09:31:20 +0000] "GET / HTTP/1.1" 200 515 "-" "Mozilla/5.0" rt=0.057 urt=0.055
+10.0.3.20 - - [06/Nov/2026:09:31:28 +0000] "GET /api/cart HTTP/1.1" 404 2708 "-" "Mozilla/5.0" rt=0.158 urt=0.156
+10.0.3.53 - - [06/Nov/2026:09:32:29 +0000] "GET /api/products/1042 HTTP/1.1" 200 6215 "-" "Mozilla/5.0" rt=0.128 urt=0.126
+10.0.3.17 - - [06/Nov/2026:09:32:37 +0000] "GET /api/orders HTTP/1.1" 304 948 "-" "Mozilla/5.0" rt=0.053 urt=0.051
+10.0.3.67 - - [06/Nov/2026:09:33:22 +0000] "GET /static/app.js HTTP/1.1" 200 1867 "-" "Mozilla/5.0" rt=0.076 urt=0.074
+10.0.3.65 - - [06/Nov/2026:09:33:43 +0000] "GET / HTTP/1.1" 200 2138 "-" "Mozilla/5.0" rt=0.152 urt=0.150
+10.0.3.46 - - [06/Nov/2026:09:34:59 +0000] "GET /static/app.js HTTP/1.1" 200 8374 "-" "Mozilla/5.0" rt=0.014 urt=0.012
+10.0.3.86 - - [06/Nov/2026:09:37:13 +0000] "GET /api/orders HTTP/1.1" 304 5640 "-" "Mozilla/5.0" rt=0.068 urt=0.066
+10.0.3.90 - - [06/Nov/2026:09:37:27 +0000] "GET /api/cart HTTP/1.1" 200 6224 "-" "Mozilla/5.0" rt=0.139 urt=0.137
+10.0.3.92 - - [06/Nov/2026:09:39:04 +0000] "GET /api/orders HTTP/1.1" 200 998 "-" "Mozilla/5.0" rt=0.044 urt=0.042
+10.0.3.53 - - [06/Nov/2026:09:40:58 +0000] "GET /api/products/1042 HTTP/1.1" 200 690 "-" "Mozilla/5.0" rt=0.134 urt=0.132
+10.0.3.87 - - [06/Nov/2026:09:42:29 +0000] "GET /api/products/1042 HTTP/1.1" 200 4792 "-" "Mozilla/5.0" rt=0.044 urt=0.042
+10.0.3.38 - - [06/Nov/2026:09:45:15 +0000] "GET /api/orders HTTP/1.1" 200 3131 "-" "Mozilla/5.0" rt=0.040 urt=0.038
+10.0.3.35 - - [06/Nov/2026:09:45:41 +0000] "GET /api/cart HTTP/1.1" 200 4754 "-" "Mozilla/5.0" rt=0.114 urt=0.112
+10.0.3.36 - - [06/Nov/2026:09:46:18 +0000] "GET /static/app.js HTTP/1.1" 200 5416 "-" "Mozilla/5.0" rt=0.137 urt=0.135
+10.0.3.29 - - [06/Nov/2026:09:47:36 +0000] "GET /api/cart HTTP/1.1" 200 1666 "-" "Mozilla/5.0" rt=0.036 urt=0.034
+10.0.3.55 - - [06/Nov/2026:09:47:38 +0000] "GET / HTTP/1.1" 200 1587 "-" "Mozilla/5.0" rt=0.151 urt=0.149
+10.0.3.85 - - [06/Nov/2026:09:48:47 +0000] "GET / HTTP/1.1" 304 4453 "-" "Mozilla/5.0" rt=0.041 urt=0.039
+10.0.3.37 - - [06/Nov/2026:09:50:09 +0000] "GET /api/products HTTP/1.1" 200 7386 "-" "Mozilla/5.0" rt=0.044 urt=0.042
+10.0.3.30 - - [06/Nov/2026:09:51:08 +0000] "GET /api/products/1042 HTTP/1.1" 200 6287 "-" "Mozilla/5.0" rt=0.145 urt=0.143
+10.0.3.61 - - [06/Nov/2026:09:51:36 +0000] "GET /api/cart HTTP/1.1" 200 7553 "-" "Mozilla/5.0" rt=0.113 urt=0.111
+10.0.3.64 - - [06/Nov/2026:09:51:44 +0000] "GET /api/cart HTTP/1.1" 304 6562 "-" "Mozilla/5.0" rt=0.157 urt=0.155
+10.0.3.28 - - [06/Nov/2026:09:51:47 +0000] "GET /api/cart HTTP/1.1" 200 3619 "-" "Mozilla/5.0" rt=0.033 urt=0.031
+10.0.3.14 - - [06/Nov/2026:09:52:10 +0000] "GET /api/products HTTP/1.1" 404 3299 "-" "Mozilla/5.0" rt=0.101 urt=0.099
+10.0.3.12 - - [06/Nov/2026:09:54:21 +0000] "GET /api/cart HTTP/1.1" 200 4341 "-" "Mozilla/5.0" rt=0.019 urt=0.017
+10.0.3.64 - - [06/Nov/2026:09:56:54 +0000] "GET / HTTP/1.1" 200 8254 "-" "Mozilla/5.0" rt=0.012 urt=0.010
+203.0.113.77 - - [06/Nov/2026:09:57:20 +0000] "GET /api/products?page=1 HTTP/1.1" 200 48211 "-" "ScrapeBot/2.3 (+http://bots.example.test)" rt=4.674 urt=2.050
+203.0.113.77 - - [06/Nov/2026:09:58:01 +0000] "GET /api/products?page=2 HTTP/1.1" 200 48211 "-" "ScrapeBot/2.3 (+http://bots.example.test)" rt=4.654 urt=2.050
+203.0.113.77 - - [06/Nov/2026:09:58:36 +0000] "GET /api/products?page=3 HTTP/1.1" 200 48211 "-" "ScrapeBot/2.3 (+http://bots.example.test)" rt=2.453 urt=2.050
+203.0.113.77 - - [06/Nov/2026:09:59:16 +0000] "GET /api/products?page=4 HTTP/1.1" 200 48211 "-" "ScrapeBot/2.3 (+http://bots.example.test)" rt=4.186 urt=2.050
+203.0.113.77 - - [06/Nov/2026:09:59:29 +0000] "GET /api/products?page=5 HTTP/1.1" 200 48211 "-" "ScrapeBot/2.3 (+http://bots.example.test)" rt=4.713 urt=2.050
+10.0.3.50 - - [06/Nov/2026:09:59:51 +0000] "GET /api/products/1042 HTTP/1.1" 200 8626 "-" "Mozilla/5.0" rt=0.029 urt=0.027
+203.0.113.77 - - [06/Nov/2026:10:00:19 +0000] "GET /api/products?page=6 HTTP/1.1" 200 48211 "-" "ScrapeBot/2.3 (+http://bots.example.test)" rt=2.522 urt=2.050
+203.0.113.77 - - [06/Nov/2026:10:00:40 +0000] "GET /api/products?page=7 HTTP/1.1" 200 48211 "-" "ScrapeBot/2.3 (+http://bots.example.test)" rt=3.318 urt=2.050
+10.0.3.41 - - [06/Nov/2026:10:01:01 +0000] "GET / HTTP/1.1" 200 6993 "-" "Mozilla/5.0" rt=0.109 urt=0.107
+10.0.3.36 - - [06/Nov/2026:10:01:07 +0000] "GET /api/orders HTTP/1.1" 200 8545 "-" "Mozilla/5.0" rt=0.098 urt=0.096
+203.0.113.77 - - [06/Nov/2026:10:01:37 +0000] "GET /api/products?page=8 HTTP/1.1" 200 48211 "-" "ScrapeBot/2.3 (+http://bots.example.test)" rt=2.598 urt=2.050
+10.0.3.40 - - [06/Nov/2026:10:01:54 +0000] "GET /api/products/1042 HTTP/1.1" 200 4844 "-" "Mozilla/5.0" rt=0.146 urt=0.144
+203.0.113.77 - - [06/Nov/2026:10:02:00 +0000] "GET /api/products?page=9 HTTP/1.1" 200 48211 "-" "ScrapeBot/2.3 (+http://bots.example.test)" rt=2.394 urt=2.050
+203.0.113.77 - - [06/Nov/2026:10:02:52 +0000] "GET /api/products?page=10 HTTP/1.1" 200 48211 "-" "ScrapeBot/2.3 (+http://bots.example.test)" rt=4.423 urt=2.050
+203.0.113.77 - - [06/Nov/2026:10:03:29 +0000] "GET /api/products?page=11 HTTP/1.1" 200 48211 "-" "ScrapeBot/2.3 (+http://bots.example.test)" rt=5.820 urt=2.050
+10.0.3.42 - - [06/Nov/2026:10:03:45 +0000] "GET / HTTP/1.1" 404 6001 "-" "Mozilla/5.0" rt=0.090 urt=0.088
+203.0.113.77 - - [06/Nov/2026:10:03:52 +0000] "GET /api/products?page=12 HTTP/1.1" 200 48211 "-" "ScrapeBot/2.3 (+http://bots.example.test)" rt=4.456 urt=2.050
+10.0.3.61 - - [06/Nov/2026:10:04:18 +0000] "GET /api/orders HTTP/1.1" 200 6671 "-" "Mozilla/5.0" rt=0.053 urt=0.051
+10.0.3.78 - - [06/Nov/2026:10:04:22 +0000] "GET / HTTP/1.1" 200 5625 "-" "Mozilla/5.0" rt=0.093 urt=0.091
+203.0.113.77 - - [06/Nov/2026:10:04:23 +0000] "GET /api/products?page=13 HTTP/1.1" 200 48211 "-" "ScrapeBot/2.3 (+http://bots.example.test)" rt=2.503 urt=2.050
+10.0.3.68 - - [06/Nov/2026:10:04:30 +0000] "GET /api/products/1042 HTTP/1.1" 200 3720 "-" "Mozilla/5.0" rt=0.118 urt=0.116
+10.0.3.15 - - [06/Nov/2026:10:04:38 +0000] "GET /static/app.js HTTP/1.1" 304 7464 "-" "Mozilla/5.0" rt=0.157 urt=0.155
+203.0.113.77 - - [06/Nov/2026:10:04:48 +0000] "GET /api/products?page=14 HTTP/1.1" 200 48211 "-" "ScrapeBot/2.3 (+http://bots.example.test)" rt=5.023 urt=2.050
+10.0.3.49 - - [06/Nov/2026:10:05:07 +0000] "GET /static/app.js HTTP/1.1" 200 1155 "-" "Mozilla/5.0" rt=0.076 urt=0.074
+10.0.3.32 - - [06/Nov/2026:10:05:24 +0000] "GET /api/cart HTTP/1.1" 200 5908 "-" "Mozilla/5.0" rt=0.066 urt=0.064
+10.0.3.76 - - [06/Nov/2026:10:05:43 +0000] "GET / HTTP/1.1" 200 4010 "-" "Mozilla/5.0" rt=0.051 urt=0.049
+203.0.113.77 - - [06/Nov/2026:10:05:47 +0000] "GET /api/products?page=15 HTTP/1.1" 200 48211 "-" "ScrapeBot/2.3 (+http://bots.example.test)" rt=5.162 urt=2.050
+203.0.113.77 - - [06/Nov/2026:10:06:00 +0000] "GET /api/products?page=16 HTTP/1.1" 200 48211 "-" "ScrapeBot/2.3 (+http://bots.example.test)" rt=3.054 urt=2.050
+10.0.3.32 - - [06/Nov/2026:10:06:15 +0000] "GET /api/products/1042 HTTP/1.1" 200 5831 "-" "Mozilla/5.0" rt=0.111 urt=0.109
+10.0.3.58 - - [06/Nov/2026:10:06:53 +0000] "GET /static/app.js HTTP/1.1" 200 2683 "-" "Mozilla/5.0" rt=0.149 urt=0.147
+203.0.113.77 - - [06/Nov/2026:10:07:00 +0000] "GET /api/products?page=17 HTTP/1.1" 200 48211 "-" "ScrapeBot/2.3 (+http://bots.example.test)" rt=4.311 urt=2.050
+10.0.3.99 - - [06/Nov/2026:10:07:17 +0000] "GET /static/app.js HTTP/1.1" 304 4824 "-" "Mozilla/5.0" rt=0.103 urt=0.101
+10.0.3.40 - - [06/Nov/2026:10:07:29 +0000] "GET /api/checkout HTTP/1.1" 504 167 "-" "Mozilla/5.0" rt=60.001 urt=60.000
+203.0.113.77 - - [06/Nov/2026:10:07:36 +0000] "GET /api/products?page=18 HTTP/1.1" 200 48211 "-" "ScrapeBot/2.3 (+http://bots.example.test)" rt=2.954 urt=2.050
+10.0.3.90 - - [06/Nov/2026:10:07:49 +0000] "GET /api/products/1042 HTTP/1.1" 200 8228 "-" "Mozilla/5.0" rt=0.147 urt=0.145
+203.0.113.77 - - [06/Nov/2026:10:07:54 +0000] "GET /api/products?page=19 HTTP/1.1" 200 48211 "-" "ScrapeBot/2.3 (+http://bots.example.test)" rt=5.282 urt=2.050
+10.0.3.46 - - [06/Nov/2026:10:08:18 +0000] "GET /api/products HTTP/1.1" 200 4389 "-" "Mozilla/5.0" rt=0.112 urt=0.110
+10.0.3.41 - - [06/Nov/2026:10:08:20 +0000] "GET /api/checkout HTTP/1.1" 504 167 "-" "Mozilla/5.0" rt=60.001 urt=60.000
+203.0.113.77 - - [06/Nov/2026:10:08:35 +0000] "GET /api/products?page=20 HTTP/1.1" 200 48211 "-" "ScrapeBot/2.3 (+http://bots.example.test)" rt=5.983 urt=2.050
+10.0.3.97 - - [06/Nov/2026:10:08:49 +0000] "GET /api/orders HTTP/1.1" 200 8745 "-" "Mozilla/5.0" rt=0.112 urt=0.110
+10.0.3.42 - - [06/Nov/2026:10:09:05 +0000] "GET /api/checkout HTTP/1.1" 504 167 "-" "Mozilla/5.0" rt=60.001 urt=60.000
+10.0.3.18 - - [06/Nov/2026:10:09:27 +0000] "GET /api/products/1042 HTTP/1.1" 200 7948 "-" "Mozilla/5.0" rt=0.112 urt=0.110
+203.0.113.77 - - [06/Nov/2026:10:09:28 +0000] "GET /api/products?page=21 HTTP/1.1" 200 48211 "-" "ScrapeBot/2.3 (+http://bots.example.test)" rt=2.638 urt=2.050
+203.0.113.77 - - [06/Nov/2026:10:09:46 +0000] "GET /api/products?page=22 HTTP/1.1" 200 48211 "-" "ScrapeBot/2.3 (+http://bots.example.test)" rt=6.084 urt=2.050
+10.0.3.43 - - [06/Nov/2026:10:10:08 +0000] "GET /api/checkout HTTP/1.1" 504 167 "-" "Mozilla/5.0" rt=60.001 urt=60.000
+203.0.113.77 - - [06/Nov/2026:10:10:28 +0000] "GET /api/products?page=23 HTTP/1.1" 200 48211 "-" "ScrapeBot/2.3 (+http://bots.example.test)" rt=5.753 urt=2.050
+203.0.113.77 - - [06/Nov/2026:10:11:05 +0000] "GET /api/products?page=24 HTTP/1.1" 200 48211 "-" "ScrapeBot/2.3 (+http://bots.example.test)" rt=4.758 urt=2.050
+10.0.3.44 - - [06/Nov/2026:10:11:29 +0000] "GET /api/checkout HTTP/1.1" 504 167 "-" "Mozilla/5.0" rt=60.001 urt=60.000
+203.0.113.77 - - [06/Nov/2026:10:11:40 +0000] "GET /api/products?page=25 HTTP/1.1" 200 48211 "-" "ScrapeBot/2.3 (+http://bots.example.test)" rt=2.595 urt=2.050
+10.0.3.60 - - [06/Nov/2026:10:11:48 +0000] "GET /api/products/1042 HTTP/1.1" 200 5905 "-" "Mozilla/5.0" rt=0.096 urt=0.094
+10.0.3.28 - - [06/Nov/2026:10:12:04 +0000] "GET / HTTP/1.1" 200 3081 "-" "Mozilla/5.0" rt=0.127 urt=0.125
+203.0.113.77 - - [06/Nov/2026:10:12:20 +0000] "GET /api/products?page=26 HTTP/1.1" 200 48211 "-" "ScrapeBot/2.3 (+http://bots.example.test)" rt=4.950 urt=2.050
+10.0.3.35 - - [06/Nov/2026:10:12:31 +0000] "GET /api/products HTTP/1.1" 200 2714 "-" "Mozilla/5.0" rt=0.145 urt=0.143
+203.0.113.77 - - [06/Nov/2026:10:12:57 +0000] "GET /api/products?page=27 HTTP/1.1" 200 48211 "-" "ScrapeBot/2.3 (+http://bots.example.test)" rt=4.190 urt=2.050
+10.0.3.46 - - [06/Nov/2026:10:13:06 +0000] "GET / HTTP/1.1" 200 7861 "-" "Mozilla/5.0" rt=0.096 urt=0.094
+203.0.113.77 - - [06/Nov/2026:10:13:21 +0000] "GET /api/products?page=28 HTTP/1.1" 200 48211 "-" "ScrapeBot/2.3 (+http://bots.example.test)" rt=4.348 urt=2.050
+10.0.3.95 - - [06/Nov/2026:10:13:32 +0000] "GET / HTTP/1.1" 200 4764 "-" "Mozilla/5.0" rt=0.028 urt=0.026
+10.0.3.49 - - [06/Nov/2026:10:13:38 +0000] "GET /api/orders HTTP/1.1" 200 2008 "-" "Mozilla/5.0" rt=0.092 urt=0.090
+10.0.3.26 - - [06/Nov/2026:10:13:48 +0000] "GET / HTTP/1.1" 200 4075 "-" "Mozilla/5.0" rt=0.115 urt=0.113
+203.0.113.77 - - [06/Nov/2026:10:14:12 +0000] "GET /api/products?page=29 HTTP/1.1" 200 48211 "-" "ScrapeBot/2.3 (+http://bots.example.test)" rt=5.779 urt=2.050
+203.0.113.77 - - [06/Nov/2026:10:14:40 +0000] "GET /api/products?page=30 HTTP/1.1" 200 48211 "-" "ScrapeBot/2.3 (+http://bots.example.test)" rt=3.781 urt=2.050
+10.0.3.88 - - [06/Nov/2026:10:16:17 +0000] "GET /api/cart HTTP/1.1" 200 3868 "-" "Mozilla/5.0" rt=0.050 urt=0.048
+10.0.3.56 - - [06/Nov/2026:10:17:08 +0000] "GET /api/products HTTP/1.1" 200 3515 "-" "Mozilla/5.0" rt=0.107 urt=0.105
+10.0.3.18 - - [06/Nov/2026:10:17:37 +0000] "GET / HTTP/1.1" 200 1352 "-" "Mozilla/5.0" rt=0.107 urt=0.105
+10.0.3.63 - - [06/Nov/2026:10:18:28 +0000] "GET /api/orders HTTP/1.1" 304 4820 "-" "Mozilla/5.0" rt=0.112 urt=0.110
+10.0.3.18 - - [06/Nov/2026:10:18:58 +0000] "GET / HTTP/1.1" 200 3232 "-" "Mozilla/5.0" rt=0.073 urt=0.071
+10.0.3.81 - - [06/Nov/2026:10:20:28 +0000] "GET /static/app.js HTTP/1.1" 200 6736 "-" "Mozilla/5.0" rt=0.149 urt=0.147
+10.0.3.25 - - [06/Nov/2026:10:24:39 +0000] "GET /api/products/1042 HTTP/1.1" 200 3758 "-" "Mozilla/5.0" rt=0.048 urt=0.046

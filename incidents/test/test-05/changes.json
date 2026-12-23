@@ -1,0 +1,23 @@
+[
+  {
+    "time": "2026-11-16T17:03:00Z",
+    "type": "deploy",
+    "service": "backup-agent",
+    "description": "Upgrade backup-agent to 3.2.1",
+    "author": "pipeline"
+  },
+  {
+    "time": "2026-11-17T17:33:00Z",
+    "type": "deploy",
+    "service": "docs-site",
+    "description": "Deploy docs-site v0.9.4",
+    "author": "pipeline"
+  },
+  {
+    "time": "2026-11-18T17:53:00Z",
+    "type": "config",
+    "service": "nginx",
+    "description": "Update /etc/nginx/conf.d/shop.conf: add rate-limit and proxy header block",
+    "author": "m.demir"
+  }
+]

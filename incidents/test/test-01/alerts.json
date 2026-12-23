@@ -1,0 +1,61 @@
+{
+  "version": "4",
+  "groupKey": "{}:{severity=~\"critical|warning|info\"}",
+  "truncatedAlerts": 0,
+  "status": "firing",
+  "receiver": "ops-triage",
+  "groupLabels": {},
+  "commonLabels": {},
+  "commonAnnotations": {},
+  "externalURL": "http://alertmanager.example.test:9093",
+  "alerts": [
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "JobRunLate",
+        "instance": "tools-1",
+        "service": "cron",
+        "severity": "info"
+      },
+      "annotations": {
+        "summary": "Weekly log-cleanup job started 4 minutes late"
+      },
+      "startsAt": "2026-11-14T04:18:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=JobRunLate",
+      "fingerprint": "499b4b69dc5d5c97"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "HostMemoryCritical",
+        "instance": "worker-1",
+        "service": "report-worker",
+        "severity": "critical"
+      },
+      "annotations": {
+        "summary": "Available memory on worker-1 below 4% for 5 minutes"
+      },
+      "startsAt": "2026-11-14T04:18:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=HostMemoryCritical",
+      "fingerprint": "f024bf483ec7be8c"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "ServiceRestarting",
+        "instance": "worker-1",
+        "service": "report-worker",
+        "severity": "warning"
+      },
+      "annotations": {
+        "summary": "report-worker restarted 3 times in 10 minutes"
+      },
+      "startsAt": "2026-11-14T04:22:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=ServiceRestarting",
+      "fingerprint": "d02c3f61c1cddb33"
+    }
+  ]
+}

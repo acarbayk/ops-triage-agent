@@ -1,0 +1,8 @@
+Nov 25 04:58:51 db-1 systemd[1]: Started logrotate.service - Rotate log files.
+Nov 25 05:15:18 db-1 systemd[1]: Started logrotate.service - Rotate log files.
+Nov 25 05:32:23 db-1 systemd[1]: Started logrotate.service - Rotate log files.
+Nov 25 05:34:00 mail-1 certbot[1500]: Certificate mail.example.test not yet due for renewal; 38 days remain
+Nov 25 05:34:00 staging-1 chronyd[601]: Selected source 10.0.0.1 (ntp.internal.example.test)
+Nov 25 05:37:10 api-1 kernel: NETDEV WATCHDOG: eth0 (ena): transmit queue 0 timed out
+Nov 25 05:37:12 api-1 systemd-networkd[501]: eth0: Lost carrier
+Nov 25 05:37:18 api-1 systemd-networkd[501]: eth0: Gained carrier

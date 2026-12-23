@@ -1,0 +1,6 @@
+Nov  6 09:25:20 db-1 systemd[1]: Started logrotate.service - Rotate log files.
+Nov  6 09:42:12 db-1 systemd[1]: Started logrotate.service - Rotate log files.
+Nov  6 09:59:29 db-1 systemd[1]: Started logrotate.service - Rotate log files.
+Nov  6 10:03:00 probe-1 blackbox_exporter[390]: probe to staging-gw succeeded in 38 ms
+Nov  6 10:06:00 tools-1 systemd[1]: log-cleanup.timer: Triggering unit log-cleanup.service (delayed by RandomizedDelaySec).
+Nov  6 10:07:00 tools-1 dockerd[880]: container grafana restarted by user (docker restart grafana)

@@ -1,0 +1,94 @@
+{
+  "version": "4",
+  "groupKey": "{}:{severity=~\"critical|warning|info\"}",
+  "truncatedAlerts": 0,
+  "status": "firing",
+  "receiver": "ops-triage",
+  "groupLabels": {},
+  "commonLabels": {},
+  "commonAnnotations": {},
+  "externalURL": "http://alertmanager.example.test:9093",
+  "alerts": [
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "LowSwapUsage",
+        "instance": "tools-1",
+        "service": "node",
+        "severity": "info"
+      },
+      "annotations": {
+        "summary": "Swap usage on tools-1 at 12%"
+      },
+      "startsAt": "2026-11-23T10:48:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=LowSwapUsage",
+      "fingerprint": "c189b1db6c688232"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "PaymentGatewayErrors",
+        "instance": "api-1",
+        "service": "shop-api",
+        "severity": "critical",
+        "dependency": "paygate"
+      },
+      "annotations": {
+        "summary": "Calls to paygate.example.test failing above 80%"
+      },
+      "startsAt": "2026-11-23T10:50:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=PaymentGatewayErrors",
+      "fingerprint": "a5c530c7992f3894"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "IcmpProbeSlowStaging",
+        "instance": "probe-1",
+        "service": "blackbox",
+        "severity": "info"
+      },
+      "annotations": {
+        "summary": "Staging gateway ping round trip at 38 ms"
+      },
+      "startsAt": "2026-11-23T10:52:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=IcmpProbeSlowStaging",
+      "fingerprint": "05671aea807443e0"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "CheckoutFailureRate",
+        "instance": "api-1",
+        "service": "shop-api",
+        "severity": "warning"
+      },
+      "annotations": {
+        "summary": "Checkout success rate below 40%"
+      },
+      "startsAt": "2026-11-23T10:52:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=CheckoutFailureRate",
+      "fingerprint": "25cf3adf6c22f3e8"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "ArchiveVolumeFilling",
+        "instance": "backup-1",
+        "service": "backup",
+        "severity": "warning"
+      },
+      "annotations": {
+        "summary": "Volume /srv/archive on backup-1 is 71% full and growing 0.4% a day"
+      },
+      "startsAt": "2026-11-23T10:52:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=ArchiveVolumeFilling",
+      "fingerprint": "745d8089adcb4a60"
+    }
+  ]
+}

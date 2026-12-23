@@ -1,0 +1,8 @@
+Nov  9 23:23:29 db-1 systemd[1]: Started logrotate.service - Rotate log files.
+Nov  9 23:33:00 edge-1 certbot[1822]: Failed to renew certificate shop.example.test with error: Some challenges have failed.
+Nov  9 23:34:50 edge-1 systemd[1]: certbot.service: Failed with result 'exit-code'.
+Nov  9 23:40:16 db-1 systemd[1]: Started logrotate.service - Rotate log files.
+Nov  9 23:57:20 db-1 systemd[1]: Started logrotate.service - Rotate log files.
+Nov  9 23:58:00 backup-1 backup-rotate[2110]: archive rotation kept 14 daily snapshots; volume at 71%
+Nov  9 23:58:00 tools-1 dockerd[880]: container grafana restarted by user (docker restart grafana)
+Nov 10 00:03:02 edge-1 nginx[912]: nginx: [warn] the certificate "/etc/letsencrypt/live/shop.example.test/fullchain.pem" has expired (notAfter=Dec 24 00:00:00 2026 GMT)

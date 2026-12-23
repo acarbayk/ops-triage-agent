@@ -1,0 +1,31 @@
+{
+  "id": "test-06",
+  "split": "test",
+  "groups": [
+    {
+      "alerts": [
+        "d0fb6338ca9eac88",
+        "60455a648ebbab02",
+        "fb70f7e3605a5815"
+      ],
+      "cause": "scheduled_job_overload",
+      "severity": "P3",
+      "evidence": [
+        {
+          "file": "logs/systemd.log",
+          "line": "Nov 19 02:00:00 db-1 systemd[1]: Started report-batch.service - Nightly sales report batch."
+        },
+        {
+          "file": "logs/postgresql.log",
+          "line": "2026-11-19 02:03:11.000 UTC [8200] reports@shopdb LOG:  duration: 41000.300 ms  statement: SELECT o.customer_id, sum(i.price * i.qty) FROM orders o JOIN order_items i ON i.order_id = o.id GROUP BY o.customer_id"
+        }
+      ]
+    }
+  ],
+  "unrelated_alerts": [
+    "cc9e699ce0cbd54a",
+    "14ef5192a33bdd8b",
+    "6f86a5b63549dbf0",
+    "3f90f43f845efb90"
+  ]
+}

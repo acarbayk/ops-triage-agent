@@ -1,0 +1,4 @@
+Nov 24 00:46:42 db-1 systemd[1]: Started logrotate.service - Rotate log files.
+Nov 24 01:03:05 db-1 systemd[1]: Started logrotate.service - Rotate log files.
+Nov 24 01:20:17 db-1 systemd[1]: Started logrotate.service - Rotate log files.
+Nov 24 01:22:00 tools-1 systemd[1]: log-cleanup.timer: Triggering unit log-cleanup.service (delayed by RandomizedDelaySec).

@@ -1,0 +1,50 @@
+{
+  "id": "test-14",
+  "split": "test",
+  "groups": [
+    {
+      "alerts": [
+        "0e0cbaab60d2651c",
+        "f1aadcbf73ee5c69"
+      ],
+      "cause": "cpu_saturation",
+      "severity": "P2",
+      "evidence": [
+        {
+          "file": "logs/nginx-access.log",
+          "line": "203.0.113.77 - - [27/Nov/2026:18:19:10 +0000] \"GET /api/products?page=1 HTTP/1.1\" 200 48211 \"-\" \"ScrapeBot/2.3 (+http://bots.example.test)\" rt=3.297 urt=2.050"
+        },
+        {
+          "file": "logs/nginx-access.log",
+          "line": "203.0.113.77 - - [27/Nov/2026:18:28:12 +0000] \"GET /api/products?page=16 HTTP/1.1\" 200 48211 \"-\" \"ScrapeBot/2.3 (+http://bots.example.test)\" rt=3.134 urt=2.050"
+        }
+      ]
+    },
+    {
+      "alerts": [
+        "103a8b6339d2c470",
+        "ec0042238c753561"
+      ],
+      "cause": "certificate_expiry",
+      "severity": "P1",
+      "evidence": [
+        {
+          "file": "logs/systemd.log",
+          "line": "Nov 27 17:59:00 edge-1 certbot[1822]: Failed to renew certificate shop.example.test with error: Some challenges have failed."
+        },
+        {
+          "file": "logs/nginx-error.log",
+          "line": "2026/11/27 18:29:00 [info] 902#902: *9500 SSL_do_handshake() failed (SSL: error:0A000415:SSL routines::sslv3 alert certificate expired:SSL alert number 46) while SSL handshaking, client: 198.51.100.20, server: shop.example.test"
+        },
+        {
+          "file": "logs/systemd.log",
+          "line": "Nov 27 18:29:02 edge-1 nginx[912]: nginx: [warn] the certificate \"/etc/letsencrypt/live/shop.example.test/fullchain.pem\" has expired (notAfter=Dec 24 00:00:00 2026 GMT)"
+        }
+      ]
+    }
+  ],
+  "unrelated_alerts": [
+    "02e938153aa04ca9",
+    "bea2c38b62d791cc"
+  ]
+}

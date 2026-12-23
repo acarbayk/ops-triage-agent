@@ -1,0 +1,61 @@
+{
+  "version": "4",
+  "groupKey": "{}:{severity=~\"critical|warning|info\"}",
+  "truncatedAlerts": 0,
+  "status": "firing",
+  "receiver": "ops-triage",
+  "groupLabels": {},
+  "commonLabels": {},
+  "commonAnnotations": {},
+  "externalURL": "http://alertmanager.example.test:9093",
+  "alerts": [
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "StagingScrapeFlapping",
+        "instance": "staging-1",
+        "service": "prometheus",
+        "severity": "info"
+      },
+      "annotations": {
+        "summary": "Scrape target staging-1:9100 flapped twice in an hour"
+      },
+      "startsAt": "2026-11-08T16:27:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=StagingScrapeFlapping",
+      "fingerprint": "a9dee46d64964cfe"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "PostgresLocksWaiting",
+        "instance": "db-1",
+        "service": "postgres",
+        "severity": "warning"
+      },
+      "annotations": {
+        "summary": "More than 20 PostgreSQL sessions waiting on locks"
+      },
+      "startsAt": "2026-11-08T16:31:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=PostgresLocksWaiting",
+      "fingerprint": "edb33e067e076fdc"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "CheckoutSlow",
+        "instance": "api-1",
+        "service": "shop-api",
+        "severity": "warning"
+      },
+      "annotations": {
+        "summary": "Checkout p95 latency above 10 seconds"
+      },
+      "startsAt": "2026-11-08T16:33:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=CheckoutSlow",
+      "fingerprint": "ac3d294e0e3d2033"
+    }
+  ]
+}

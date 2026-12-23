@@ -1,0 +1,7 @@
+Nov  4 02:32:14 db-1 systemd[1]: Started logrotate.service - Rotate log files.
+Nov  4 02:49:40 db-1 systemd[1]: Started logrotate.service - Rotate log files.
+Nov  4 03:06:44 db-1 systemd[1]: Started logrotate.service - Rotate log files.
+Nov  4 03:11:00 tools-1 kernel: swapped 12% of idle pages to disk; no memory pressure
+Nov  4 03:13:00 staging-1 node_exporter[455]: caller=collector.go msg="collector took longer than expected" collector=filesystem
+Nov  4 03:13:05 db-1 systemd[1]: postgresql@16-main.service: Main process exited, code=dumped, status=6/ABRT
+Nov  4 03:13:07 db-1 systemd[1]: postgresql@16-main.service: Failed with result 'core-dump'.

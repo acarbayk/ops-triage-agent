@@ -1,0 +1,93 @@
+{
+  "version": "4",
+  "groupKey": "{}:{severity=~\"critical|warning|info\"}",
+  "truncatedAlerts": 0,
+  "status": "firing",
+  "receiver": "ops-triage",
+  "groupLabels": {},
+  "commonLabels": {},
+  "commonAnnotations": {},
+  "externalURL": "http://alertmanager.example.test:9093",
+  "alerts": [
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "ArchiveVolumeFilling",
+        "instance": "backup-1",
+        "service": "backup",
+        "severity": "warning"
+      },
+      "annotations": {
+        "summary": "Volume /srv/archive on backup-1 is 71% full and growing 0.4% a day"
+      },
+      "startsAt": "2026-11-28T13:30:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=ArchiveVolumeFilling",
+      "fingerprint": "cba5e4d08b01bf83"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "ContainerRestartedOnce",
+        "instance": "tools-1",
+        "service": "grafana",
+        "severity": "info"
+      },
+      "annotations": {
+        "summary": "Container grafana restarted once in the last hour"
+      },
+      "startsAt": "2026-11-28T13:35:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=ContainerRestartedOnce",
+      "fingerprint": "4fb48884c7eaba9e"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "ApiHighErrorRate",
+        "instance": "api-1",
+        "service": "shop-api",
+        "severity": "critical"
+      },
+      "annotations": {
+        "summary": "shop-api 5xx rate above 50%"
+      },
+      "startsAt": "2026-11-28T13:36:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=ApiHighErrorRate",
+      "fingerprint": "433ead8e1f1a21c0"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "ServiceFlapping",
+        "instance": "api-1",
+        "service": "shop-api",
+        "severity": "critical"
+      },
+      "annotations": {
+        "summary": "shop-api restarted 6 times in 5 minutes"
+      },
+      "startsAt": "2026-11-28T13:37:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=ServiceFlapping",
+      "fingerprint": "ee7c959918329206"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "IcmpProbeSlowStaging",
+        "instance": "probe-1",
+        "service": "blackbox",
+        "severity": "info"
+      },
+      "annotations": {
+        "summary": "Staging gateway ping round trip at 38 ms"
+      },
+      "startsAt": "2026-11-28T13:40:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=IcmpProbeSlowStaging",
+      "fingerprint": "e30764506ee1d35e"
+    }
+  ]
+}

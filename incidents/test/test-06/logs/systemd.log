@@ -1,0 +1,9 @@
+Nov 19 01:20:56 db-1 systemd[1]: Started logrotate.service - Rotate log files.
+Nov 19 01:37:08 db-1 systemd[1]: Started logrotate.service - Rotate log files.
+Nov 19 01:53:00 tools-1 kernel: swapped 12% of idle pages to disk; no memory pressure
+Nov 19 01:54:00 backup-1 backup-rotate[2110]: archive rotation kept 14 daily snapshots; volume at 71%
+Nov 19 01:54:43 db-1 systemd[1]: Started logrotate.service - Rotate log files.
+Nov 19 01:57:00 staging-1 node_exporter[455]: caller=collector.go msg="collector took longer than expected" collector=filesystem
+Nov 19 02:00:00 db-1 systemd[1]: Started report-batch.service - Nightly sales report batch.
+Nov 19 02:00:00 mail-1 certbot[1500]: Certificate mail.example.test not yet due for renewal; 38 days remain
+Nov 19 02:00:01 db-1 systemd[1]: report-batch.timer: Triggering unit report-batch.service.

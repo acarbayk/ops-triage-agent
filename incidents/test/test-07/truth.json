@@ -1,0 +1,28 @@
+{
+  "id": "test-07",
+  "split": "test",
+  "groups": [
+    {
+      "alerts": [
+        "03fa4c425316a911",
+        "63181d3da165f28e"
+      ],
+      "cause": "cpu_saturation",
+      "severity": "P3",
+      "evidence": [
+        {
+          "file": "logs/nginx-access.log",
+          "line": "203.0.113.77 - - [20/Nov/2026:19:04:29 +0000] \"GET /api/products?page=1 HTTP/1.1\" 200 48211 \"-\" \"ScrapeBot/2.3 (+http://bots.example.test)\" rt=3.123 urt=2.050"
+        },
+        {
+          "file": "logs/nginx-access.log",
+          "line": "203.0.113.77 - - [20/Nov/2026:19:13:07 +0000] \"GET /api/products?page=16 HTTP/1.1\" 200 48211 \"-\" \"ScrapeBot/2.3 (+http://bots.example.test)\" rt=3.694 urt=2.050"
+        }
+      ]
+    }
+  ],
+  "unrelated_alerts": [
+    "bb304d59f9461472",
+    "f8e79d0e2b5499ea"
+  ]
+}

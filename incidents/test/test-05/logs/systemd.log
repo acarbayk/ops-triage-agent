@@ -1,0 +1,7 @@
+Nov 18 17:15:40 db-1 systemd[1]: Started logrotate.service - Rotate log files.
+Nov 18 17:32:08 db-1 systemd[1]: Started logrotate.service - Rotate log files.
+Nov 18 17:49:35 db-1 systemd[1]: Started logrotate.service - Rotate log files.
+Nov 18 17:50:00 staging-1 node_exporter[455]: caller=collector.go msg="collector took longer than expected" collector=filesystem
+Nov 18 17:54:55 edge-1 nginx[3301]: nginx: [emerg] unknown directive "proxy_pas" in /etc/nginx/conf.d/shop.conf:14
+Nov 18 17:54:56 edge-1 systemd[1]: nginx.service: Control process exited, code=exited, status=1/FAILURE
+Nov 18 17:54:57 edge-1 systemd[1]: Failed to reload nginx.service - A high performance web server.

@@ -1,0 +1,46 @@
+{
+  "id": "dev-08",
+  "split": "dev",
+  "groups": [
+    {
+      "alerts": [
+        "2223236fac9ad3b2",
+        "ddf72d09fd93d9f7"
+      ],
+      "cause": "dns_failure",
+      "severity": "P2",
+      "evidence": [
+        {
+          "file": "logs/systemd.log",
+          "line": "Nov 11 02:15:00 edge-1 systemd-resolved[612]: Server returned error: SERVFAIL, retrying transaction with reduced feature level UDP."
+        },
+        {
+          "file": "logs/nginx-error.log",
+          "line": "2026/11/11 02:15:04 [error] 902#902: *9700 payments.internal.example.test could not be resolved (2: Server failure), client: 10.0.3.70, server: shop.example.test, request: \"POST /api/checkout HTTP/1.1\""
+        }
+      ]
+    },
+    {
+      "alerts": [
+        "96196397adfc1d29",
+        "b0dd067f18bc2d69",
+        "c10dc4bff6b62352"
+      ],
+      "cause": "scheduled_job_overload",
+      "severity": "P3",
+      "evidence": [
+        {
+          "file": "logs/systemd.log",
+          "line": "Nov 11 02:17:00 db-1 systemd[1]: Started report-batch.service - Nightly sales report batch."
+        },
+        {
+          "file": "logs/postgresql.log",
+          "line": "2026-11-11 02:20:11.000 UTC [8200] reports@shopdb LOG:  duration: 41000.300 ms  statement: SELECT o.customer_id, sum(i.price * i.qty) FROM orders o JOIN order_items i ON i.order_id = o.id GROUP BY o.customer_id"
+        }
+      ]
+    }
+  ],
+  "unrelated_alerts": [
+    "94dc9b774921a4bc"
+  ]
+}

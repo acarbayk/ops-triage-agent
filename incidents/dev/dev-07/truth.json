@@ -1,0 +1,32 @@
+{
+  "id": "dev-07",
+  "split": "dev",
+  "groups": [
+    {
+      "alerts": [
+        "b003c7545c03254f",
+        "e4d264522c88f11a"
+      ],
+      "cause": "certificate_expiry",
+      "severity": "P1",
+      "evidence": [
+        {
+          "file": "logs/systemd.log",
+          "line": "Nov  9 23:33:00 edge-1 certbot[1822]: Failed to renew certificate shop.example.test with error: Some challenges have failed."
+        },
+        {
+          "file": "logs/nginx-error.log",
+          "line": "2026/11/10 00:03:00 [info] 902#902: *9500 SSL_do_handshake() failed (SSL: error:0A000415:SSL routines::sslv3 alert certificate expired:SSL alert number 46) while SSL handshaking, client: 198.51.100.20, server: shop.example.test"
+        },
+        {
+          "file": "logs/systemd.log",
+          "line": "Nov 10 00:03:02 edge-1 nginx[912]: nginx: [warn] the certificate \"/etc/letsencrypt/live/shop.example.test/fullchain.pem\" has expired (notAfter=Dec 24 00:00:00 2026 GMT)"
+        }
+      ]
+    }
+  ],
+  "unrelated_alerts": [
+    "c135de1b607c8797",
+    "943c9ff3c8096743"
+  ]
+}

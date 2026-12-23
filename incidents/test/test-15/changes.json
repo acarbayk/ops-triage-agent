@@ -1,0 +1,23 @@
+[
+  {
+    "time": "2026-11-26T02:07:00Z",
+    "type": "config",
+    "service": "prometheus",
+    "description": "Add scrape job for staging-1",
+    "author": "a.kaya"
+  },
+  {
+    "time": "2026-11-28T03:43:00Z",
+    "type": "config",
+    "service": "grafana",
+    "description": "Update dashboard folder permissions",
+    "author": "a.kaya"
+  },
+  {
+    "time": "2026-11-28T13:33:00Z",
+    "type": "deploy",
+    "service": "shop-api",
+    "description": "Deploy shop-api v2.14.0 (was v2.13.2): new pricing module, ORDERS_SCHEMA=v3",
+    "author": "pipeline"
+  }
+]

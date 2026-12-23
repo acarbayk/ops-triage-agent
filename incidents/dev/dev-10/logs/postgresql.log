@@ -1,0 +1,24 @@
+2026-11-13 21:07:37.000 UTC [1100] LOG:  checkpoint starting: time
+2026-11-13 21:08:08.000 UTC [1100] LOG:  checkpoint complete: wrote 412 buffers (2.5%); write=30.012 s, sync=0.004 s
+2026-11-13 21:18:38.000 UTC [1101] LOG:  checkpoint starting: time
+2026-11-13 21:19:09.000 UTC [1101] LOG:  checkpoint complete: wrote 412 buffers (2.5%); write=30.012 s, sync=0.004 s
+2026-11-13 21:29:38.000 UTC [1102] LOG:  checkpoint starting: time
+2026-11-13 21:30:09.000 UTC [1102] LOG:  checkpoint complete: wrote 412 buffers (2.5%); write=30.012 s, sync=0.004 s
+2026-11-13 21:40:02.000 UTC [1103] LOG:  checkpoint starting: time
+2026-11-13 21:40:33.000 UTC [1103] LOG:  checkpoint complete: wrote 412 buffers (2.5%); write=30.012 s, sync=0.004 s
+2026-11-13 21:47:02.000 UTC [7000] LOG:  could not receive data from client: Connection timed out
+2026-11-13 21:47:02.000 UTC [7000] shop@shopdb LOG:  unexpected EOF on client connection with an open transaction
+2026-11-13 21:47:24.000 UTC [7001] LOG:  could not receive data from client: Connection timed out
+2026-11-13 21:47:24.000 UTC [7001] shop@shopdb LOG:  unexpected EOF on client connection with an open transaction
+2026-11-13 21:47:46.000 UTC [7002] LOG:  could not receive data from client: Connection timed out
+2026-11-13 21:47:46.000 UTC [7002] shop@shopdb LOG:  unexpected EOF on client connection with an open transaction
+2026-11-13 21:48:08.000 UTC [7003] LOG:  could not receive data from client: Connection timed out
+2026-11-13 21:48:08.000 UTC [7003] shop@shopdb LOG:  unexpected EOF on client connection with an open transaction
+2026-11-13 21:48:30.000 UTC [7004] LOG:  could not receive data from client: Connection timed out
+2026-11-13 21:48:30.000 UTC [7004] shop@shopdb LOG:  unexpected EOF on client connection with an open transaction
+2026-11-13 21:48:52.000 UTC [7005] LOG:  could not receive data from client: Connection timed out
+2026-11-13 21:48:52.000 UTC [7005] shop@shopdb LOG:  unexpected EOF on client connection with an open transaction
+2026-11-13 21:51:36.000 UTC [1104] LOG:  checkpoint starting: time
+2026-11-13 21:52:07.000 UTC [1104] LOG:  checkpoint complete: wrote 412 buffers (2.5%); write=30.012 s, sync=0.004 s
+2026-11-13 22:02:00.000 UTC [1105] LOG:  checkpoint starting: time
+2026-11-13 22:02:31.000 UTC [1105] LOG:  checkpoint complete: wrote 412 buffers (2.5%); write=30.012 s, sync=0.004 s

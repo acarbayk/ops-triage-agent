@@ -1,0 +1,25 @@
+Nov 12 12:28:33 db-1 systemd[1]: Started logrotate.service - Rotate log files.
+Nov 12 12:45:36 db-1 systemd[1]: Started logrotate.service - Rotate log files.
+Nov 12 13:02:29 db-1 systemd[1]: Started logrotate.service - Rotate log files.
+Nov 12 13:03:00 staging-1 node_exporter[455]: caller=collector.go msg="collector took longer than expected" collector=filesystem
+Nov 12 13:08:03 api-1 shop-api[812]: payment gateway request failed: 503 Service Unavailable from https://paygate.example.test/v1/charges (attempt 3/3)
+Nov 12 13:08:03 api-1 shop-api[812]: circuit breaker open for paygate: 20 failures in 60s
+Nov 12 13:08:23 api-1 shop-api[812]: payment gateway request failed: 503 Service Unavailable from https://paygate.example.test/v1/charges (attempt 3/3)
+Nov 12 13:08:43 api-1 shop-api[812]: payment gateway request failed: 503 Service Unavailable from https://paygate.example.test/v1/charges (attempt 3/3)
+Nov 12 13:09:03 api-1 shop-api[812]: payment gateway request failed: 503 Service Unavailable from https://paygate.example.test/v1/charges (attempt 3/3)
+Nov 12 13:09:03 api-1 shop-api[812]: circuit breaker open for paygate: 20 failures in 60s
+Nov 12 13:09:23 api-1 shop-api[812]: payment gateway request failed: 503 Service Unavailable from https://paygate.example.test/v1/charges (attempt 3/3)
+Nov 12 13:09:43 api-1 shop-api[812]: payment gateway request failed: 503 Service Unavailable from https://paygate.example.test/v1/charges (attempt 3/3)
+Nov 12 13:09:53 cache-1 systemd[1]: redis-server.service: Main process exited, code=exited, status=1/FAILURE
+Nov 12 13:09:54 cache-1 redis-server[1402]: # Can't open the append only file: Permission denied
+Nov 12 13:09:55 cache-1 systemd[1]: redis-server.service: Start request repeated too quickly.
+Nov 12 13:10:00 tools-1 systemd[1]: log-cleanup.timer: Triggering unit log-cleanup.service (delayed by RandomizedDelaySec).
+Nov 12 13:10:03 api-1 shop-api[812]: payment gateway request failed: 503 Service Unavailable from https://paygate.example.test/v1/charges (attempt 3/3)
+Nov 12 13:10:03 api-1 shop-api[812]: circuit breaker open for paygate: 20 failures in 60s
+Nov 12 13:10:10 api-1 shop-api[812]: redis.exceptions.ConnectionError: Error 111 connecting to cache-1:6379. Connection refused.
+Nov 12 13:10:23 api-1 shop-api[812]: payment gateway request failed: 503 Service Unavailable from https://paygate.example.test/v1/charges (attempt 3/3)
+Nov 12 13:10:35 api-1 shop-api[812]: redis.exceptions.ConnectionError: Error 111 connecting to cache-1:6379. Connection refused.
+Nov 12 13:11:00 api-1 shop-api[812]: redis.exceptions.ConnectionError: Error 111 connecting to cache-1:6379. Connection refused.
+Nov 12 13:11:25 api-1 shop-api[812]: redis.exceptions.ConnectionError: Error 111 connecting to cache-1:6379. Connection refused.
+Nov 12 13:11:50 api-1 shop-api[812]: redis.exceptions.ConnectionError: Error 111 connecting to cache-1:6379. Connection refused.
+Nov 12 13:12:15 api-1 shop-api[812]: redis.exceptions.ConnectionError: Error 111 connecting to cache-1:6379. Connection refused.

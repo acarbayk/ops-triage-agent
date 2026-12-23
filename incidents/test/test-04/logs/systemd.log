@@ -1,0 +1,14 @@
+Nov 17 07:26:42 db-1 systemd[1]: Started logrotate.service - Rotate log files.
+Nov 17 07:43:10 db-1 systemd[1]: Started logrotate.service - Rotate log files.
+Nov 17 08:00:35 db-1 systemd[1]: Started logrotate.service - Rotate log files.
+Nov 17 08:03:00 staging-1 node_exporter[455]: caller=collector.go msg="collector took longer than expected" collector=filesystem
+Nov 17 08:05:53 cache-1 systemd[1]: redis-server.service: Main process exited, code=exited, status=1/FAILURE
+Nov 17 08:05:54 cache-1 redis-server[1402]: # Can't open the append only file: Permission denied
+Nov 17 08:05:55 cache-1 systemd[1]: redis-server.service: Start request repeated too quickly.
+Nov 17 08:06:10 api-1 shop-api[812]: redis.exceptions.ConnectionError: Error 111 connecting to cache-1:6379. Connection refused.
+Nov 17 08:06:35 api-1 shop-api[812]: redis.exceptions.ConnectionError: Error 111 connecting to cache-1:6379. Connection refused.
+Nov 17 08:07:00 api-1 shop-api[812]: redis.exceptions.ConnectionError: Error 111 connecting to cache-1:6379. Connection refused.
+Nov 17 08:07:00 mail-1 certbot[1500]: Certificate mail.example.test not yet due for renewal; 38 days remain
+Nov 17 08:07:25 api-1 shop-api[812]: redis.exceptions.ConnectionError: Error 111 connecting to cache-1:6379. Connection refused.
+Nov 17 08:07:50 api-1 shop-api[812]: redis.exceptions.ConnectionError: Error 111 connecting to cache-1:6379. Connection refused.
+Nov 17 08:08:15 api-1 shop-api[812]: redis.exceptions.ConnectionError: Error 111 connecting to cache-1:6379. Connection refused.

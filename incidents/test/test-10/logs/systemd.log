@@ -1,0 +1,17 @@
+Nov 23 10:10:29 db-1 systemd[1]: Started logrotate.service - Rotate log files.
+Nov 23 10:27:38 db-1 systemd[1]: Started logrotate.service - Rotate log files.
+Nov 23 10:44:54 db-1 systemd[1]: Started logrotate.service - Rotate log files.
+Nov 23 10:47:00 tools-1 kernel: swapped 12% of idle pages to disk; no memory pressure
+Nov 23 10:50:03 api-1 shop-api[812]: payment gateway request failed: 503 Service Unavailable from https://paygate.example.test/v1/charges (attempt 3/3)
+Nov 23 10:50:03 api-1 shop-api[812]: circuit breaker open for paygate: 20 failures in 60s
+Nov 23 10:50:23 api-1 shop-api[812]: payment gateway request failed: 503 Service Unavailable from https://paygate.example.test/v1/charges (attempt 3/3)
+Nov 23 10:50:43 api-1 shop-api[812]: payment gateway request failed: 503 Service Unavailable from https://paygate.example.test/v1/charges (attempt 3/3)
+Nov 23 10:51:00 backup-1 backup-rotate[2110]: archive rotation kept 14 daily snapshots; volume at 71%
+Nov 23 10:51:00 probe-1 blackbox_exporter[390]: probe to staging-gw succeeded in 38 ms
+Nov 23 10:51:03 api-1 shop-api[812]: payment gateway request failed: 503 Service Unavailable from https://paygate.example.test/v1/charges (attempt 3/3)
+Nov 23 10:51:03 api-1 shop-api[812]: circuit breaker open for paygate: 20 failures in 60s
+Nov 23 10:51:23 api-1 shop-api[812]: payment gateway request failed: 503 Service Unavailable from https://paygate.example.test/v1/charges (attempt 3/3)
+Nov 23 10:51:43 api-1 shop-api[812]: payment gateway request failed: 503 Service Unavailable from https://paygate.example.test/v1/charges (attempt 3/3)
+Nov 23 10:52:03 api-1 shop-api[812]: payment gateway request failed: 503 Service Unavailable from https://paygate.example.test/v1/charges (attempt 3/3)
+Nov 23 10:52:03 api-1 shop-api[812]: circuit breaker open for paygate: 20 failures in 60s
+Nov 23 10:52:23 api-1 shop-api[812]: payment gateway request failed: 503 Service Unavailable from https://paygate.example.test/v1/charges (attempt 3/3)

@@ -1,0 +1,23 @@
+[
+  {
+    "time": "2026-11-08T16:19:00Z",
+    "type": "deploy",
+    "service": "backup-agent",
+    "description": "Upgrade backup-agent to 3.2.1",
+    "author": "pipeline"
+  },
+  {
+    "time": "2026-11-08T17:43:00Z",
+    "type": "deploy",
+    "service": "docs-site",
+    "description": "Deploy docs-site v0.9.4",
+    "author": "pipeline"
+  },
+  {
+    "time": "2026-11-09T10:59:00Z",
+    "type": "deploy",
+    "service": "shop-api",
+    "description": "Deploy shop-api v2.14.0 (was v2.13.2): new pricing module, ORDERS_SCHEMA=v3",
+    "author": "pipeline"
+  }
+]

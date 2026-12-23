@@ -1,0 +1,30 @@
+{
+  "id": "dev-06",
+  "split": "dev",
+  "groups": [
+    {
+      "alerts": [
+        "772f1bfad0eeba59",
+        "3fbc0b576ca5821f"
+      ],
+      "cause": "bad_deploy_or_config_change",
+      "severity": "P1",
+      "evidence": [
+        {
+          "file": "logs/systemd.log",
+          "line": "Nov  9 11:02:05 api-1 shop-api[7100]: ModuleNotFoundError: No module named 'pricing_v3'"
+        },
+        {
+          "file": "logs/systemd.log",
+          "line": "Nov  9 11:02:50 api-1 systemd[1]: shop-api.service: Main process exited, code=exited, status=1/FAILURE"
+        }
+      ]
+    }
+  ],
+  "unrelated_alerts": [
+    "cde55bf2b93a7179",
+    "550ef2667a7173aa",
+    "ee8e98f2203a016a",
+    "590f7e2fab13b86f"
+  ]
+}

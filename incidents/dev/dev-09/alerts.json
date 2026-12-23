@@ -1,0 +1,126 @@
+{
+  "version": "4",
+  "groupKey": "{}:{severity=~\"critical|warning|info\"}",
+  "truncatedAlerts": 0,
+  "status": "firing",
+  "receiver": "ops-triage",
+  "groupLabels": {},
+  "commonLabels": {},
+  "commonAnnotations": {},
+  "externalURL": "http://alertmanager.example.test:9093",
+  "alerts": [
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "StagingScrapeFlapping",
+        "instance": "staging-1",
+        "service": "prometheus",
+        "severity": "info"
+      },
+      "annotations": {
+        "summary": "Scrape target staging-1:9100 flapped twice in an hour"
+      },
+      "startsAt": "2026-11-12T13:04:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=StagingScrapeFlapping",
+      "fingerprint": "0c7de1cf498b9d7a"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "PaymentGatewayErrors",
+        "instance": "api-1",
+        "service": "shop-api",
+        "severity": "critical",
+        "dependency": "paygate"
+      },
+      "annotations": {
+        "summary": "Calls to paygate.example.test failing above 80%"
+      },
+      "startsAt": "2026-11-12T13:08:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=PaymentGatewayErrors",
+      "fingerprint": "5ba405469ba34539"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "RedisDown",
+        "instance": "cache-1",
+        "service": "redis",
+        "severity": "critical"
+      },
+      "annotations": {
+        "summary": "Redis on cache-1 is down"
+      },
+      "startsAt": "2026-11-12T13:10:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=RedisDown",
+      "fingerprint": "2c634b9739321b06"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "CheckoutFailureRate",
+        "instance": "api-1",
+        "service": "shop-api",
+        "severity": "warning"
+      },
+      "annotations": {
+        "summary": "Checkout success rate below 40%"
+      },
+      "startsAt": "2026-11-12T13:10:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=CheckoutFailureRate",
+      "fingerprint": "5050edfbf47c18d4"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "JobRunLate",
+        "instance": "tools-1",
+        "service": "cron",
+        "severity": "info"
+      },
+      "annotations": {
+        "summary": "Weekly log-cleanup job started 4 minutes late"
+      },
+      "startsAt": "2026-11-12T13:11:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=JobRunLate",
+      "fingerprint": "3d983442a2aa8976"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "ApiLatencyHigh",
+        "instance": "api-1",
+        "service": "shop-api",
+        "severity": "warning"
+      },
+      "annotations": {
+        "summary": "shop-api p95 latency above 2 seconds"
+      },
+      "startsAt": "2026-11-12T13:12:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=ApiLatencyHigh",
+      "fingerprint": "8789cf4b862cc0aa"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "PostgresLoadHigh",
+        "instance": "db-1",
+        "service": "postgres",
+        "severity": "warning"
+      },
+      "annotations": {
+        "summary": "PostgreSQL CPU above 80%"
+      },
+      "startsAt": "2026-11-12T13:14:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=PostgresLoadHigh",
+      "fingerprint": "ee873cc1280a05f1"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+Nov 16 12:04:11 db-1 systemd[1]: Started logrotate.service - Rotate log files.
+Nov 16 12:21:08 db-1 systemd[1]: Started logrotate.service - Rotate log files.
+Nov 16 12:38:00 staging-1 chronyd[601]: Selected source 10.0.0.1 (ntp.internal.example.test)
+Nov 16 12:38:42 db-1 systemd[1]: Started logrotate.service - Rotate log files.
+Nov 16 12:39:00 tools-1 dockerd[880]: container grafana restarted by user (docker restart grafana)
+Nov 16 12:46:00 tools-1 systemd[1]: log-cleanup.timer: Triggering unit log-cleanup.service (delayed by RandomizedDelaySec).

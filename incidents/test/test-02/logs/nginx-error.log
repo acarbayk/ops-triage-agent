@@ -1,0 +1,8 @@
+2026/11/15 14:47:18 [warn] 902#902: *100 a client request body is buffered to a temporary file /var/lib/nginx/body/0000000011, client: 10.0.3.38, server: shop.example.test, request: "POST /api/cart HTTP/1.1"
+2026/11/15 15:10:12 [warn] 902#902: *101 a client request body is buffered to a temporary file /var/lib/nginx/body/0000000011, client: 10.0.3.27, server: shop.example.test, request: "POST /api/cart HTTP/1.1"
+2026/11/15 15:23:16 [crit] 902#902: *7700 pwrite() "/var/lib/nginx/body/0000004100" failed (28: No space left on device), client: 10.0.3.20, server: shop.example.test, request: "POST /api/uploads HTTP/1.1"
+2026/11/15 15:24:02 [crit] 902#902: *7701 pwrite() "/var/lib/nginx/body/0000004101" failed (28: No space left on device), client: 10.0.3.21, server: shop.example.test, request: "POST /api/uploads HTTP/1.1"
+2026/11/15 15:25:23 [crit] 902#902: *7702 pwrite() "/var/lib/nginx/body/0000004102" failed (28: No space left on device), client: 10.0.3.22, server: shop.example.test, request: "POST /api/uploads HTTP/1.1"
+2026/11/15 15:26:07 [crit] 902#902: *7703 pwrite() "/var/lib/nginx/body/0000004103" failed (28: No space left on device), client: 10.0.3.23, server: shop.example.test, request: "POST /api/uploads HTTP/1.1"
+2026/11/15 15:27:24 [crit] 902#902: *7704 pwrite() "/var/lib/nginx/body/0000004104" failed (28: No space left on device), client: 10.0.3.24, server: shop.example.test, request: "POST /api/uploads HTTP/1.1"
+2026/11/15 15:28:19 [crit] 902#902: *7705 pwrite() "/var/lib/nginx/body/0000004105" failed (28: No space left on device), client: 10.0.3.25, server: shop.example.test, request: "POST /api/uploads HTTP/1.1"

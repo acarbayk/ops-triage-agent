@@ -1,0 +1,93 @@
+{
+  "version": "4",
+  "groupKey": "{}:{severity=~\"critical|warning|info\"}",
+  "truncatedAlerts": 0,
+  "status": "firing",
+  "receiver": "ops-triage",
+  "groupLabels": {},
+  "commonLabels": {},
+  "commonAnnotations": {},
+  "externalURL": "http://alertmanager.example.test:9093",
+  "alerts": [
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "StagingScrapeFlapping",
+        "instance": "staging-1",
+        "service": "prometheus",
+        "severity": "info"
+      },
+      "annotations": {
+        "summary": "Scrape target staging-1:9100 flapped twice in an hour"
+      },
+      "startsAt": "2026-11-17T08:04:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=StagingScrapeFlapping",
+      "fingerprint": "91c3b9c3a9b05dde"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "RedisDown",
+        "instance": "cache-1",
+        "service": "redis",
+        "severity": "critical"
+      },
+      "annotations": {
+        "summary": "Redis on cache-1 is down"
+      },
+      "startsAt": "2026-11-17T08:06:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=RedisDown",
+      "fingerprint": "1c4047cf797755d7"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "SslCertExpiresSoon",
+        "instance": "mail-1",
+        "service": "postfix",
+        "severity": "warning"
+      },
+      "annotations": {
+        "summary": "Certificate mail.example.test expires in 38 days"
+      },
+      "startsAt": "2026-11-17T08:08:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=SslCertExpiresSoon",
+      "fingerprint": "a05c2a1535726783"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "ApiLatencyHigh",
+        "instance": "api-1",
+        "service": "shop-api",
+        "severity": "warning"
+      },
+      "annotations": {
+        "summary": "shop-api p95 latency above 2 seconds"
+      },
+      "startsAt": "2026-11-17T08:08:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=ApiLatencyHigh",
+      "fingerprint": "e5e6c098d3688bc8"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "PostgresLoadHigh",
+        "instance": "db-1",
+        "service": "postgres",
+        "severity": "warning"
+      },
+      "annotations": {
+        "summary": "PostgreSQL CPU above 80%"
+      },
+      "startsAt": "2026-11-17T08:10:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=PostgresLoadHigh",
+      "fingerprint": "e36c82791ab82791"
+    }
+  ]
+}

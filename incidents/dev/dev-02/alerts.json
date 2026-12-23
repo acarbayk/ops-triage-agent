@@ -1,0 +1,61 @@
+{
+  "version": "4",
+  "groupKey": "{}:{severity=~\"critical|warning|info\"}",
+  "truncatedAlerts": 0,
+  "status": "firing",
+  "receiver": "ops-triage",
+  "groupLabels": {},
+  "commonLabels": {},
+  "commonAnnotations": {},
+  "externalURL": "http://alertmanager.example.test:9093",
+  "alerts": [
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "NtpOffsetMinor",
+        "instance": "staging-1",
+        "service": "chrony",
+        "severity": "info"
+      },
+      "annotations": {
+        "summary": "Clock offset on staging-1 is 38 ms"
+      },
+      "startsAt": "2026-11-05T14:35:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=NtpOffsetMinor",
+      "fingerprint": "fa41fd2394daa908"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "HostMemoryCritical",
+        "instance": "api-1",
+        "service": "shop-api",
+        "severity": "critical"
+      },
+      "annotations": {
+        "summary": "Available memory on api-1 below 4% for 5 minutes"
+      },
+      "startsAt": "2026-11-05T14:40:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=HostMemoryCritical",
+      "fingerprint": "612254b846ce91c8"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "ServiceRestarting",
+        "instance": "api-1",
+        "service": "shop-api",
+        "severity": "warning"
+      },
+      "annotations": {
+        "summary": "shop-api restarted 3 times in 10 minutes"
+      },
+      "startsAt": "2026-11-05T14:44:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=ServiceRestarting",
+      "fingerprint": "66c793fd402ae90f"
+    }
+  ]
+}

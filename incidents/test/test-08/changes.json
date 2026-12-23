@@ -1,0 +1,16 @@
+[
+  {
+    "time": "2026-11-19T01:28:00Z",
+    "type": "config",
+    "service": "grafana",
+    "description": "Update dashboard folder permissions",
+    "author": "a.kaya"
+  },
+  {
+    "time": "2026-11-20T23:04:00Z",
+    "type": "deploy",
+    "service": "backup-agent",
+    "description": "Upgrade backup-agent to 3.2.1",
+    "author": "pipeline"
+  }
+]

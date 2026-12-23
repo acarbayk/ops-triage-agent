@@ -1,0 +1,7 @@
+Nov 15 14:42:36 db-1 systemd[1]: Started logrotate.service - Rotate log files.
+Nov 15 14:59:06 db-1 systemd[1]: Started logrotate.service - Rotate log files.
+Nov 15 15:16:39 db-1 systemd[1]: Started logrotate.service - Rotate log files.
+Nov 15 15:21:00 staging-1 node_exporter[455]: caller=collector.go msg="collector took longer than expected" collector=filesystem
+Nov 15 15:21:00 tools-1 kernel: swapped 12% of idle pages to disk; no memory pressure
+Nov 15 15:22:30 edge-1 systemd[1]: logrotate.service: Failed with result 'exit-code'.
+Nov 15 15:22:31 edge-1 logrotate[3140]: error: error creating output file /var/log/nginx/access.log.1: No space left on device

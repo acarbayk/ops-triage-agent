@@ -1,0 +1,56 @@
+name: Record lab incidents
+
+# Starts the lab stack, injects one fault per matrix job and records what the
+# monitoring stack saw. The injected fault is the answer key. Run by hand.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  record:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        cause:
+          - disk_full
+          - memory_exhaustion
+          - cpu_saturation
+          - database_connections_exhausted
+          - database_locks
+          - bad_deploy_or_config_change
+          - certificate_expiry
+          - dns_failure
+          - upstream_dependency_down
+          - network_loss_or_latency
+          - cache_down
+          - scheduled_job_overload
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Start the lab
+        working-directory: lab
+        run: docker compose up -d --build --wait
+      - name: Normal traffic for two minutes
+        run: |
+          for i in $(seq 1 120); do curl -s -o /dev/null http://localhost:8080/api/products || true; sleep 1; done
+      - name: Inject the fault and wait for alerts
+        working-directory: lab
+        run: |
+          bash faults/${{ matrix.cause }}.sh inject
+          for i in $(seq 1 90); do curl -s -o /dev/null http://localhost:8080/api/products || true; sleep 1; done
+      - name: Record the incident
+        working-directory: lab
+        run: python record_incident.py ${{ matrix.cause }} ../recorded/${{ matrix.cause }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: incident-${{ matrix.cause }}
+          path: recorded/${{ matrix.cause }}
+      - name: Stop the lab
+        if: always()
+        working-directory: lab
+        run: docker compose down -v --remove-orphans

@@ -1,0 +1,9 @@
+Nov 13 21:07:36 db-1 systemd[1]: Started logrotate.service - Rotate log files.
+Nov 13 21:24:56 db-1 systemd[1]: Started logrotate.service - Rotate log files.
+Nov 13 21:41:29 db-1 systemd[1]: Started logrotate.service - Rotate log files.
+Nov 13 21:42:00 probe-1 blackbox_exporter[390]: probe to staging-gw succeeded in 38 ms
+Nov 13 21:46:10 api-1 kernel: NETDEV WATCHDOG: eth0 (ena): transmit queue 0 timed out
+Nov 13 21:46:12 api-1 systemd-networkd[501]: eth0: Lost carrier
+Nov 13 21:46:18 api-1 systemd-networkd[501]: eth0: Gained carrier
+Nov 13 21:48:00 mail-1 certbot[1500]: Certificate mail.example.test not yet due for renewal; 38 days remain
+Nov 13 21:48:00 staging-1 node_exporter[455]: caller=collector.go msg="collector took longer than expected" collector=filesystem

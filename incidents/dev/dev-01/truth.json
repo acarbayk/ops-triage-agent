@@ -1,0 +1,33 @@
+{
+  "id": "dev-01",
+  "split": "dev",
+  "groups": [
+    {
+      "alerts": [
+        "c48aa21da2aa6434",
+        "f6b464487d3850c2",
+        "1cbeb3aaa211b34f"
+      ],
+      "cause": "disk_full",
+      "severity": "P1",
+      "evidence": [
+        {
+          "file": "logs/postgresql.log",
+          "line": "2026-11-04 03:12:12.000 UTC [3188] shop@shopdb ERROR:  could not extend file \"base/16384/16402\": No space left on device"
+        },
+        {
+          "file": "logs/postgresql.log",
+          "line": "2026-11-04 03:13:02.000 UTC [1204] PANIC:  could not write to file \"pg_wal/xlogtemp.1204\": No space left on device"
+        },
+        {
+          "file": "logs/systemd.log",
+          "line": "Nov  4 03:13:05 db-1 systemd[1]: postgresql@16-main.service: Main process exited, code=dumped, status=6/ABRT"
+        }
+      ]
+    }
+  ],
+  "unrelated_alerts": [
+    "6125ff7e7b6f1fe1",
+    "ea4f2cb4799a81f0"
+  ]
+}

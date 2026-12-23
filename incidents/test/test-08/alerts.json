@@ -1,0 +1,61 @@
+{
+  "version": "4",
+  "groupKey": "{}:{severity=~\"critical|warning|info\"}",
+  "truncatedAlerts": 0,
+  "status": "firing",
+  "receiver": "ops-triage",
+  "groupLabels": {},
+  "commonLabels": {},
+  "commonAnnotations": {},
+  "externalURL": "http://alertmanager.example.test:9093",
+  "alerts": [
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "UpstreamTlsFailing",
+        "instance": "edge-1",
+        "service": "nginx",
+        "severity": "critical"
+      },
+      "annotations": {
+        "summary": "nginx failing TLS handshakes to internal API upstream"
+      },
+      "startsAt": "2026-11-21T07:31:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=UpstreamTlsFailing",
+      "fingerprint": "bf14de78f9fca5fc"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "ApiHighErrorRate",
+        "instance": "edge-1",
+        "service": "nginx",
+        "severity": "warning"
+      },
+      "annotations": {
+        "summary": "nginx 5xx rate above 20%"
+      },
+      "startsAt": "2026-11-21T07:32:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=ApiHighErrorRate",
+      "fingerprint": "f8546010f0007789"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "StagingScrapeFlapping",
+        "instance": "staging-1",
+        "service": "prometheus",
+        "severity": "info"
+      },
+      "annotations": {
+        "summary": "Scrape target staging-1:9100 flapped twice in an hour"
+      },
+      "startsAt": "2026-11-21T07:34:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=StagingScrapeFlapping",
+      "fingerprint": "30422277f17c19f1"
+    }
+  ]
+}

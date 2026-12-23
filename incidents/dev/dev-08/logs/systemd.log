@@ -1,0 +1,10 @@
+Nov 11 01:35:14 db-1 systemd[1]: Started logrotate.service - Rotate log files.
+Nov 11 01:52:51 db-1 systemd[1]: Started logrotate.service - Rotate log files.
+Nov 11 02:09:56 db-1 systemd[1]: Started logrotate.service - Rotate log files.
+Nov 11 02:14:30 edge-1 systemd-resolved[612]: Using degraded feature set UDP instead of UDP+EDNS0 for DNS server 10.0.0.2.
+Nov 11 02:15:00 backup-1 backup-rotate[2110]: archive rotation kept 14 daily snapshots; volume at 71%
+Nov 11 02:15:00 edge-1 systemd-resolved[612]: Server returned error: SERVFAIL, retrying transaction with reduced feature level UDP.
+Nov 11 02:15:30 edge-1 systemd-resolved[612]: Server returned error: SERVFAIL, retrying transaction with reduced feature level UDP.
+Nov 11 02:16:00 edge-1 systemd-resolved[612]: Server returned error: SERVFAIL, retrying transaction with reduced feature level UDP.
+Nov 11 02:17:00 db-1 systemd[1]: Started report-batch.service - Nightly sales report batch.
+Nov 11 02:17:01 db-1 systemd[1]: report-batch.timer: Triggering unit report-batch.service.

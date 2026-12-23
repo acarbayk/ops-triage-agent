@@ -1,0 +1,16 @@
+[
+  {
+    "time": "2026-11-14T00:46:00Z",
+    "type": "config",
+    "service": "grafana",
+    "description": "Update dashboard folder permissions",
+    "author": "a.kaya"
+  },
+  {
+    "time": "2026-11-14T09:21:00Z",
+    "type": "deploy",
+    "service": "docs-site",
+    "description": "Deploy docs-site v0.9.4",
+    "author": "pipeline"
+  }
+]

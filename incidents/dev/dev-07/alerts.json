@@ -1,0 +1,78 @@
+{
+  "version": "4",
+  "groupKey": "{}:{severity=~\"critical|warning|info\"}",
+  "truncatedAlerts": 0,
+  "status": "firing",
+  "receiver": "ops-triage",
+  "groupLabels": {},
+  "commonLabels": {},
+  "commonAnnotations": {},
+  "externalURL": "http://alertmanager.example.test:9093",
+  "alerts": [
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "ContainerRestartedOnce",
+        "instance": "tools-1",
+        "service": "grafana",
+        "severity": "info"
+      },
+      "annotations": {
+        "summary": "Container grafana restarted once in the last hour"
+      },
+      "startsAt": "2026-11-09T23:59:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=ContainerRestartedOnce",
+      "fingerprint": "943c9ff3c8096743"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "ArchiveVolumeFilling",
+        "instance": "backup-1",
+        "service": "backup",
+        "severity": "warning"
+      },
+      "annotations": {
+        "summary": "Volume /srv/archive on backup-1 is 71% full and growing 0.4% a day"
+      },
+      "startsAt": "2026-11-09T23:59:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=ArchiveVolumeFilling",
+      "fingerprint": "c135de1b607c8797"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "CertificateExpired",
+        "instance": "edge-1",
+        "service": "nginx",
+        "severity": "critical",
+        "domain": "shop.example.test"
+      },
+      "annotations": {
+        "summary": "TLS certificate for shop.example.test expired"
+      },
+      "startsAt": "2026-11-10T00:03:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=CertificateExpired",
+      "fingerprint": "b003c7545c03254f"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "ProbeFailing",
+        "instance": "probe-1",
+        "service": "blackbox",
+        "severity": "critical"
+      },
+      "annotations": {
+        "summary": "HTTPS probe for https://shop.example.test failing"
+      },
+      "startsAt": "2026-11-10T00:04:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=ProbeFailing",
+      "fingerprint": "e4d264522c88f11a"
+    }
+  ]
+}

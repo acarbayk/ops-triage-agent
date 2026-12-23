@@ -1,0 +1,4 @@
+Nov 21 06:51:26 db-1 systemd[1]: Started logrotate.service - Rotate log files.
+Nov 21 07:08:40 db-1 systemd[1]: Started logrotate.service - Rotate log files.
+Nov 21 07:25:05 db-1 systemd[1]: Started logrotate.service - Rotate log files.
+Nov 21 07:33:00 staging-1 node_exporter[455]: caller=collector.go msg="collector took longer than expected" collector=filesystem

@@ -1,0 +1,93 @@
+{
+  "version": "4",
+  "groupKey": "{}:{severity=~\"critical|warning|info\"}",
+  "truncatedAlerts": 0,
+  "status": "firing",
+  "receiver": "ops-triage",
+  "groupLabels": {},
+  "commonLabels": {},
+  "commonAnnotations": {},
+  "externalURL": "http://alertmanager.example.test:9093",
+  "alerts": [
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "SslCertExpiresSoon",
+        "instance": "mail-1",
+        "service": "postfix",
+        "severity": "warning"
+      },
+      "annotations": {
+        "summary": "Certificate mail.example.test expires in 38 days"
+      },
+      "startsAt": "2026-11-25T05:35:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=SslCertExpiresSoon",
+      "fingerprint": "7e28534eae21871c"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "NtpOffsetMinor",
+        "instance": "staging-1",
+        "service": "chrony",
+        "severity": "info"
+      },
+      "annotations": {
+        "summary": "Clock offset on staging-1 is 38 ms"
+      },
+      "startsAt": "2026-11-25T05:35:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=NtpOffsetMinor",
+      "fingerprint": "d89d621b38c1d69f"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "PacketLossHigh",
+        "instance": "api-1",
+        "service": "network",
+        "severity": "warning"
+      },
+      "annotations": {
+        "summary": "Packet loss above 20% between api-1 and db-1"
+      },
+      "startsAt": "2026-11-25T05:38:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=PacketLossHigh",
+      "fingerprint": "4fa1647e9ff3c293"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "DbProbeLatencyHigh",
+        "instance": "api-1",
+        "service": "shop-api",
+        "severity": "warning"
+      },
+      "annotations": {
+        "summary": "Round trip to db-1 above 500 ms"
+      },
+      "startsAt": "2026-11-25T05:39:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=DbProbeLatencyHigh",
+      "fingerprint": "4932225b6c17b77a"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "ApiLatencyHigh",
+        "instance": "api-1",
+        "service": "shop-api",
+        "severity": "warning"
+      },
+      "annotations": {
+        "summary": "shop-api p95 latency above 3 seconds"
+      },
+      "startsAt": "2026-11-25T05:41:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=ApiLatencyHigh",
+      "fingerprint": "59459ed3d962fdab"
+    }
+  ]
+}

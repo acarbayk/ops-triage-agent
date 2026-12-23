@@ -1,0 +1,93 @@
+{
+  "version": "4",
+  "groupKey": "{}:{severity=~\"critical|warning|info\"}",
+  "truncatedAlerts": 0,
+  "status": "firing",
+  "receiver": "ops-triage",
+  "groupLabels": {},
+  "commonLabels": {},
+  "commonAnnotations": {},
+  "externalURL": "http://alertmanager.example.test:9093",
+  "alerts": [
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "NtpOffsetMinor",
+        "instance": "staging-1",
+        "service": "chrony",
+        "severity": "info"
+      },
+      "annotations": {
+        "summary": "Clock offset on staging-1 is 38 ms"
+      },
+      "startsAt": "2026-11-16T12:39:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=NtpOffsetMinor",
+      "fingerprint": "db3724e5c342cdbc"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "ContainerRestartedOnce",
+        "instance": "tools-1",
+        "service": "grafana",
+        "severity": "info"
+      },
+      "annotations": {
+        "summary": "Container grafana restarted once in the last hour"
+      },
+      "startsAt": "2026-11-16T12:40:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=ContainerRestartedOnce",
+      "fingerprint": "81bcf932aa85e2a6"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "PostgresLocksWaiting",
+        "instance": "db-1",
+        "service": "postgres",
+        "severity": "warning"
+      },
+      "annotations": {
+        "summary": "More than 20 PostgreSQL sessions waiting on locks"
+      },
+      "startsAt": "2026-11-16T12:44:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=PostgresLocksWaiting",
+      "fingerprint": "bfcaec73400a0680"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "CheckoutSlow",
+        "instance": "api-1",
+        "service": "shop-api",
+        "severity": "warning"
+      },
+      "annotations": {
+        "summary": "Checkout p95 latency above 10 seconds"
+      },
+      "startsAt": "2026-11-16T12:46:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=CheckoutSlow",
+      "fingerprint": "9ff5379af045ac40"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "JobRunLate",
+        "instance": "tools-1",
+        "service": "cron",
+        "severity": "info"
+      },
+      "annotations": {
+        "summary": "Weekly log-cleanup job started 4 minutes late"
+      },
+      "startsAt": "2026-11-16T12:47:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=JobRunLate",
+      "fingerprint": "4e9a915527adb672"
+    }
+  ]
+}

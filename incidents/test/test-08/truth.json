@@ -1,0 +1,27 @@
+{
+  "id": "test-08",
+  "split": "test",
+  "groups": [
+    {
+      "alerts": [
+        "bf14de78f9fca5fc",
+        "f8546010f0007789"
+      ],
+      "cause": "certificate_expiry",
+      "severity": "P2",
+      "evidence": [
+        {
+          "file": "logs/nginx-error.log",
+          "line": "2026/11/21 07:31:03 [error] 902#902: *9600 upstream SSL certificate verify error: (10:certificate has expired) while SSL handshaking to upstream, client: 10.0.3.30, server: shop.example.test, request: \"GET /api/orders HTTP/1.1\", upstream: \"https://api.internal.example.test:8443/api/orders\", host: \"shop.example.test\""
+        },
+        {
+          "file": "logs/nginx-error.log",
+          "line": "2026/11/21 07:31:28 [error] 902#902: *9601 upstream SSL certificate verify error: (10:certificate has expired) while SSL handshaking to upstream, client: 10.0.3.31, server: shop.example.test, request: \"GET /api/orders HTTP/1.1\", upstream: \"https://api.internal.example.test:8443/api/orders\", host: \"shop.example.test\""
+        }
+      ]
+    }
+  ],
+  "unrelated_alerts": [
+    "30422277f17c19f1"
+  ]
+}

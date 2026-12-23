@@ -1,0 +1,77 @@
+{
+  "version": "4",
+  "groupKey": "{}:{severity=~\"critical|warning|info\"}",
+  "truncatedAlerts": 0,
+  "status": "firing",
+  "receiver": "ops-triage",
+  "groupLabels": {},
+  "commonLabels": {},
+  "commonAnnotations": {},
+  "externalURL": "http://alertmanager.example.test:9093",
+  "alerts": [
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "IcmpProbeSlowStaging",
+        "instance": "probe-1",
+        "service": "blackbox",
+        "severity": "info"
+      },
+      "annotations": {
+        "summary": "Staging gateway ping round trip at 38 ms"
+      },
+      "startsAt": "2026-11-22T22:09:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=IcmpProbeSlowStaging",
+      "fingerprint": "733898e0e1ba0475"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "DnsLookupFailures",
+        "instance": "edge-1",
+        "service": "nginx",
+        "severity": "critical"
+      },
+      "annotations": {
+        "summary": "DNS resolution failing for internal.example.test names"
+      },
+      "startsAt": "2026-11-22T22:09:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=DnsLookupFailures",
+      "fingerprint": "bfd27e3eacf58e2c"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "ApiHighErrorRate",
+        "instance": "edge-1",
+        "service": "nginx",
+        "severity": "warning"
+      },
+      "annotations": {
+        "summary": "nginx 5xx rate above 15%"
+      },
+      "startsAt": "2026-11-22T22:11:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=ApiHighErrorRate",
+      "fingerprint": "d2365ab63bcbd36c"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "SslCertExpiresSoon",
+        "instance": "mail-1",
+        "service": "postfix",
+        "severity": "warning"
+      },
+      "annotations": {
+        "summary": "Certificate mail.example.test expires in 38 days"
+      },
+      "startsAt": "2026-11-22T22:13:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=SslCertExpiresSoon",
+      "fingerprint": "134a9be20ce2cf7a"
+    }
+  ]
+}

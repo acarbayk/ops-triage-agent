@@ -1,0 +1,28 @@
+{
+  "id": "test-02",
+  "split": "test",
+  "groups": [
+    {
+      "alerts": [
+        "f1a79d54787bb762",
+        "58770e8db8022f62"
+      ],
+      "cause": "disk_full",
+      "severity": "P2",
+      "evidence": [
+        {
+          "file": "logs/nginx-error.log",
+          "line": "2026/11/15 15:23:16 [crit] 902#902: *7700 pwrite() \"/var/lib/nginx/body/0000004100\" failed (28: No space left on device), client: 10.0.3.20, server: shop.example.test, request: \"POST /api/uploads HTTP/1.1\""
+        },
+        {
+          "file": "logs/systemd.log",
+          "line": "Nov 15 15:22:31 edge-1 logrotate[3140]: error: error creating output file /var/log/nginx/access.log.1: No space left on device"
+        }
+      ]
+    }
+  ],
+  "unrelated_alerts": [
+    "5d6347bda70227ce",
+    "9aead0395cf2a089"
+  ]
+}

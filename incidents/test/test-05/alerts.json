@@ -1,0 +1,61 @@
+{
+  "version": "4",
+  "groupKey": "{}:{severity=~\"critical|warning|info\"}",
+  "truncatedAlerts": 0,
+  "status": "firing",
+  "receiver": "ops-triage",
+  "groupLabels": {},
+  "commonLabels": {},
+  "commonAnnotations": {},
+  "externalURL": "http://alertmanager.example.test:9093",
+  "alerts": [
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "StagingScrapeFlapping",
+        "instance": "staging-1",
+        "service": "prometheus",
+        "severity": "info"
+      },
+      "annotations": {
+        "summary": "Scrape target staging-1:9100 flapped twice in an hour"
+      },
+      "startsAt": "2026-11-18T17:51:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=StagingScrapeFlapping",
+      "fingerprint": "a58c636f10f97dbc"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "NginxReloadFailed",
+        "instance": "edge-1",
+        "service": "nginx",
+        "severity": "warning"
+      },
+      "annotations": {
+        "summary": "nginx configuration reload failed"
+      },
+      "startsAt": "2026-11-18T17:55:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=NginxReloadFailed",
+      "fingerprint": "1938bd14711b7561"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "EdgeHighErrorRate",
+        "instance": "edge-1",
+        "service": "nginx",
+        "severity": "critical"
+      },
+      "annotations": {
+        "summary": "nginx 5xx rate above 30%"
+      },
+      "startsAt": "2026-11-18T17:55:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=EdgeHighErrorRate",
+      "fingerprint": "542f03a3c3963a08"
+    }
+  ]
+}
