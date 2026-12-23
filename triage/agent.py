@@ -46,7 +46,7 @@ class Settings:
 def make_client(settings: Settings):
     from openai import OpenAI
 
-    return OpenAI(base_url=settings.base_url, api_key=settings.api_key, max_retries=4, timeout=120)
+    return OpenAI(base_url=settings.base_url, api_key=settings.api_key, max_retries=8, timeout=120)
 
 
 def run_agent(incident: Incident, settings: Settings, client=None) -> dict:
@@ -66,8 +66,10 @@ def run_agent(incident: Incident, settings: Settings, client=None) -> dict:
     started = time.monotonic()
     try:
         for _ in range(MAX_ROUNDS):
+            # Once the investigation budget is spent the model can only file tickets.
+            specs = TOOL_SPECS if used < INVESTIGATION_LIMIT else [t for t in TOOL_SPECS if t["function"]["name"] == "submit_ticket"]
             resp = client.chat.completions.create(
-                model=settings.model, messages=messages, tools=TOOL_SPECS,
+                model=settings.model, messages=messages, tools=specs,
                 temperature=settings.temperature, max_tokens=3000)
             if resp.usage:
                 usage_in += resp.usage.prompt_tokens or 0
@@ -104,7 +106,8 @@ def run_agent(incident: Incident, settings: Settings, client=None) -> dict:
                         result = (_submit(incident, args, tickets) if name == "submit_ticket"
                                   else toolbox.call(name, args))
                 trace.append({"tool": name, "args": args, "result": result})
-                messages.append({"role": "tool", "tool_call_id": c.id, "content": json.dumps(result)})
+                note = {"tool_calls_used": used, "tool_calls_limit": MAX_TOOL_CALLS}
+                messages.append({"role": "tool", "tool_call_id": c.id, "content": json.dumps({**result, **note})})
             if used >= MAX_TOOL_CALLS:
                 break
     except Exception as e:  # a failed run is scored as a run with no tickets
@@ -112,7 +115,7 @@ def run_agent(incident: Incident, settings: Settings, client=None) -> dict:
     latency = time.monotonic() - started
     return {
         "incident": incident.id, "model": settings.model, "tickets": tickets, "trace": trace,
-        "tool_calls": used, "latency_s": round(latency, 2),
+        "tool_calls": used, "final_message": messages[-1].get("content", "") if messages[-1]["role"] == "assistant" else "", "latency_s": round(latency, 2),
         "tokens_in": usage_in, "tokens_out": usage_out,
         "cost_usd": (usage_in * settings.price_in + usage_out * settings.price_out) / 1e6,
         "error": error,
