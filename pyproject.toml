@@ -5,10 +5,21 @@ description = "An agent that triages Prometheus Alertmanager alerts into tickets
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.12"
-dependencies = []
+dependencies = ["pydantic>=2", "openai>=1.50"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["triage"]
+
+[tool.setuptools.package-data]
+triage = ["runbooks/*.md"]

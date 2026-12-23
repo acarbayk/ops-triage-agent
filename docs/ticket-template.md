@@ -6,7 +6,10 @@ The agent submits one ticket per group of related alerts. Fields and allowed val
 |---|---|---|
 | `title` | string | One line, 80 characters or fewer, names the failing thing and the symptom. |
 | `severity` | `P1` `P2` `P3` `P4` | P1 customers cannot buy or data is at risk. P2 a major feature is degraded. P3 minor degradation, workaround exists. P4 no customer impact. |
+| `services` | list of strings | The services affected, at least one. |
+| `start_time` | ISO 8601 time | When the fault began, from the earliest related alert or log line. |
 | `cause` | one of the 12 causes below | Must come from the fixed list. |
+| `cause_summary` | string | One sentence on the likely cause. |
 | `confidence` | number 0 to 1 | The agent's own estimate. |
 | `alerts` | list of alert fingerprints | The alerts this ticket covers. |
 | `evidence` | list of `{file, line}` | Each `line` is quoted exactly from a log file of the incident. |
@@ -24,7 +27,10 @@ The agent submits one ticket per group of related alerts. Fields and allowed val
 {
   "title": "Checkout failing: PostgreSQL out of connection slots",
   "severity": "P1",
+  "services": ["postgres", "shop-api"],
+  "start_time": "2026-11-07T09:20:00Z",
   "cause": "database_connections_exhausted",
+  "cause_summary": "PostgreSQL reached max_connections because the API leaks idle sessions.",
   "confidence": 0.9,
   "alerts": ["<fingerprint>", "<fingerprint>"],
   "evidence": [
