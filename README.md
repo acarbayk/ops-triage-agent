@@ -53,7 +53,7 @@ python -m triage eval --split dev --runs 3 --out eval/dev/mine
 python -m triage eval --split test --runs 3   # writes eval/results.json and eval/REPORT.md
 ```
 
-Settings: `TRIAGE_MODEL` (default `nvidia/nemotron-3.5-lightning-30b-a3b`), `TRIAGE_BASE_URL`
+Settings: `TRIAGE_MODEL` (default `nvidia/nemotron-3.5-super-vl-120b-a12b`), `TRIAGE_BASE_URL`
 (default NVIDIA's endpoint), `TRIAGE_API_KEY` or `NVIDIA_API_KEY`, and `TRIAGE_PRICE_IN` and
 `TRIAGE_PRICE_OUT` (dollars per million tokens, for the cost score). The test split should run
 once, at the end; change prompts only against dev.

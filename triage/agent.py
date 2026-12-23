@@ -35,7 +35,7 @@ class Settings:
     def from_env(cls, model: str | None = None) -> "Settings":
         env = os.environ
         return cls(
-            model=model or env.get("TRIAGE_MODEL", "nvidia/nemotron-3.5-lightning-30b-a3b"),
+            model=model or env.get("TRIAGE_MODEL", "nvidia/nemotron-3.5-super-vl-120b-a12b"),
             base_url=env.get("TRIAGE_BASE_URL", DEFAULT_BASE_URL),
             api_key=env.get("TRIAGE_API_KEY") or env.get("NVIDIA_API_KEY", ""),
             price_in=float(env.get("TRIAGE_PRICE_IN", 0)),
