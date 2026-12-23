@@ -1,0 +1,388 @@
+{
+ "incident": "dev-08",
+ "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+ "tickets": [],
+ "trace": [
+  {
+   "tool": "search_logs",
+   "args": {
+    "query": "[dD]NS|lookup|resolv"
+   },
+   "result": {
+    "matches": [
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/11 02:15:04 [error] 902#902: *9700 payments.internal.example.test could not be resolved (2: Server failure), client: 10.0.3.70, server: shop.example.test, request: \"POST /api/checkout HTTP/1.1\""
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/11 02:15:29 [error] 902#902: *9701 payments.internal.example.test could not be resolved (2: Server failure), client: 10.0.3.71, server: shop.example.test, request: \"POST /api/checkout HTTP/1.1\""
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/11 02:15:54 [error] 902#902: *9702 payments.internal.example.test could not be resolved (2: Server failure), client: 10.0.3.72, server: shop.example.test, request: \"POST /api/checkout HTTP/1.1\""
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/11 02:16:19 [error] 902#902: *9703 payments.internal.example.test could not be resolved (2: Server failure), client: 10.0.3.73, server: shop.example.test, request: \"POST /api/checkout HTTP/1.1\""
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/11 02:16:44 [error] 902#902: *9704 payments.internal.example.test could not be resolved (2: Server failure), client: 10.0.3.74, server: shop.example.test, request: \"POST /api/checkout HTTP/1.1\""
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/11 02:17:09 [error] 902#902: *9705 payments.internal.example.test could not be resolved (2: Server failure), client: 10.0.3.75, server: shop.example.test, request: \"POST /api/checkout HTTP/1.1\""
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/11 02:17:34 [error] 902#902: *9706 payments.internal.example.test could not be resolved (2: Server failure), client: 10.0.3.76, server: shop.example.test, request: \"POST /api/checkout HTTP/1.1\""
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 11 02:14:30 edge-1 systemd-resolved[612]: Using degraded feature set UDP instead of UDP+EDNS0 for DNS server 10.0.0.2."
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 11 02:15:00 edge-1 systemd-resolved[612]: Server returned error: SERVFAIL, retrying transaction with reduced feature level UDP."
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 11 02:15:30 edge-1 systemd-resolved[612]: Server returned error: SERVFAIL, retrying transaction with reduced feature level UDP."
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 11 02:16:00 edge-1 systemd-resolved[612]: Server returned error: SERVFAIL, retrying transaction with reduced feature level UDP."
+     }
+    ],
+    "total_matches": 11,
+    "files": [
+     "logs/nginx-access.log",
+     "logs/nginx-error.log",
+     "logs/postgresql.log",
+     "logs/systemd.log"
+    ]
+   }
+  },
+  {
+   "tool": "search_logs",
+   "args": {
+    "query": "error|fail|refused|timeout|space|memory|expired|deadlock"
+   },
+   "result": {
+    "matches": [
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/11 02:15:04 [error] 902#902: *9700 payments.internal.example.test could not be resolved (2: Server failure), client: 10.0.3.70, server: shop.example.test, request: \"POST /api/checkout HTTP/1.1\""
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/11 02:15:29 [error] 902#902: *9701 payments.internal.example.test could not be resolved (2: Server failure), client: 10.0.3.71, server: shop.example.test, request: \"POST /api/checkout HTTP/1.1\""
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/11 02:15:54 [error] 902#902: *9702 payments.internal.example.test could not be resolved (2: Server failure), client: 10.0.3.72, server: shop.example.test, request: \"POST /api/checkout HTTP/1.1\""
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/11 02:16:19 [error] 902#902: *9703 payments.internal.example.test could not be resolved (2: Server failure), client: 10.0.3.73, server: shop.example.test, request: \"POST /api/checkout HTTP/1.1\""
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/11 02:16:44 [error] 902#902: *9704 payments.internal.example.test could not be resolved (2: Server failure), client: 10.0.3.74, server: shop.example.test, request: \"POST /api/checkout HTTP/1.1\""
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/11 02:17:09 [error] 902#902: *9705 payments.internal.example.test could not be resolved (2: Server failure), client: 10.0.3.75, server: shop.example.test, request: \"POST /api/checkout HTTP/1.1\""
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/11 02:17:34 [error] 902#902: *9706 payments.internal.example.test could not be resolved (2: Server failure), client: 10.0.3.76, server: shop.example.test, request: \"POST /api/checkout HTTP/1.1\""
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 11 02:15:00 edge-1 systemd-resolved[612]: Server returned error: SERVFAIL, retrying transaction with reduced feature level UDP."
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 11 02:15:30 edge-1 systemd-resolved[612]: Server returned error: SERVFAIL, retrying transaction with reduced feature level UDP."
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 11 02:16:00 edge-1 systemd-resolved[612]: Server returned error: SERVFAIL, retrying transaction with reduced feature level UDP."
+     }
+    ],
+    "total_matches": 10,
+    "files": [
+     "logs/nginx-access.log",
+     "logs/nginx-error.log",
+     "logs/postgresql.log",
+     "logs/systemd.log"
+    ]
+   }
+  },
+  {
+   "tool": "search_logs",
+   "args": {
+    "query": "checkout|api|5xx|timeout"
+   },
+   "result": {
+    "matches": [
+     {
+      "file": "logs/nginx-access.log",
+      "line": "10.0.3.52 - - [11/Nov/2026:01:35:24 +0000] \"GET /api/products/1042 HTTP/1.1\" 200 5031 \"-\" \"Mozilla/5.0\" rt=0.028 urt=0.026"
+     },
+     {
+      "file": "logs/nginx-access.log",
+      "line": "10.0.3.64 - - [11/Nov/2026:01:35:43 +0000] \"GET /api/products/1042 HTTP/1.1\" 200 1103 \"-\" \"Mozilla/5.0\" rt=0.093 urt=0.091"
+     },
+     {
+      "file": "logs/nginx-access.log",
+      "line": "10.0.3.14 - - [11/Nov/2026:01:35:46 +0000] \"GET /api/orders HTTP/1.1\" 200 6448 \"-\" \"Mozilla/5.0\" rt=0.045 urt=0.043"
+     },
+     {
+      "file": "logs/nginx-access.log",
+      "line": "10.0.3.26 - - [11/Nov/2026:01:35:56 +0000] \"GET /api/cart HTTP/1.1\" 200 3656 \"-\" \"Mozilla/5.0\" rt=0.027 urt=0.025"
+     },
+     {
+      "file": "logs/nginx-access.log",
+      "line": "10.0.3.12 - - [11/Nov/2026:01:36:17 +0000] \"GET /api/products HTTP/1.1\" 404 7006 \"-\" \"Mozilla/5.0\" rt=0.152 urt=0.150"
+     },
+     {
+      "file": "logs/nginx-access.log",
+      "line": "10.0.3.62 - - [11/Nov/2026:01:38:24 +0000] \"GET /api/cart HTTP/1.1\" 200 1261 \"-\" \"Mozilla/5.0\" rt=0.050 urt=0.048"
+     },
+     {
+      "file": "logs/nginx-access.log",
+      "line": "10.0.3.79 - - [11/Nov/2026:01:38:58 +0000] \"GET /api/products HTTP/1.1\" 200 1305 \"-\" \"Mozilla/5.0\" rt=0.151 urt=0.149"
+     },
+     {
+      "file": "logs/nginx-access.log",
+      "line": "10.0.3.22 - - [11/Nov/2026:01:41:21 +0000] \"GET /api/orders HTTP/1.1\" 304 5685 \"-\" \"Mozilla/5.0\" rt=0.038 urt=0.036"
+     },
+     {
+      "file": "logs/nginx-access.log",
+      "line": "10.0.3.30 - - [11/Nov/2026:01:44:34 +0000] \"GET /api/cart HTTP/1.1\" 200 8506 \"-\" \"Mozilla/5.0\" rt=0.151 urt=0.149"
+     },
+     {
+      "file": "logs/nginx-access.log",
+      "line": "10.0.3.89 - - [11/Nov/2026:01:45:43 +0000] \"GET /api/products/1042 HTTP/1.1\" 304 6136 \"-\" \"Mozilla/5.0\" rt=0.014 urt=0.012"
+     },
+     {
+      "file": "logs/nginx-access.log",
+      "line": "10.0.3.84 - - [11/Nov/2026:01:46:25 +0000] \"GET /api/orders HTTP/1.1\" 200 5064 \"-\" \"Mozilla/5.0\" rt=0.033 urt=0.031"
+     },
+     {
+      "file": "logs/nginx-access.log",
+      "line": "10.0.3.66 - - [11/Nov/2026:01:47:04 +0000] \"GET /api/products/1042 HTTP/1.1\" 200 3498 \"-\" \"Mozilla/5.0\" rt=0.111 urt=0.109"
+     },
+     {
+      "file": "logs/nginx-access.log",
+      "line": "10.0.3.48 - - [11/Nov/2026:01:47:33 +0000] \"GET /api/orders HTTP/1.1\" 200 820 \"-\" \"Mozilla/5.0\" rt=0.079 urt=0.077"
+     },
+     {
+      "file": "logs/nginx-access.log",
+      "line": "10.0.3.96 - - [11/Nov/2026:01:49:28 +0000] \"GET /api/cart HTTP/1.1\" 200 8092 \"-\" \"Mozilla/5.0\" rt=0.115 urt=0.113"
+     },
+     {
+      "file": "logs/nginx-access.log",
+      "line": "10.0.3.95 - - [11/Nov/2026:01:50:32 +0000] \"GET /api/products/1042 HTTP/1.1\" 200 7313 \"-\" \"Mozilla/5.0\" rt=0.107 urt=0.105"
+     },
+     {
+      "file": "logs/nginx-access.log",
+      "line": "10.0.3.58 - - [11/Nov/2026:01:51:26 +0000] \"GET /api/products/1042 HTTP/1.1\" 200 5385 \"-\" \"Mozilla/5.0\" rt=0.076 urt=0.074"
+     },
+     {
+      "file": "logs/nginx-access.log",
+      "line": "10.0.3.27 - - [11/Nov/2026:01:51:33 +0000] \"GET /api/products/1042 HTTP/1.1\" 200 4999 \"-\" \"Mozilla/5.0\" rt=0.013 urt=0.011"
+     },
+     {
+      "file": "logs/nginx-access.log",
+      "line": "10.0.3.80 - - [11/Nov/2026:01:54:05 +0000] \"GET /api/products HTTP/1.1\" 304 1691 \"-\" \"Mozilla/5.0\" rt=0.149 urt=0.147"
+     },
+     {
+      "file": "logs/nginx-access.log",
+      "line": "10.0.3.70 - - [11/Nov/2026:01:56:39 +0000] \"GET /api/orders HTTP/1.1\" 200 6696 \"-\" \"Mozilla/5.0\" rt=0.115 urt=0.113"
+     },
+     {
+      "file": "logs/nginx-access.log",
+      "line": "10.0.3.17 - - [11/Nov/2026:01:56:59 +0000] \"GET /api/products/1042 HTTP/1.1\" 200 327 \"-\" \"Mozilla/5.0\" rt=0.143 urt=0.141"
+     },
+     {
+      "file": "logs/nginx-access.log",
+      "line": "10.0.3.69 - - [11/Nov/2026:01:59:04 +0000] \"GET /api/products/1042 HTTP/1.1\" 200 4234 \"-\" \"Mozilla/5.0\" rt=0.147 urt=0.145"
+     },
+     {
+      "file": "logs/nginx-access.log",
+      "line": "10.0.3.18 - - [11/Nov/2026:02:01:20 +0000] \"GET /api/products HTTP/1.1\" 200 5243 \"-\" \"Mozilla/5.0\" rt=0.086 urt=0.084"
+     },
+     {
+      "file": "logs/nginx-access.log",
+      "line": "10.0.3.53 - - [11/Nov/2026:02:06:04 +0000] \"GET /api/products/1042 HTTP/1.1\" 200 7456 \"-\" \"Mozilla/5.0\" rt=0.123 urt=0.121"
+     },
+     {
+      "file": "logs/nginx-access.log",
+      "line": "10.0.3.57 - - [11/Nov/2026:02:06:24 +0000] \"GET /api/orders HTTP/1.1\" 200 4688 \"-\" \"Mozilla/5.0\" rt=0.020 urt=0.018"
+     },
+     {
+      "file": "logs/nginx-access.log",
+      "line": "10.0.3.54 - - [11/Nov/2026:02:07:36 +0000] \"GET /api/products HTTP/1.1\" 200 2135 \"-\" \"Mozilla/5.0\" rt=0.155 urt=0.153"
+     }
+    ],
+    "total_matches": 68,
+    "files": [
+     "logs/nginx-access.log",
+     "logs/nginx-error.log",
+     "logs/postgresql.log",
+     "logs/systemd.log"
+    ]
+   }
+  },
+  {
+   "tool": "search_logs",
+   "args": {
+    "query": "postgres|db-1|SQL|query"
+   },
+   "result": {
+    "matches": [
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 11 01:35:14 db-1 systemd[1]: Started logrotate.service - Rotate log files."
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 11 01:52:51 db-1 systemd[1]: Started logrotate.service - Rotate log files."
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 11 02:09:56 db-1 systemd[1]: Started logrotate.service - Rotate log files."
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 11 02:17:00 db-1 systemd[1]: Started report-batch.service - Nightly sales report batch."
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 11 02:17:01 db-1 systemd[1]: report-batch.timer: Triggering unit report-batch.service."
+     }
+    ],
+    "total_matches": 5,
+    "files": [
+     "logs/nginx-access.log",
+     "logs/nginx-error.log",
+     "logs/postgresql.log",
+     "logs/systemd.log"
+    ]
+   }
+  },
+  {
+   "tool": "search_logs",
+   "args": {
+    "query": "FATAL|ERROR|slow|timeout",
+    "file": "postgresql"
+   },
+   "result": {
+    "matches": [],
+    "total_matches": 0,
+    "files": [
+     "logs/nginx-access.log",
+     "logs/nginx-error.log",
+     "logs/postgresql.log",
+     "logs/systemd.log"
+    ]
+   }
+  },
+  {
+   "tool": "get_metric",
+   "args": {
+    "name": "cpu",
+    "instance": "db-1"
+   },
+   "result": {
+    "series": [
+     {
+      "metric": "node_cpu_busy_ratio",
+      "labels": {
+       "instance": "db-1"
+      },
+      "points": [
+       [
+        "2026-11-11T01:35:00Z",
+        0.2783
+       ],
+       [
+        "2026-11-11T01:39:00Z",
+        0.2787
+       ],
+       [
+        "2026-11-11T01:43:00Z",
+        0.2807
+       ],
+       [
+        "2026-11-11T01:47:00Z",
+        0.2811
+       ],
+       [
+        "2026-11-11T01:51:00Z",
+        0.2776
+       ],
+       [
+        "2026-11-11T01:55:00Z",
+        0.2811
+       ],
+       [
+        "2026-11-11T01:59:00Z",
+        0.2821
+       ],
+       [
+        "2026-11-11T02:03:00Z",
+        0.2782
+       ],
+       [
+        "2026-11-11T02:07:00Z",
+        0.2809
+       ],
+       [
+        "2026-11-11T02:11:00Z",
+        0.2821
+       ],
+       [
+        "2026-11-11T02:15:00Z",
+        0.281
+       ],
+       [
+        "2026-11-11T02:19:00Z",
+        0.9641
+       ],
+       [
+        "2026-11-11T02:23:00Z",
+        0.9715
+       ],
+       [
+        "2026-11-11T02:27:00Z",
+        0.9717
+       ],
+       [
+        "2026-11-11T02:31:00Z",
+        0.9724
+       ],
+       [
+        "2026-11-11T02:35:00Z",
+        0.9616
+       ]
+      ],
+      "min": 0.2774,
+      "max": 0.9741
+     }
+    ]
+   }
+  }
+ ],
+ "tool_calls": 6,
+ "final_message": "",
+ "latency_s": 171.33,
+ "tokens_in": 47474,
+ "tokens_out": 7655,
+ "cost_usd": 0.0,
+ "error": null
+}

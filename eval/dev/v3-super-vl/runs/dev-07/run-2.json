@@ -1,0 +1,194 @@
+{
+ "incident": "dev-07",
+ "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+ "tickets": [
+  {
+   "title": "Expired TLS certificate on shop.example.test breaks HTTPS traffic",
+   "severity": "P1",
+   "services": [
+    "nginx",
+    "blackbox"
+   ],
+   "start_time": "2026-11-10T00:03:00Z",
+   "alerts": [
+    "b003c7545c03254f",
+    "e4d264522c88f11a"
+   ],
+   "cause": "certificate_expiry",
+   "cause_summary": "The TLS certificate for shop.example.test expired and certbot renewal failed, so SSL handshakes and HTTPS probes are failing.",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "logs/nginx-error.log",
+     "line": "2026/11/10 00:03:00 [info] 902#902: *9500 SSL_do_handshake() failed (SSL: error:0A000415:SSL routines::sslv3 alert certificate expired:SSL alert number 46) while SSL handshaking, client: 198.51.100.20, server: shop.example.test"
+    },
+    {
+     "file": "logs/systemd.log",
+     "line": "Nov  9 23:33:00 edge-1 certbot[1822]: Failed to renew certificate shop.example.test with error: Some challenges have failed."
+    },
+    {
+     "file": "logs/systemd.log",
+     "line": "Nov 10 00:03:02 edge-1 nginx[912]: nginx: [warn] the certificate \"/etc/letsencrypt/live/shop.example.test/fullchain.pem\" has expired (notAfter=Dec 24 00:00:00 2026 GMT)"
+    }
+   ],
+   "next_steps": [
+    "Renew the certificate for shop.example.test immediately and reload nginx.",
+    "Investigate why certbot renewal challenges failed and fix the renewal automation.",
+    "Verify HTTPS handshakes and the blackbox probe are succeeding after reload."
+   ]
+  }
+ ],
+ "trace": [
+  {
+   "tool": "search_logs",
+   "args": {
+    "query": "certificate|expired|TLS|handshake|probe|failed"
+   },
+   "result": {
+    "matches": [
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/10 00:03:00 [info] 902#902: *9500 SSL_do_handshake() failed (SSL: error:0A000415:SSL routines::sslv3 alert certificate expired:SSL alert number 46) while SSL handshaking, client: 198.51.100.20, server: shop.example.test"
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/10 00:03:20 [info] 902#902: *9501 SSL_do_handshake() failed (SSL: error:0A000415:SSL routines::sslv3 alert certificate expired:SSL alert number 46) while SSL handshaking, client: 198.51.100.21, server: shop.example.test"
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/10 00:03:40 [info] 902#902: *9502 SSL_do_handshake() failed (SSL: error:0A000415:SSL routines::sslv3 alert certificate expired:SSL alert number 46) while SSL handshaking, client: 198.51.100.22, server: shop.example.test"
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/10 00:04:00 [info] 902#902: *9503 SSL_do_handshake() failed (SSL: error:0A000415:SSL routines::sslv3 alert certificate expired:SSL alert number 46) while SSL handshaking, client: 198.51.100.23, server: shop.example.test"
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/10 00:04:20 [info] 902#902: *9504 SSL_do_handshake() failed (SSL: error:0A000415:SSL routines::sslv3 alert certificate expired:SSL alert number 46) while SSL handshaking, client: 198.51.100.24, server: shop.example.test"
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/10 00:04:40 [info] 902#902: *9505 SSL_do_handshake() failed (SSL: error:0A000415:SSL routines::sslv3 alert certificate expired:SSL alert number 46) while SSL handshaking, client: 198.51.100.25, server: shop.example.test"
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/10 00:05:00 [info] 902#902: *9506 SSL_do_handshake() failed (SSL: error:0A000415:SSL routines::sslv3 alert certificate expired:SSL alert number 46) while SSL handshaking, client: 198.51.100.26, server: shop.example.test"
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/10 00:05:20 [info] 902#902: *9507 SSL_do_handshake() failed (SSL: error:0A000415:SSL routines::sslv3 alert certificate expired:SSL alert number 46) while SSL handshaking, client: 198.51.100.27, server: shop.example.test"
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/10 00:05:40 [info] 902#902: *9508 SSL_do_handshake() failed (SSL: error:0A000415:SSL routines::sslv3 alert certificate expired:SSL alert number 46) while SSL handshaking, client: 198.51.100.28, server: shop.example.test"
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/10 00:06:00 [info] 902#902: *9509 SSL_do_handshake() failed (SSL: error:0A000415:SSL routines::sslv3 alert certificate expired:SSL alert number 46) while SSL handshaking, client: 198.51.100.29, server: shop.example.test"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  9 23:33:00 edge-1 certbot[1822]: Failed to renew certificate shop.example.test with error: Some challenges have failed."
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  9 23:34:50 edge-1 systemd[1]: certbot.service: Failed with result 'exit-code'."
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 10 00:03:02 edge-1 nginx[912]: nginx: [warn] the certificate \"/etc/letsencrypt/live/shop.example.test/fullchain.pem\" has expired (notAfter=Dec 24 00:00:00 2026 GMT)"
+     }
+    ],
+    "total_matches": 13,
+    "files": [
+     "logs/nginx-access.log",
+     "logs/nginx-error.log",
+     "logs/postgresql.log",
+     "logs/systemd.log"
+    ]
+   }
+  },
+  {
+   "tool": "read_runbook",
+   "args": {
+    "topic": "certificate_expiry"
+   },
+   "result": {
+    "error": "no runbook certificate_expiry",
+    "topics": [
+     "cpu-saturation",
+     "deploys-and-config",
+     "dns-resolution",
+     "filesystem-space",
+     "memory-pressure",
+     "network-health",
+     "postgres-connections",
+     "postgres-locks",
+     "redis-cache",
+     "scheduled-jobs",
+     "tls-certificates",
+     "upstream-dependencies"
+    ]
+   }
+  },
+  {
+   "tool": "read_runbook",
+   "args": {
+    "topic": "tls-certificates"
+   },
+   "result": {
+    "topic": "tls-certificates",
+    "text": "TLS certificates\n\nSymptoms: 'certificate has expired', 'SSL_do_handshake() failed', clients refusing connections, an expiry alert firing before the failures.\nChecks: certificate not-after date, renewal job logs, which hostname is affected.\nSeverity: P1 for the public site, P3 for internal tools.\nFirst actions: renew and reload the certificate, then fix the renewal automation.\n"
+   }
+  },
+  {
+   "tool": "submit_ticket",
+   "args": {
+    "title": "Expired TLS certificate on shop.example.test breaks HTTPS traffic",
+    "severity": "P1",
+    "services": [
+     "nginx",
+     "blackbox"
+    ],
+    "start_time": "2026-11-10T00:03:00Z",
+    "alerts": [
+     "b003c7545c03254f",
+     "e4d264522c88f11a"
+    ],
+    "cause": "certificate_expiry",
+    "cause_summary": "The TLS certificate for shop.example.test expired and certbot renewal failed, so SSL handshakes and HTTPS probes are failing.",
+    "confidence": 0.95,
+    "evidence": [
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/10 00:03:00 [info] 902#902: *9500 SSL_do_handshake() failed (SSL: error:0A000415:SSL routines::sslv3 alert certificate expired:SSL alert number 46) while SSL handshaking, client: 198.51.100.20, server: shop.example.test"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  9 23:33:00 edge-1 certbot[1822]: Failed to renew certificate shop.example.test with error: Some challenges have failed."
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 10 00:03:02 edge-1 nginx[912]: nginx: [warn] the certificate \"/etc/letsencrypt/live/shop.example.test/fullchain.pem\" has expired (notAfter=Dec 24 00:00:00 2026 GMT)"
+     }
+    ],
+    "next_steps": [
+     "Renew the certificate for shop.example.test immediately and reload nginx.",
+     "Investigate why certbot renewal challenges failed and fix the renewal automation.",
+     "Verify HTTPS handshakes and the blackbox probe are succeeding after reload."
+    ]
+   },
+   "result": {
+    "accepted": true,
+    "ticket_number": 1
+   }
+  }
+ ],
+ "tool_calls": 4,
+ "final_message": "Ticket 1 filed for the expired TLS certificate on shop.example.test causing HTTPS failures; the grafana restart and slow-growing backup volume were treated as noise and excluded.",
+ "latency_s": 54.02,
+ "tokens_in": 15143,
+ "tokens_out": 1769,
+ "cost_usd": 0.0,
+ "error": null
+}

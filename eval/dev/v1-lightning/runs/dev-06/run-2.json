@@ -1,0 +1,224 @@
+{
+ "incident": "dev-06",
+ "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+ "tickets": [
+  {
+   "title": "shop-api critical errors and restarts after v2.14.0 deploy",
+   "severity": "P1",
+   "services": [
+    "shop-api"
+   ],
+   "start_time": "2026-11-09T11:02:00Z",
+   "alerts": [
+    "772f1bfad0eeba59",
+    "3fbc0b576ca5821f"
+   ],
+   "cause": "bad_deploy_or_config_change",
+   "cause_summary": "v2.14.0 deploy introduced missing pricing_v3 module causing shop-api to crash and restart repeatedly",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "logs/systemd.log",
+     "line": "Nov  9 11:02:05 api-1 shop-api[7100]: ModuleNotFoundError: No module named 'pricing_v3'"
+    },
+    {
+     "file": "logs/systemd.log",
+     "line": "Nov  9 11:02:05 api-1 systemd[1]: shop-api.service: Main process exited, code=exited, status=1/FAILURE"
+    },
+    {
+     "file": "logs/systemd.log",
+     "line": "Nov  9 11:02:50 api-1 shop-api[7101]: ModuleNotFoundError: No module named 'pricing_v3'"
+    }
+   ],
+   "next_steps": [
+    "Roll back shop-api to v2.13.2 or restore pricing_v3 module",
+    "Investigate why pricing_v3 was omitted from v2.14.0 build",
+    "Monitor shop-api error rate after rollback",
+    "Add pre-deploy module validation to CI pipeline",
+    "Notify product team of impact on orders schema v3"
+   ]
+  }
+ ],
+ "trace": [
+  {
+   "tool": "search_logs",
+   "args": {
+    "query": "5xx"
+   },
+   "result": {
+    "matches": [],
+    "total_matches": 0,
+    "files": [
+     "logs/nginx-access.log",
+     "logs/nginx-error.log",
+     "logs/postgresql.log",
+     "logs/systemd.log"
+    ]
+   }
+  },
+  {
+   "tool": "search_logs",
+   "args": {
+    "query": "error",
+    "file": "logs/postgresql.log"
+   },
+   "result": {
+    "matches": [],
+    "total_matches": 0,
+    "files": [
+     "logs/nginx-access.log",
+     "logs/nginx-error.log",
+     "logs/postgresql.log",
+     "logs/systemd.log"
+    ]
+   }
+  },
+  {
+   "tool": "search_logs",
+   "args": {
+    "query": "shop-api"
+   },
+   "result": {
+    "matches": [
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  9 10:59:20 api-1 systemd[1]: Started shop-api.service - Shop API (v2.14.0)."
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  9 11:02:05 api-1 shop-api[7100]: ModuleNotFoundError: No module named 'pricing_v3'"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  9 11:02:05 api-1 systemd[1]: shop-api.service: Main process exited, code=exited, status=1/FAILURE"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  9 11:02:05 api-1 systemd[1]: shop-api.service: Scheduled restart job, restart counter is at 1."
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  9 11:02:50 api-1 shop-api[7101]: ModuleNotFoundError: No module named 'pricing_v3'"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  9 11:02:50 api-1 systemd[1]: shop-api.service: Main process exited, code=exited, status=1/FAILURE"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  9 11:02:50 api-1 systemd[1]: shop-api.service: Scheduled restart job, restart counter is at 2."
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  9 11:03:35 api-1 shop-api[7102]: ModuleNotFoundError: No module named 'pricing_v3'"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  9 11:03:35 api-1 systemd[1]: shop-api.service: Main process exited, code=exited, status=1/FAILURE"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  9 11:03:35 api-1 systemd[1]: shop-api.service: Scheduled restart job, restart counter is at 3."
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  9 11:04:20 api-1 shop-api[7103]: ModuleNotFoundError: No module named 'pricing_v3'"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  9 11:04:20 api-1 systemd[1]: shop-api.service: Main process exited, code=exited, status=1/FAILURE"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  9 11:04:20 api-1 systemd[1]: shop-api.service: Scheduled restart job, restart counter is at 4."
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  9 11:05:05 api-1 shop-api[7104]: ModuleNotFoundError: No module named 'pricing_v3'"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  9 11:05:05 api-1 systemd[1]: shop-api.service: Main process exited, code=exited, status=1/FAILURE"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  9 11:05:05 api-1 systemd[1]: shop-api.service: Scheduled restart job, restart counter is at 5."
+     }
+    ],
+    "total_matches": 16,
+    "files": [
+     "logs/nginx-access.log",
+     "logs/nginx-error.log",
+     "logs/postgresql.log",
+     "logs/systemd.log"
+    ]
+   }
+  },
+  {
+   "tool": "recent_changes",
+   "args": {
+    "service": "shop-api"
+   },
+   "result": {
+    "changes": [
+     {
+      "time": "2026-11-09T10:59:00Z",
+      "type": "deploy",
+      "service": "shop-api",
+      "description": "Deploy shop-api v2.14.0 (was v2.13.2): new pricing module, ORDERS_SCHEMA=v3",
+      "author": "pipeline"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "submit_ticket",
+   "args": {
+    "title": "shop-api critical errors and restarts after v2.14.0 deploy",
+    "severity": "P1",
+    "services": [
+     "shop-api"
+    ],
+    "start_time": "2026-11-09T11:02:00Z",
+    "alerts": [
+     "772f1bfad0eeba59",
+     "3fbc0b576ca5821f"
+    ],
+    "cause": "bad_deploy_or_config_change",
+    "cause_summary": "v2.14.0 deploy introduced missing pricing_v3 module causing shop-api to crash and restart repeatedly",
+    "confidence": 0.95,
+    "evidence": [
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  9 11:02:05 api-1 shop-api[7100]: ModuleNotFoundError: No module named 'pricing_v3'"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  9 11:02:05 api-1 systemd[1]: shop-api.service: Main process exited, code=exited, status=1/FAILURE"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  9 11:02:50 api-1 shop-api[7101]: ModuleNotFoundError: No module named 'pricing_v3'"
+     }
+    ],
+    "next_steps": [
+     "Roll back shop-api to v2.13.2 or restore pricing_v3 module",
+     "Investigate why pricing_v3 was omitted from v2.14.0 build",
+     "Monitor shop-api error rate after rollback",
+     "Add pre-deploy module validation to CI pipeline",
+     "Notify product team of impact on orders schema v3"
+    ]
+   },
+   "result": {
+    "accepted": true,
+    "ticket_number": 1
+   }
+  }
+ ],
+ "tool_calls": 5,
+ "latency_s": 29.48,
+ "tokens_in": 17862,
+ "tokens_out": 2121,
+ "cost_usd": 0.0,
+ "error": null
+}

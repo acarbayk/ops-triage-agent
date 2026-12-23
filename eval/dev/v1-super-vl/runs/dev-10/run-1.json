@@ -1,0 +1,321 @@
+{
+ "incident": "dev-10",
+ "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+ "tickets": [
+  {
+   "title": "Network loss and high latency between api-1 and db-1 breaking shop-api",
+   "severity": "P1",
+   "services": [
+    "shop-api",
+    "network",
+    "postgresql"
+   ],
+   "start_time": "2026-11-13T21:47:00Z",
+   "alerts": [
+    "a4e5e3fdb92bfc95",
+    "9e423113f42228cf",
+    "3cc3adf228019a3c"
+   ],
+   "cause": "network_loss_or_latency",
+   "cause_summary": "Packet loss and elevated round-trip time between api-1 and db-1 caused DB connection timeouts and high shop-api latency.",
+   "confidence": 0.85,
+   "evidence": [
+    {
+     "file": "logs/postgresql.log",
+     "line": "2026-11-13 21:47:02.000 UTC [7000] LOG:  could not receive data from client: Connection timed out"
+    },
+    {
+     "file": "logs/postgresql.log",
+     "line": "2026-11-13 21:47:24.000 UTC [7001] LOG:  could not receive data from client: Connection timed out"
+    },
+    {
+     "file": "logs/postgresql.log",
+     "line": "2026-11-13 21:48:08.000 UTC [7003] LOG:  could not receive data from client: Connection timed out"
+    }
+   ],
+   "next_steps": [
+    "Inspect the network path and interface errors between api-1 and db-1 (switch, NIC, cables).",
+    "Check for congestion or a misconfigured queue/ACL on the api-1 to db-1 link and fail over or reroute if possible.",
+    "Monitor packet loss and RTT until they return to baseline, then verify shop-api DB connections and latency recover."
+   ]
+  }
+ ],
+ "trace": [
+  {
+   "tool": "search_logs",
+   "args": {
+    "query": "packet loss|Packet loss",
+    "file": "nginx-error"
+   },
+   "result": {
+    "matches": [],
+    "total_matches": 0,
+    "files": [
+     "logs/nginx-access.log",
+     "logs/nginx-error.log",
+     "logs/postgresql.log",
+     "logs/systemd.log"
+    ]
+   }
+  },
+  {
+   "tool": "search_logs",
+   "args": {
+    "query": "db-1|connection timed out|Network is unreachable|no route",
+    "file": "postgresql"
+   },
+   "result": {
+    "matches": [
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-13 21:47:02.000 UTC [7000] LOG:  could not receive data from client: Connection timed out"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-13 21:47:24.000 UTC [7001] LOG:  could not receive data from client: Connection timed out"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-13 21:47:46.000 UTC [7002] LOG:  could not receive data from client: Connection timed out"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-13 21:48:08.000 UTC [7003] LOG:  could not receive data from client: Connection timed out"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-13 21:48:30.000 UTC [7004] LOG:  could not receive data from client: Connection timed out"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-13 21:48:52.000 UTC [7005] LOG:  could not receive data from client: Connection timed out"
+     }
+    ],
+    "total_matches": 6,
+    "files": [
+     "logs/nginx-access.log",
+     "logs/nginx-error.log",
+     "logs/postgresql.log",
+     "logs/systemd.log"
+    ]
+   }
+  },
+  {
+   "tool": "get_metric",
+   "args": {
+    "name": "network"
+   },
+   "result": {
+    "series": [
+     {
+      "metric": "network_packet_loss_ratio",
+      "labels": {
+       "path": "api-1->db-1"
+      },
+      "points": [
+       [
+        "2026-11-13T21:07:00Z",
+        0.0
+       ],
+       [
+        "2026-11-13T21:11:00Z",
+        0.0
+       ],
+       [
+        "2026-11-13T21:15:00Z",
+        0.0
+       ],
+       [
+        "2026-11-13T21:19:00Z",
+        0.0
+       ],
+       [
+        "2026-11-13T21:23:00Z",
+        0.0
+       ],
+       [
+        "2026-11-13T21:27:00Z",
+        0.0
+       ],
+       [
+        "2026-11-13T21:31:00Z",
+        0.0
+       ],
+       [
+        "2026-11-13T21:35:00Z",
+        0.0
+       ],
+       [
+        "2026-11-13T21:39:00Z",
+        0.0
+       ],
+       [
+        "2026-11-13T21:43:00Z",
+        0.0
+       ],
+       [
+        "2026-11-13T21:47:00Z",
+        0.2274
+       ],
+       [
+        "2026-11-13T21:51:00Z",
+        0.3424
+       ],
+       [
+        "2026-11-13T21:55:00Z",
+        0.338
+       ],
+       [
+        "2026-11-13T21:59:00Z",
+        0.3376
+       ],
+       [
+        "2026-11-13T22:03:00Z",
+        0.3401
+       ],
+       [
+        "2026-11-13T22:07:00Z",
+        0.3407
+       ]
+      ],
+      "min": 0.0,
+      "max": 0.3426
+     },
+     {
+      "metric": "network_rtt_ms",
+      "labels": {
+       "path": "api-1->db-1"
+      },
+      "points": [
+       [
+        "2026-11-13T21:07:00Z",
+        0.6006
+       ],
+       [
+        "2026-11-13T21:11:00Z",
+        0.5979
+       ],
+       [
+        "2026-11-13T21:15:00Z",
+        0.606
+       ],
+       [
+        "2026-11-13T21:19:00Z",
+        0.5979
+       ],
+       [
+        "2026-11-13T21:23:00Z",
+        0.5995
+       ],
+       [
+        "2026-11-13T21:27:00Z",
+        0.6054
+       ],
+       [
+        "2026-11-13T21:31:00Z",
+        0.5972
+       ],
+       [
+        "2026-11-13T21:35:00Z",
+        0.5945
+       ],
+       [
+        "2026-11-13T21:39:00Z",
+        0.6019
+       ],
+       [
+        "2026-11-13T21:43:00Z",
+        0.6039
+       ],
+       [
+        "2026-11-13T21:47:00Z",
+        544.4378
+       ],
+       [
+        "2026-11-13T21:51:00Z",
+        826.5445
+       ],
+       [
+        "2026-11-13T21:55:00Z",
+        819.6365
+       ],
+       [
+        "2026-11-13T21:59:00Z",
+        822.48
+       ],
+       [
+        "2026-11-13T22:03:00Z",
+        812.4752
+       ],
+       [
+        "2026-11-13T22:07:00Z",
+        815.8274
+       ]
+      ],
+      "min": 0.5945,
+      "max": 826.5445
+     }
+    ]
+   }
+  },
+  {
+   "tool": "recent_changes",
+   "args": {
+    "service": "shop-api"
+   },
+   "result": {
+    "changes": []
+   }
+  },
+  {
+   "tool": "submit_ticket",
+   "args": {
+    "title": "Network loss and high latency between api-1 and db-1 breaking shop-api",
+    "severity": "P1",
+    "services": [
+     "shop-api",
+     "network",
+     "postgresql"
+    ],
+    "start_time": "2026-11-13T21:47:00Z",
+    "alerts": [
+     "a4e5e3fdb92bfc95",
+     "9e423113f42228cf",
+     "3cc3adf228019a3c"
+    ],
+    "cause": "network_loss_or_latency",
+    "cause_summary": "Packet loss and elevated round-trip time between api-1 and db-1 caused DB connection timeouts and high shop-api latency.",
+    "confidence": 0.85,
+    "evidence": [
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-13 21:47:02.000 UTC [7000] LOG:  could not receive data from client: Connection timed out"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-13 21:47:24.000 UTC [7001] LOG:  could not receive data from client: Connection timed out"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-13 21:48:08.000 UTC [7003] LOG:  could not receive data from client: Connection timed out"
+     }
+    ],
+    "next_steps": [
+     "Inspect the network path and interface errors between api-1 and db-1 (switch, NIC, cables).",
+     "Check for congestion or a misconfigured queue/ACL on the api-1 to db-1 link and fail over or reroute if possible.",
+     "Monitor packet loss and RTT until they return to baseline, then verify shop-api DB connections and latency recover."
+    ]
+   },
+   "result": {
+    "accepted": true,
+    "ticket_number": 1
+   }
+  }
+ ],
+ "tool_calls": 5,
+ "latency_s": 46.48,
+ "tokens_in": 10934,
+ "tokens_out": 2281,
+ "cost_usd": 0.0,
+ "error": null
+}

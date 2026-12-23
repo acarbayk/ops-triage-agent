@@ -1,0 +1,197 @@
+{
+ "incident": "dev-01",
+ "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+ "tickets": [
+  {
+   "title": "PostgreSQL disk full on db-1 causing write failures and API errors",
+   "severity": "P1",
+   "services": [
+    "postgres",
+    "shop-api"
+   ],
+   "start_time": "2026-11-04T03:12:00Z",
+   "alerts": [
+    "c48aa21da2aa6434",
+    "f6b464487d3850c2",
+    "1cbeb3aaa211b34f"
+   ],
+   "cause": "disk_full",
+   "cause_summary": "Filesystem /var/lib/postgresql on db-1 has less than 2% space left, preventing writes and causing upstream connection closures",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "logs/postgresql.log",
+     "line": "2026-11-04 03:12:12.000 UTC [3188] shop@shopdb ERROR:  could not extend file \"base/16384/16402\": No space left on device"
+    },
+    {
+     "file": "logs/postgresql.log",
+     "line": "2026-11-04 03:13:02.000 UTC [1204] PANIC:  could not write to file \"pg_wal/xlogtemp.1204\": No space left on device"
+    },
+    {
+     "file": "logs/nginx-error.log",
+     "line": "2026/11/04 03:15:09 [error] 902#902: *8000 upstream prematurely closed connection while reading response header from upstream, client: 10.0.3.42, server: shop.example.test, request: \"GET /api/orders HTTP/1.1\", upstream: \"http://10.0.2.5:8000/api/orders\", host: \"shop.example.test\""
+    }
+   ],
+   "next_steps": [
+    "Immediately free space on /var/lib/postgresql or add storage to db-1",
+    "Restart PostgreSQL after space is freed to resume normal operation",
+    "Monitor shop-api error rate and checkout success rate for recovery",
+    "Investigate why WAL or base files grew unexpectedly large",
+    "Set up disk space alerts with higher threshold to prevent recurrence"
+   ]
+  }
+ ],
+ "trace": [
+  {
+   "tool": "search_logs",
+   "args": {
+    "query": "space|disk full|no space|filesystem"
+   },
+   "result": {
+    "matches": [
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-04 03:12:12.000 UTC [3188] shop@shopdb ERROR:  could not extend file \"base/16384/16402\": No space left on device"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-04 03:12:15.000 UTC [3188] shop@shopdb HINT:  Check free disk space."
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-04 03:13:02.000 UTC [1204] PANIC:  could not write to file \"pg_wal/xlogtemp.1204\": No space left on device"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  4 03:13:00 staging-1 node_exporter[455]: caller=collector.go msg=\"collector took longer than expected\" collector=filesystem"
+     }
+    ],
+    "total_matches": 4,
+    "files": [
+     "logs/nginx-access.log",
+     "logs/nginx-error.log",
+     "logs/postgresql.log",
+     "logs/systemd.log"
+    ]
+   }
+  },
+  {
+   "tool": "search_logs",
+   "args": {
+    "query": "write error|failing|5xx|timeout|refused"
+   },
+   "result": {
+    "matches": [],
+    "total_matches": 0,
+    "files": [
+     "logs/nginx-access.log",
+     "logs/nginx-error.log",
+     "logs/postgresql.log",
+     "logs/systemd.log"
+    ]
+   }
+  },
+  {
+   "tool": "search_logs",
+   "args": {
+    "query": "ERROR|fail|refused|timeout"
+   },
+   "result": {
+    "matches": [
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/04 03:15:09 [error] 902#902: *8000 upstream prematurely closed connection while reading response header from upstream, client: 10.0.3.42, server: shop.example.test, request: \"GET /api/orders HTTP/1.1\", upstream: \"http://10.0.2.5:8000/api/orders\", host: \"shop.example.test\""
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/04 03:16:08 [error] 902#902: *8003 upstream prematurely closed connection while reading response header from upstream, client: 10.0.3.34, server: shop.example.test, request: \"GET /api/checkout HTTP/1.1\", upstream: \"http://10.0.2.5:8000/api/checkout\", host: \"shop.example.test\""
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/04 03:17:02 [error] 902#902: *8006 upstream prematurely closed connection while reading response header from upstream, client: 10.0.3.59, server: shop.example.test, request: \"GET /api/checkout HTTP/1.1\", upstream: \"http://10.0.2.5:8000/api/checkout\", host: \"shop.example.test\""
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/04 03:17:49 [error] 902#902: *8009 upstream prematurely closed connection while reading response header from upstream, client: 10.0.3.31, server: shop.example.test, request: \"GET /api/checkout HTTP/1.1\", upstream: \"http://10.0.2.5:8000/api/checkout\", host: \"shop.example.test\""
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-04 03:12:12.000 UTC [3188] shop@shopdb ERROR:  could not extend file \"base/16384/16402\": No space left on device"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  4 03:13:07 db-1 systemd[1]: postgresql@16-main.service: Failed with result 'core-dump'."
+     }
+    ],
+    "total_matches": 6,
+    "files": [
+     "logs/nginx-access.log",
+     "logs/nginx-error.log",
+     "logs/postgresql.log",
+     "logs/systemd.log"
+    ]
+   }
+  },
+  {
+   "tool": "recent_changes",
+   "args": {
+    "service": "postgres"
+   },
+   "result": {
+    "changes": []
+   }
+  },
+  {
+   "tool": "submit_ticket",
+   "args": {
+    "title": "PostgreSQL disk full on db-1 causing write failures and API errors",
+    "severity": "P1",
+    "services": [
+     "postgres",
+     "shop-api"
+    ],
+    "start_time": "2026-11-04T03:12:00Z",
+    "alerts": [
+     "c48aa21da2aa6434",
+     "f6b464487d3850c2",
+     "1cbeb3aaa211b34f"
+    ],
+    "cause": "disk_full",
+    "cause_summary": "Filesystem /var/lib/postgresql on db-1 has less than 2% space left, preventing writes and causing upstream connection closures",
+    "confidence": 0.95,
+    "evidence": [
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-04 03:12:12.000 UTC [3188] shop@shopdb ERROR:  could not extend file \"base/16384/16402\": No space left on device"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-04 03:13:02.000 UTC [1204] PANIC:  could not write to file \"pg_wal/xlogtemp.1204\": No space left on device"
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/04 03:15:09 [error] 902#902: *8000 upstream prematurely closed connection while reading response header from upstream, client: 10.0.3.42, server: shop.example.test, request: \"GET /api/orders HTTP/1.1\", upstream: \"http://10.0.2.5:8000/api/orders\", host: \"shop.example.test\""
+     }
+    ],
+    "next_steps": [
+     "Immediately free space on /var/lib/postgresql or add storage to db-1",
+     "Restart PostgreSQL after space is freed to resume normal operation",
+     "Monitor shop-api error rate and checkout success rate for recovery",
+     "Investigate why WAL or base files grew unexpectedly large",
+     "Set up disk space alerts with higher threshold to prevent recurrence"
+    ]
+   },
+   "result": {
+    "accepted": true,
+    "ticket_number": 1
+   }
+  }
+ ],
+ "tool_calls": 5,
+ "final_message": "Ticket submitted and accepted. The remaining alerts (LowSwapUsage on tools-1 and StagingScrapeFlapping on prometheus) are noise with no root fault and were excluded.",
+ "latency_s": 54.08,
+ "tokens_in": 19307,
+ "tokens_out": 3278,
+ "cost_usd": 0.0,
+ "error": null
+}

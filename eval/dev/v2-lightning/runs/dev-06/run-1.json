@@ -1,0 +1,184 @@
+{
+ "incident": "dev-06",
+ "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+ "tickets": [
+  {
+   "title": "shop-api crashes due to missing pricing_v3 module after deploy v2.14.0",
+   "severity": "P1",
+   "services": [
+    "shop-api"
+   ],
+   "start_time": "2026-11-09T11:02:00Z",
+   "alerts": [
+    "772f1bfad0eeba59",
+    "3fbc0b576ca5821f"
+   ],
+   "cause": "bad_deploy_or_config_change",
+   "cause_summary": "Deploy of shop-api v2.14.0 introduced a missing pricing_v3 module, causing service restarts and 5xx errors.",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "logs/systemd.log",
+     "line": "Nov  9 11:02:05 api-1 shop-api[7100]: ModuleNotFoundError: No module named 'pricing_v3'"
+    },
+    {
+     "file": "logs/nginx-error.log",
+     "line": "2026/11/09 11:02:07 [error] 902#902: *8000 connect() failed (111: Connection refused) while reading response header from upstream, client: 10.0.3.60, server: shop.example.test, request: \"GET /api/cart HTTP/1.1\", upstream: \"http://10.0.2.5:8000/api/cart\", host: \"shop.example.test\""
+    }
+   ],
+   "next_steps": [
+    "Roll back shop-api deploy to v2.13.2 or restore pricing_v3 module",
+    "Restart shop-api service after module fix",
+    "Monitor error rate and 5xx responses",
+    "Investigate CI pipeline to prevent missing module in future deploys",
+    "Verify checkout and order endpoints recover"
+   ]
+  }
+ ],
+ "trace": [
+  {
+   "tool": "search_logs",
+   "args": {
+    "query": "5xx|error|fail|refused|timeout"
+   },
+   "result": {
+    "matches": [
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/09 11:02:07 [error] 902#902: *8000 connect() failed (111: Connection refused) while reading response header from upstream, client: 10.0.3.60, server: shop.example.test, request: \"GET /api/cart HTTP/1.1\", upstream: \"http://10.0.2.5:8000/api/cart\", host: \"shop.example.test\""
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/09 11:03:06 [error] 902#902: *8003 connect() failed (111: Connection refused) while reading response header from upstream, client: 10.0.3.11, server: shop.example.test, request: \"GET /api/orders HTTP/1.1\", upstream: \"http://10.0.2.5:8000/api/orders\", host: \"shop.example.test\""
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/09 11:03:57 [error] 902#902: *8006 connect() failed (111: Connection refused) while reading response header from upstream, client: 10.0.3.32, server: shop.example.test, request: \"GET /api/cart HTTP/1.1\", upstream: \"http://10.0.2.5:8000/api/cart\", host: \"shop.example.test\""
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/09 11:04:56 [error] 902#902: *8009 connect() failed (111: Connection refused) while reading response header from upstream, client: 10.0.3.30, server: shop.example.test, request: \"GET /api/products HTTP/1.1\", upstream: \"http://10.0.2.5:8000/api/products\", host: \"shop.example.test\""
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/09 11:05:44 [error] 902#902: *8012 connect() failed (111: Connection refused) while reading response header from upstream, client: 10.0.3.25, server: shop.example.test, request: \"GET /api/checkout HTTP/1.1\", upstream: \"http://10.0.2.5:8000/api/checkout\", host: \"shop.example.test\""
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/09 11:06:37 [error] 902#902: *8015 connect() failed (111: Connection refused) while reading response header from upstream, client: 10.0.3.69, server: shop.example.test, request: \"GET /api/products HTTP/1.1\", upstream: \"http://10.0.2.5:8000/api/products\", host: \"shop.example.test\""
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  9 11:02:05 api-1 shop-api[7100]: ModuleNotFoundError: No module named 'pricing_v3'"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  9 11:02:05 api-1 systemd[1]: shop-api.service: Main process exited, code=exited, status=1/FAILURE"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  9 11:02:50 api-1 shop-api[7101]: ModuleNotFoundError: No module named 'pricing_v3'"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  9 11:02:50 api-1 systemd[1]: shop-api.service: Main process exited, code=exited, status=1/FAILURE"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  9 11:03:35 api-1 shop-api[7102]: ModuleNotFoundError: No module named 'pricing_v3'"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  9 11:03:35 api-1 systemd[1]: shop-api.service: Main process exited, code=exited, status=1/FAILURE"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  9 11:04:20 api-1 shop-api[7103]: ModuleNotFoundError: No module named 'pricing_v3'"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  9 11:04:20 api-1 systemd[1]: shop-api.service: Main process exited, code=exited, status=1/FAILURE"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  9 11:05:05 api-1 shop-api[7104]: ModuleNotFoundError: No module named 'pricing_v3'"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  9 11:05:05 api-1 systemd[1]: shop-api.service: Main process exited, code=exited, status=1/FAILURE"
+     }
+    ],
+    "total_matches": 16,
+    "files": [
+     "logs/nginx-access.log",
+     "logs/nginx-error.log",
+     "logs/postgresql.log",
+     "logs/systemd.log"
+    ]
+   }
+  },
+  {
+   "tool": "recent_changes",
+   "args": {
+    "service": "shop-api"
+   },
+   "result": {
+    "changes": [
+     {
+      "time": "2026-11-09T10:59:00Z",
+      "type": "deploy",
+      "service": "shop-api",
+      "description": "Deploy shop-api v2.14.0 (was v2.13.2): new pricing module, ORDERS_SCHEMA=v3",
+      "author": "pipeline"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "submit_ticket",
+   "args": {
+    "title": "shop-api crashes due to missing pricing_v3 module after deploy v2.14.0",
+    "severity": "P1",
+    "services": [
+     "shop-api"
+    ],
+    "start_time": "2026-11-09T11:02:00Z",
+    "alerts": [
+     "772f1bfad0eeba59",
+     "3fbc0b576ca5821f"
+    ],
+    "cause": "bad_deploy_or_config_change",
+    "cause_summary": "Deploy of shop-api v2.14.0 introduced a missing pricing_v3 module, causing service restarts and 5xx errors.",
+    "confidence": 0.95,
+    "evidence": [
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  9 11:02:05 api-1 shop-api[7100]: ModuleNotFoundError: No module named 'pricing_v3'"
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/09 11:02:07 [error] 902#902: *8000 connect() failed (111: Connection refused) while reading response header from upstream, client: 10.0.3.60, server: shop.example.test, request: \"GET /api/cart HTTP/1.1\", upstream: \"http://10.0.2.5:8000/api/cart\", host: \"shop.example.test\""
+     }
+    ],
+    "next_steps": [
+     "Roll back shop-api deploy to v2.13.2 or restore pricing_v3 module",
+     "Restart shop-api service after module fix",
+     "Monitor error rate and 5xx responses",
+     "Investigate CI pipeline to prevent missing module in future deploys",
+     "Verify checkout and order endpoints recover"
+    ]
+   },
+   "result": {
+    "accepted": true,
+    "ticket_number": 1
+   }
+  }
+ ],
+ "tool_calls": 3,
+ "final_message": "Ticket submitted and accepted (Ticket #1). The remaining alerts (IcmpProbeSlowStaging, StagingScrapeFlapping, LowSwapUsage, ContainerRestartedOnce) are staging/probe noise and excluded from tickets per instructions.",
+ "latency_s": 49.1,
+ "tokens_in": 14840,
+ "tokens_out": 2533,
+ "cost_usd": 0.0,
+ "error": null
+}

@@ -1,0 +1,388 @@
+{
+ "incident": "dev-08",
+ "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+ "tickets": [
+  {
+   "title": "DNS resolution failing for payments service, breaking checkout",
+   "severity": "P1",
+   "services": [
+    "nginx",
+    "shop-api"
+   ],
+   "start_time": "2026-11-11T02:15:00Z",
+   "alerts": [
+    "2223236fac9ad3b2",
+    "ddf72d09fd93d9f7",
+    "c10dc4bff6b62352"
+   ],
+   "cause": "dns_failure",
+   "cause_summary": "Internal DNS resolver returning SERVFAIL for payments.internal.example.test, causing nginx 5xx errors and slow checkout.",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "logs/nginx-error.log",
+     "line": "2026/11/11 02:15:04 [error] 902#902: *9700 payments.internal.example.test could not be resolved (2: Server failure), client: 10.0.3.70, server: shop.example.test, request: \"POST /api/checkout HTTP/1.1\""
+    },
+    {
+     "file": "logs/systemd.log",
+     "line": "Nov 11 02:15:00 edge-1 systemd-resolved[612]: Server returned error: SERVFAIL, retrying transaction with reduced feature level UDP."
+    }
+   ],
+   "next_steps": [
+    "Restore the internal DNS resolver or add a fallback resolver on edge-1",
+    "Flush DNS caches on edge-1 and nginx",
+    "Verify payments.internal.example.test zone is healthy on the upstream resolver"
+   ]
+  },
+  {
+   "title": "Report batch job saturating db-1 CPU and causing slow queries",
+   "severity": "P2",
+   "services": [
+    "postgres"
+   ],
+   "start_time": "2026-11-11T02:17:00Z",
+   "alerts": [
+    "96196397adfc1d29",
+    "b0dd067f18bc2d69"
+   ],
+   "cause": "scheduled_job_overload",
+   "cause_summary": "The report-batch timer was moved to 02:17, triggering a heavy aggregation query that saturates db-1 CPU and produces slow queries.",
+   "confidence": 0.9,
+   "evidence": [
+    {
+     "file": "logs/postgresql.log",
+     "line": "2026-11-11 02:20:11.000 UTC [8200] reports@shopdb LOG:  duration: 41000.300 ms  statement: SELECT o.customer_id, sum(i.price * i.qty) FROM orders o JOIN order_items i ON i.order_id = o.id GROUP BY o.customer_id"
+    },
+    {
+     "file": "logs/postgresql.log",
+     "line": "2026-11-11 02:21:11.000 UTC [8201] reports@shopdb LOG:  duration: 44300.301 ms  statement: SELECT o.customer_id, sum(i.price * i.qty) FROM orders o JOIN order_items i ON i.order_id = o.id GROUP BY o.customer_id"
+    }
+   ],
+   "next_steps": [
+    "Kill or throttle the running report-batch query on db-1",
+    "Reschedule report-batch.timer to an off-peak window",
+    "Add an index on order_items.order_id to speed up the aggregation query"
+   ]
+  }
+ ],
+ "trace": [
+  {
+   "tool": "search_logs",
+   "args": {
+    "query": "error|fail|refused|timeout|space|memory|expired|deadlock|dns|NXDOMAIN|SERVFAIL"
+   },
+   "result": {
+    "matches": [
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/11 02:15:04 [error] 902#902: *9700 payments.internal.example.test could not be resolved (2: Server failure), client: 10.0.3.70, server: shop.example.test, request: \"POST /api/checkout HTTP/1.1\""
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/11 02:15:29 [error] 902#902: *9701 payments.internal.example.test could not be resolved (2: Server failure), client: 10.0.3.71, server: shop.example.test, request: \"POST /api/checkout HTTP/1.1\""
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/11 02:15:54 [error] 902#902: *9702 payments.internal.example.test could not be resolved (2: Server failure), client: 10.0.3.72, server: shop.example.test, request: \"POST /api/checkout HTTP/1.1\""
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/11 02:16:19 [error] 902#902: *9703 payments.internal.example.test could not be resolved (2: Server failure), client: 10.0.3.73, server: shop.example.test, request: \"POST /api/checkout HTTP/1.1\""
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/11 02:16:44 [error] 902#902: *9704 payments.internal.example.test could not be resolved (2: Server failure), client: 10.0.3.74, server: shop.example.test, request: \"POST /api/checkout HTTP/1.1\""
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/11 02:17:09 [error] 902#902: *9705 payments.internal.example.test could not be resolved (2: Server failure), client: 10.0.3.75, server: shop.example.test, request: \"POST /api/checkout HTTP/1.1\""
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/11 02:17:34 [error] 902#902: *9706 payments.internal.example.test could not be resolved (2: Server failure), client: 10.0.3.76, server: shop.example.test, request: \"POST /api/checkout HTTP/1.1\""
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 11 02:14:30 edge-1 systemd-resolved[612]: Using degraded feature set UDP instead of UDP+EDNS0 for DNS server 10.0.0.2."
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 11 02:15:00 edge-1 systemd-resolved[612]: Server returned error: SERVFAIL, retrying transaction with reduced feature level UDP."
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 11 02:15:30 edge-1 systemd-resolved[612]: Server returned error: SERVFAIL, retrying transaction with reduced feature level UDP."
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 11 02:16:00 edge-1 systemd-resolved[612]: Server returned error: SERVFAIL, retrying transaction with reduced feature level UDP."
+     }
+    ],
+    "total_matches": 11,
+    "files": [
+     "logs/nginx-access.log",
+     "logs/nginx-error.log",
+     "logs/postgresql.log",
+     "logs/systemd.log"
+    ]
+   }
+  },
+  {
+   "tool": "get_metric",
+   "args": {
+    "name": "cpu",
+    "instance": "db-1"
+   },
+   "result": {
+    "series": [
+     {
+      "metric": "node_cpu_busy_ratio",
+      "labels": {
+       "instance": "db-1"
+      },
+      "points": [
+       [
+        "2026-11-11T01:35:00Z",
+        0.2783
+       ],
+       [
+        "2026-11-11T01:39:00Z",
+        0.2787
+       ],
+       [
+        "2026-11-11T01:43:00Z",
+        0.2807
+       ],
+       [
+        "2026-11-11T01:47:00Z",
+        0.2811
+       ],
+       [
+        "2026-11-11T01:51:00Z",
+        0.2776
+       ],
+       [
+        "2026-11-11T01:55:00Z",
+        0.2811
+       ],
+       [
+        "2026-11-11T01:59:00Z",
+        0.2821
+       ],
+       [
+        "2026-11-11T02:03:00Z",
+        0.2782
+       ],
+       [
+        "2026-11-11T02:07:00Z",
+        0.2809
+       ],
+       [
+        "2026-11-11T02:11:00Z",
+        0.2821
+       ],
+       [
+        "2026-11-11T02:15:00Z",
+        0.281
+       ],
+       [
+        "2026-11-11T02:19:00Z",
+        0.9641
+       ],
+       [
+        "2026-11-11T02:23:00Z",
+        0.9715
+       ],
+       [
+        "2026-11-11T02:27:00Z",
+        0.9717
+       ],
+       [
+        "2026-11-11T02:31:00Z",
+        0.9724
+       ],
+       [
+        "2026-11-11T02:35:00Z",
+        0.9616
+       ]
+      ],
+      "min": 0.2774,
+      "max": 0.9741
+     }
+    ]
+   }
+  },
+  {
+   "tool": "recent_changes",
+   "args": {},
+   "result": {
+    "changes": [
+     {
+      "time": "2026-11-08T07:40:00Z",
+      "type": "deploy",
+      "service": "backup-agent",
+      "description": "Upgrade backup-agent to 3.2.1",
+      "author": "pipeline"
+     },
+     {
+      "time": "2026-11-09T20:32:00Z",
+      "type": "config",
+      "service": "grafana",
+      "description": "Update dashboard folder permissions",
+      "author": "a.kaya"
+     },
+     {
+      "time": "2026-11-10T02:17:00Z",
+      "type": "config",
+      "service": "report-batch",
+      "description": "Move report-batch.timer from 03:30 to 02:17 to match new finance deadline",
+      "author": "finance-automation"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "search_logs",
+   "args": {
+    "query": "slow|duration|cpu|postgres",
+    "file": "postgresql"
+   },
+   "result": {
+    "matches": [
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-11 02:20:11.000 UTC [8200] reports@shopdb LOG:  duration: 41000.300 ms  statement: SELECT o.customer_id, sum(i.price * i.qty) FROM orders o JOIN order_items i ON i.order_id = o.id GROUP BY o.customer_id"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-11 02:21:11.000 UTC [8201] reports@shopdb LOG:  duration: 44300.301 ms  statement: SELECT o.customer_id, sum(i.price * i.qty) FROM orders o JOIN order_items i ON i.order_id = o.id GROUP BY o.customer_id"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-11 02:22:11.000 UTC [8202] reports@shopdb LOG:  duration: 47600.302 ms  statement: SELECT o.customer_id, sum(i.price * i.qty) FROM orders o JOIN order_items i ON i.order_id = o.id GROUP BY o.customer_id"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-11 02:23:11.000 UTC [8203] reports@shopdb LOG:  duration: 50900.303 ms  statement: SELECT o.customer_id, sum(i.price * i.qty) FROM orders o JOIN order_items i ON i.order_id = o.id GROUP BY o.customer_id"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-11 02:24:11.000 UTC [8204] reports@shopdb LOG:  duration: 54200.304 ms  statement: SELECT o.customer_id, sum(i.price * i.qty) FROM orders o JOIN order_items i ON i.order_id = o.id GROUP BY o.customer_id"
+     }
+    ],
+    "total_matches": 5,
+    "files": [
+     "logs/nginx-access.log",
+     "logs/nginx-error.log",
+     "logs/postgresql.log",
+     "logs/systemd.log"
+    ]
+   }
+  },
+  {
+   "tool": "read_runbook",
+   "args": {
+    "topic": "dns"
+   },
+   "result": {
+    "error": "no runbook dns",
+    "topics": [
+     "dns-resolution"
+    ]
+   }
+  },
+  {
+   "tool": "read_runbook",
+   "args": {
+    "topic": "dns-resolution"
+   },
+   "result": {
+    "topic": "dns-resolution",
+    "text": "DNS resolution\n\nSymptoms: 'could not be resolved', 'Temporary failure in name resolution', SERVFAIL from the resolver, errors that name a host rather than refuse a connection.\nChecks: resolver service logs, upstream resolver reachability, recent resolver or zone changes.\nSeverity: P2 when one dependency is unreachable by name, P1 when the whole site is.\nFirst actions: restore the resolver, add a fallback resolver, flush caches.\n"
+   }
+  },
+  {
+   "tool": "submit_ticket",
+   "args": {
+    "title": "DNS resolution failing for payments service, breaking checkout",
+    "severity": "P1",
+    "services": [
+     "nginx",
+     "shop-api"
+    ],
+    "start_time": "2026-11-11T02:15:00Z",
+    "alerts": [
+     "2223236fac9ad3b2",
+     "ddf72d09fd93d9f7",
+     "c10dc4bff6b62352"
+    ],
+    "cause": "dns_failure",
+    "cause_summary": "Internal DNS resolver returning SERVFAIL for payments.internal.example.test, causing nginx 5xx errors and slow checkout.",
+    "confidence": 0.95,
+    "evidence": [
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/11 02:15:04 [error] 902#902: *9700 payments.internal.example.test could not be resolved (2: Server failure), client: 10.0.3.70, server: shop.example.test, request: \"POST /api/checkout HTTP/1.1\""
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 11 02:15:00 edge-1 systemd-resolved[612]: Server returned error: SERVFAIL, retrying transaction with reduced feature level UDP."
+     }
+    ],
+    "next_steps": [
+     "Restore the internal DNS resolver or add a fallback resolver on edge-1",
+     "Flush DNS caches on edge-1 and nginx",
+     "Verify payments.internal.example.test zone is healthy on the upstream resolver"
+    ]
+   },
+   "result": {
+    "accepted": true,
+    "ticket_number": 1
+   }
+  },
+  {
+   "tool": "submit_ticket",
+   "args": {
+    "title": "Report batch job saturating db-1 CPU and causing slow queries",
+    "severity": "P2",
+    "services": [
+     "postgres"
+    ],
+    "start_time": "2026-11-11T02:17:00Z",
+    "alerts": [
+     "96196397adfc1d29",
+     "b0dd067f18bc2d69"
+    ],
+    "cause": "scheduled_job_overload",
+    "cause_summary": "The report-batch timer was moved to 02:17, triggering a heavy aggregation query that saturates db-1 CPU and produces slow queries.",
+    "confidence": 0.9,
+    "evidence": [
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-11 02:20:11.000 UTC [8200] reports@shopdb LOG:  duration: 41000.300 ms  statement: SELECT o.customer_id, sum(i.price * i.qty) FROM orders o JOIN order_items i ON i.order_id = o.id GROUP BY o.customer_id"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-11 02:21:11.000 UTC [8201] reports@shopdb LOG:  duration: 44300.301 ms  statement: SELECT o.customer_id, sum(i.price * i.qty) FROM orders o JOIN order_items i ON i.order_id = o.id GROUP BY o.customer_id"
+     }
+    ],
+    "next_steps": [
+     "Kill or throttle the running report-batch query on db-1",
+     "Reschedule report-batch.timer to an off-peak window",
+     "Add an index on order_items.order_id to speed up the aggregation query"
+    ]
+   },
+   "result": {
+    "accepted": true,
+    "ticket_number": 2
+   }
+  }
+ ],
+ "tool_calls": 8,
+ "final_message": "",
+ "latency_s": 83.74,
+ "tokens_in": 16628,
+ "tokens_out": 5240,
+ "cost_usd": 0.0,
+ "error": null
+}

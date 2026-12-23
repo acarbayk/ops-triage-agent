@@ -1,0 +1,294 @@
+{
+ "incident": "dev-02",
+ "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+ "tickets": [
+  {
+   "title": "shop-api OOM kills and restarts from memory exhaustion on api-1",
+   "severity": "P1",
+   "services": [
+    "shop-api"
+   ],
+   "start_time": "2026-11-05T14:40:00Z",
+   "alerts": [
+    "612254b846ce91c8",
+    "66c793fd402ae90f"
+   ],
+   "cause": "memory_exhaustion",
+   "cause_summary": "Available memory on api-1 fell below 4%, triggering OOM kills of gunicorn and repeated shop-api restarts.",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "logs/systemd.log",
+     "line": "Nov  5 14:42:23 api-1 kernel: Out of memory: Killed process 4100 (gunicorn) total-vm:6200000kB, anon-rss:5100000kB, file-rss:0kB, shmem-rss:0kB, UID:998"
+    },
+    {
+     "file": "logs/systemd.log",
+     "line": "Nov  5 14:42:24 api-1 systemd[1]: shop-api.service: A process of this unit has been killed by the OOM killer."
+    },
+    {
+     "file": "logs/systemd.log",
+     "line": "Nov  5 14:46:28 api-1 systemd[1]: shop-api.service: Scheduled restart job, restart counter is at 3."
+    }
+   ],
+   "next_steps": [
+    "Identify and reduce memory consumption on api-1 (gunicorn workers, leaks, large payloads).",
+    "Free memory and restart shop-api; consider adding swap or scaling out as a stopgap.",
+    "Alert on memory trend and set capacity limits to prevent recurrence."
+   ]
+  }
+ ],
+ "trace": [
+  {
+   "tool": "search_logs",
+   "args": {
+    "query": "Out of memory|OOM|Cannot allocate memory|memory exhausted",
+    "file": "systemd"
+   },
+   "result": {
+    "matches": [
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  5 14:42:23 api-1 kernel: Out of memory: Killed process 4100 (gunicorn) total-vm:6200000kB, anon-rss:5100000kB, file-rss:0kB, shmem-rss:0kB, UID:998"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  5 14:42:24 api-1 systemd[1]: shop-api.service: A process of this unit has been killed by the OOM killer."
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  5 14:42:26 api-1 systemd[1]: shop-api.service: Failed with result 'oom-kill'."
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  5 14:44:28 api-1 kernel: Out of memory: Killed process 4137 (gunicorn) total-vm:6201000kB, anon-rss:5100900kB, file-rss:0kB, shmem-rss:0kB, UID:998"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  5 14:44:29 api-1 systemd[1]: shop-api.service: A process of this unit has been killed by the OOM killer."
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  5 14:44:31 api-1 systemd[1]: shop-api.service: Failed with result 'oom-kill'."
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  5 14:46:20 api-1 kernel: Out of memory: Killed process 4174 (gunicorn) total-vm:6202000kB, anon-rss:5101800kB, file-rss:0kB, shmem-rss:0kB, UID:998"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  5 14:46:21 api-1 systemd[1]: shop-api.service: A process of this unit has been killed by the OOM killer."
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  5 14:46:23 api-1 systemd[1]: shop-api.service: Failed with result 'oom-kill'."
+     }
+    ],
+    "total_matches": 9,
+    "files": [
+     "logs/nginx-access.log",
+     "logs/nginx-error.log",
+     "logs/postgresql.log",
+     "logs/systemd.log"
+    ]
+   }
+  },
+  {
+   "tool": "search_logs",
+   "args": {
+    "query": "shop-api|api-1",
+    "file": "systemd"
+   },
+   "result": {
+    "matches": [
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  5 14:42:23 api-1 kernel: Out of memory: Killed process 4100 (gunicorn) total-vm:6200000kB, anon-rss:5100000kB, file-rss:0kB, shmem-rss:0kB, UID:998"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  5 14:42:24 api-1 systemd[1]: shop-api.service: A process of this unit has been killed by the OOM killer."
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  5 14:42:26 api-1 systemd[1]: shop-api.service: Failed with result 'oom-kill'."
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  5 14:42:31 api-1 systemd[1]: shop-api.service: Scheduled restart job, restart counter is at 1."
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  5 14:44:28 api-1 kernel: Out of memory: Killed process 4137 (gunicorn) total-vm:6201000kB, anon-rss:5100900kB, file-rss:0kB, shmem-rss:0kB, UID:998"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  5 14:44:29 api-1 systemd[1]: shop-api.service: A process of this unit has been killed by the OOM killer."
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  5 14:44:31 api-1 systemd[1]: shop-api.service: Failed with result 'oom-kill'."
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  5 14:44:36 api-1 systemd[1]: shop-api.service: Scheduled restart job, restart counter is at 2."
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  5 14:46:20 api-1 kernel: Out of memory: Killed process 4174 (gunicorn) total-vm:6202000kB, anon-rss:5101800kB, file-rss:0kB, shmem-rss:0kB, UID:998"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  5 14:46:21 api-1 systemd[1]: shop-api.service: A process of this unit has been killed by the OOM killer."
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  5 14:46:23 api-1 systemd[1]: shop-api.service: Failed with result 'oom-kill'."
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  5 14:46:28 api-1 systemd[1]: shop-api.service: Scheduled restart job, restart counter is at 3."
+     }
+    ],
+    "total_matches": 12,
+    "files": [
+     "logs/nginx-access.log",
+     "logs/nginx-error.log",
+     "logs/postgresql.log",
+     "logs/systemd.log"
+    ]
+   }
+  },
+  {
+   "tool": "get_metric",
+   "args": {
+    "name": "memory",
+    "instance": "api-1"
+   },
+   "result": {
+    "series": [
+     {
+      "metric": "node_memory_available_ratio",
+      "labels": {
+       "instance": "api-1"
+      },
+      "points": [
+       [
+        "2026-11-05T14:00:00Z",
+        0.5549
+       ],
+       [
+        "2026-11-05T14:04:00Z",
+        0.5462
+       ],
+       [
+        "2026-11-05T14:08:00Z",
+        0.5448
+       ],
+       [
+        "2026-11-05T14:12:00Z",
+        0.5117
+       ],
+       [
+        "2026-11-05T14:16:00Z",
+        0.4464
+       ],
+       [
+        "2026-11-05T14:20:00Z",
+        0.3716
+       ],
+       [
+        "2026-11-05T14:24:00Z",
+        0.3001
+       ],
+       [
+        "2026-11-05T14:28:00Z",
+        0.2306
+       ],
+       [
+        "2026-11-05T14:32:00Z",
+        0.161
+       ],
+       [
+        "2026-11-05T14:36:00Z",
+        0.0909
+       ],
+       [
+        "2026-11-05T14:40:00Z",
+        0.0198
+       ],
+       [
+        "2026-11-05T14:44:00Z",
+        0.0199
+       ],
+       [
+        "2026-11-05T14:48:00Z",
+        0.02
+       ],
+       [
+        "2026-11-05T14:52:00Z",
+        0.0201
+       ],
+       [
+        "2026-11-05T14:56:00Z",
+        0.02
+       ],
+       [
+        "2026-11-05T15:00:00Z",
+        0.02
+       ]
+      ],
+      "min": 0.0198,
+      "max": 0.5549
+     }
+    ]
+   }
+  },
+  {
+   "tool": "submit_ticket",
+   "args": {
+    "title": "shop-api OOM kills and restarts from memory exhaustion on api-1",
+    "severity": "P1",
+    "services": [
+     "shop-api"
+    ],
+    "start_time": "2026-11-05T14:40:00Z",
+    "alerts": [
+     "612254b846ce91c8",
+     "66c793fd402ae90f"
+    ],
+    "cause": "memory_exhaustion",
+    "cause_summary": "Available memory on api-1 fell below 4%, triggering OOM kills of gunicorn and repeated shop-api restarts.",
+    "confidence": 0.95,
+    "evidence": [
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  5 14:42:23 api-1 kernel: Out of memory: Killed process 4100 (gunicorn) total-vm:6200000kB, anon-rss:5100000kB, file-rss:0kB, shmem-rss:0kB, UID:998"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  5 14:42:24 api-1 systemd[1]: shop-api.service: A process of this unit has been killed by the OOM killer."
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  5 14:46:28 api-1 systemd[1]: shop-api.service: Scheduled restart job, restart counter is at 3."
+     }
+    ],
+    "next_steps": [
+     "Identify and reduce memory consumption on api-1 (gunicorn workers, leaks, large payloads).",
+     "Free memory and restart shop-api; consider adding swap or scaling out as a stopgap.",
+     "Alert on memory trend and set capacity limits to prevent recurrence."
+    ]
+   },
+   "result": {
+    "accepted": true,
+    "ticket_number": 1
+   }
+  }
+ ],
+ "tool_calls": 4,
+ "latency_s": 26.33,
+ "tokens_in": 10720,
+ "tokens_out": 1513,
+ "cost_usd": 0.0,
+ "error": null
+}

@@ -1,0 +1,212 @@
+{
+ "incident": "dev-10",
+ "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+ "tickets": [],
+ "trace": [
+  {
+   "tool": "search_logs",
+   "args": {
+    "query": "db-1|Packet loss|latency",
+    "file": "None"
+   },
+   "result": {
+    "error": "unknown file None",
+    "files": [
+     "logs/nginx-access.log",
+     "logs/nginx-error.log",
+     "logs/postgresql.log",
+     "logs/systemd.log"
+    ]
+   }
+  },
+  {
+   "tool": "search_logs",
+   "args": {
+    "query": "db-1",
+    "file": "logs/postgresql.log"
+   },
+   "result": {
+    "matches": [],
+    "total_matches": 0,
+    "files": [
+     "logs/nginx-access.log",
+     "logs/nginx-error.log",
+     "logs/postgresql.log",
+     "logs/systemd.log"
+    ]
+   }
+  },
+  {
+   "tool": "search_logs",
+   "args": {
+    "query": "latency|timeout|error",
+    "file": "logs/nginx-error.log"
+   },
+   "result": {
+    "matches": [],
+    "total_matches": 0,
+    "files": [
+     "logs/nginx-access.log",
+     "logs/nginx-error.log",
+     "logs/postgresql.log",
+     "logs/systemd.log"
+    ]
+   }
+  },
+  {
+   "tool": "search_logs",
+   "args": {
+    "query": "db-1|api-1|latency",
+    "file": "logs/nginx-access.log"
+   },
+   "result": {
+    "matches": [],
+    "total_matches": 0,
+    "files": [
+     "logs/nginx-access.log",
+     "logs/nginx-error.log",
+     "logs/postgresql.log",
+     "logs/systemd.log"
+    ]
+   }
+  },
+  {
+   "tool": "search_logs",
+   "args": {
+    "query": ".",
+    "file": "logs/postgresql.log"
+   },
+   "result": {
+    "matches": [
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-13 21:07:37.000 UTC [1100] LOG:  checkpoint starting: time"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-13 21:08:08.000 UTC [1100] LOG:  checkpoint complete: wrote 412 buffers (2.5%); write=30.012 s, sync=0.004 s"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-13 21:18:38.000 UTC [1101] LOG:  checkpoint starting: time"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-13 21:19:09.000 UTC [1101] LOG:  checkpoint complete: wrote 412 buffers (2.5%); write=30.012 s, sync=0.004 s"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-13 21:29:38.000 UTC [1102] LOG:  checkpoint starting: time"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-13 21:30:09.000 UTC [1102] LOG:  checkpoint complete: wrote 412 buffers (2.5%); write=30.012 s, sync=0.004 s"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-13 21:40:02.000 UTC [1103] LOG:  checkpoint starting: time"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-13 21:40:33.000 UTC [1103] LOG:  checkpoint complete: wrote 412 buffers (2.5%); write=30.012 s, sync=0.004 s"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-13 21:47:02.000 UTC [7000] LOG:  could not receive data from client: Connection timed out"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-13 21:47:02.000 UTC [7000] shop@shopdb LOG:  unexpected EOF on client connection with an open transaction"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-13 21:47:24.000 UTC [7001] LOG:  could not receive data from client: Connection timed out"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-13 21:47:24.000 UTC [7001] shop@shopdb LOG:  unexpected EOF on client connection with an open transaction"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-13 21:47:46.000 UTC [7002] LOG:  could not receive data from client: Connection timed out"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-13 21:47:46.000 UTC [7002] shop@shopdb LOG:  unexpected EOF on client connection with an open transaction"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-13 21:48:08.000 UTC [7003] LOG:  could not receive data from client: Connection timed out"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-13 21:48:08.000 UTC [7003] shop@shopdb LOG:  unexpected EOF on client connection with an open transaction"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-13 21:48:30.000 UTC [7004] LOG:  could not receive data from client: Connection timed out"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-13 21:48:30.000 UTC [7004] shop@shopdb LOG:  unexpected EOF on client connection with an open transaction"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-13 21:48:52.000 UTC [7005] LOG:  could not receive data from client: Connection timed out"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-13 21:48:52.000 UTC [7005] shop@shopdb LOG:  unexpected EOF on client connection with an open transaction"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-13 21:51:36.000 UTC [1104] LOG:  checkpoint starting: time"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-13 21:52:07.000 UTC [1104] LOG:  checkpoint complete: wrote 412 buffers (2.5%); write=30.012 s, sync=0.004 s"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-13 22:02:00.000 UTC [1105] LOG:  checkpoint starting: time"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-13 22:02:31.000 UTC [1105] LOG:  checkpoint complete: wrote 412 buffers (2.5%); write=30.012 s, sync=0.004 s"
+     }
+    ],
+    "total_matches": 24,
+    "files": [
+     "logs/nginx-access.log",
+     "logs/nginx-error.log",
+     "logs/postgresql.log",
+     "logs/systemd.log"
+    ]
+   }
+  },
+  {
+   "tool": "recent_changes",
+   "args": {
+    "service": "shop-api"
+   },
+   "result": {
+    "changes": []
+   }
+  },
+  {
+   "tool": "get_metric",
+   "args": {
+    "name": "network_packet_loss"
+   },
+   "result": {
+    "error": "investigation budget used up; call submit_ticket now"
+   }
+  }
+ ],
+ "tool_calls": 6,
+ "latency_s": 48.08,
+ "tokens_in": 20896,
+ "tokens_out": 1679,
+ "cost_usd": 0.0,
+ "error": "RateLimitError: Error code: 429"
+}

@@ -1,0 +1,221 @@
+{
+ "incident": "dev-01",
+ "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+ "tickets": [
+  {
+   "title": "Disk full on db-1 causing PostgreSQL write failures and API errors",
+   "severity": "P1",
+   "services": [
+    "postgres",
+    "shop-api"
+   ],
+   "start_time": "2026-11-04T03:12:00Z",
+   "alerts": [
+    "c48aa21da2aa6434",
+    "f6b464487d3850c2",
+    "1cbeb3aaa211b34f"
+   ],
+   "cause": "disk_full",
+   "cause_summary": "Filesystem /var/lib/postgresql on db-1 ran out of space, preventing writes and cascading to shop-api.",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "logs/postgresql.log",
+     "line": "2026-11-04 03:12:12.000 UTC [3188] shop@shopdb ERROR:  could not extend file \"base/16384/16402\": No space left on device"
+    },
+    {
+     "file": "logs/postgresql.log",
+     "line": "2026-11-04 03:12:15.000 UTC [3188] shop@shopdb HINT:  Check free disk space."
+    },
+    {
+     "file": "logs/postgresql.log",
+     "line": "2026-11-04 03:13:02.000 UTC [1204] PANIC:  could not write to file \"pg_wal/xlogtemp.1204\": No space left on device"
+    }
+   ],
+   "next_steps": [
+    "Free space on /var/lib/postgresql on db-1 (rotate/delete old logs/WAL files).",
+    "Restart PostgreSQL after space is freed.",
+    "Investigate and reduce shop-api 5xx rate by checking database connectivity.",
+    "Monitor disk usage and set alerts for future thresholds.",
+    "Consider increasing persistent volume size for db-1."
+   ]
+  }
+ ],
+ "trace": [
+  {
+   "tool": "search_logs",
+   "args": {
+    "query": "No space left or disk full or out of space",
+    "file": "postgresql"
+   },
+   "result": {
+    "matches": [],
+    "total_matches": 0,
+    "files": [
+     "logs/nginx-access.log",
+     "logs/nginx-error.log",
+     "logs/postgresql.log",
+     "logs/systemd.log"
+    ]
+   }
+  },
+  {
+   "tool": "search_logs",
+   "args": {
+    "query": "disk|space|full",
+    "file": "postgresql"
+   },
+   "result": {
+    "matches": [
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-04 03:12:12.000 UTC [3188] shop@shopdb ERROR:  could not extend file \"base/16384/16402\": No space left on device"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-04 03:12:15.000 UTC [3188] shop@shopdb HINT:  Check free disk space."
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-04 03:13:02.000 UTC [1204] PANIC:  could not write to file \"pg_wal/xlogtemp.1204\": No space left on device"
+     }
+    ],
+    "total_matches": 3,
+    "files": [
+     "logs/nginx-access.log",
+     "logs/nginx-error.log",
+     "logs/postgresql.log",
+     "logs/systemd.log"
+    ]
+   }
+  },
+  {
+   "tool": "search_logs",
+   "args": {
+    "query": "write error or failing writes",
+    "file": "postgresql"
+   },
+   "result": {
+    "matches": [],
+    "total_matches": 0,
+    "files": [
+     "logs/nginx-access.log",
+     "logs/nginx-error.log",
+     "logs/postgresql.log",
+     "logs/systemd.log"
+    ]
+   }
+  },
+  {
+   "tool": "search_logs",
+   "args": {
+    "query": "5xx or error",
+    "file": "nginx-error"
+   },
+   "result": {
+    "matches": [],
+    "total_matches": 0,
+    "files": [
+     "logs/nginx-access.log",
+     "logs/nginx-error.log",
+     "logs/postgresql.log",
+     "logs/systemd.log"
+    ]
+   }
+  },
+  {
+   "tool": "search_logs",
+   "args": {
+    "query": "5xx or high error",
+    "file": "nginx-error"
+   },
+   "result": {
+    "matches": [],
+    "total_matches": 0,
+    "files": [
+     "logs/nginx-access.log",
+     "logs/nginx-error.log",
+     "logs/postgresql.log",
+     "logs/systemd.log"
+    ]
+   }
+  },
+  {
+   "tool": "search_logs",
+   "args": {
+    "query": "5xx"
+   },
+   "result": {
+    "matches": [],
+    "total_matches": 0,
+    "files": [
+     "logs/nginx-access.log",
+     "logs/nginx-error.log",
+     "logs/postgresql.log",
+     "logs/systemd.log"
+    ]
+   }
+  },
+  {
+   "tool": "search_logs",
+   "args": {
+    "query": ".",
+    "file": "postgresql"
+   },
+   "result": {
+    "error": "investigation budget used up; call submit_ticket now"
+   }
+  },
+  {
+   "tool": "submit_ticket",
+   "args": {
+    "title": "Disk full on db-1 causing PostgreSQL write failures and API errors",
+    "severity": "P1",
+    "services": [
+     "postgres",
+     "shop-api"
+    ],
+    "start_time": "2026-11-04T03:12:00Z",
+    "alerts": [
+     "c48aa21da2aa6434",
+     "f6b464487d3850c2",
+     "1cbeb3aaa211b34f"
+    ],
+    "cause": "disk_full",
+    "cause_summary": "Filesystem /var/lib/postgresql on db-1 ran out of space, preventing writes and cascading to shop-api.",
+    "confidence": 0.95,
+    "evidence": [
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-04 03:12:12.000 UTC [3188] shop@shopdb ERROR:  could not extend file \"base/16384/16402\": No space left on device"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-04 03:12:15.000 UTC [3188] shop@shopdb HINT:  Check free disk space."
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-04 03:13:02.000 UTC [1204] PANIC:  could not write to file \"pg_wal/xlogtemp.1204\": No space left on device"
+     }
+    ],
+    "next_steps": [
+     "Free space on /var/lib/postgresql on db-1 (rotate/delete old logs/WAL files).",
+     "Restart PostgreSQL after space is freed.",
+     "Investigate and reduce shop-api 5xx rate by checking database connectivity.",
+     "Monitor disk usage and set alerts for future thresholds.",
+     "Consider increasing persistent volume size for db-1."
+    ]
+   },
+   "result": {
+    "accepted": true,
+    "ticket_number": 1
+   }
+  }
+ ],
+ "tool_calls": 7,
+ "latency_s": 41.0,
+ "tokens_in": 24780,
+ "tokens_out": 2821,
+ "cost_usd": 0.0,
+ "error": null
+}

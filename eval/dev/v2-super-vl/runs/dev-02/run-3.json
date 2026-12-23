@@ -1,0 +1,259 @@
+{
+ "incident": "dev-02",
+ "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+ "tickets": [
+  {
+   "title": "shop-api OOM kills on api-1 causing service restarts and order failures",
+   "severity": "P1",
+   "services": [
+    "shop-api"
+   ],
+   "start_time": "2026-11-05T14:40:00Z",
+   "alerts": [
+    "612254b846ce91c8",
+    "66c793fd402ae90f"
+   ],
+   "cause": "memory_exhaustion",
+   "cause_summary": "Available memory on api-1 fell to ~2%, triggering repeated OOM kills of gunicorn workers and shop-api restarts, breaking customer-facing API endpoints.",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "logs/systemd.log",
+     "line": "Nov  5 14:42:23 api-1 kernel: Out of memory: Killed process 4100 (gunicorn) total-vm:6200000kB, anon-rss:5100000kB, file-rss:0kB, shmem-rss:0kB, UID:998"
+    },
+    {
+     "file": "logs/systemd.log",
+     "line": "Nov  5 14:42:24 api-1 systemd[1]: shop-api.service: A process of this unit has been killed by the OOM killer."
+    },
+    {
+     "file": "logs/nginx-error.log",
+     "line": "2026/11/05 14:43:51 [error] 902#902: *8006 recv() failed (104: Connection reset by peer) while reading response header from upstream, client: 10.0.3.81, server: shop.example.test, request: \"GET /api/orders HTTP/1.1\", upstream: \"http://10.0.2.5:8000/api/orders\", host: \"shop.example.test\""
+    }
+   ],
+   "next_steps": [
+    "Identify and reduce memory consumption on api-1 (gunicorn workers, memory leaks)",
+    "Restart shop-api or scale workers to restore customer-facing API",
+    "Add memory headroom or increase instance size on api-1",
+    "Tune OOM killer and alerting thresholds to catch memory pressure earlier"
+   ]
+  }
+ ],
+ "trace": [
+  {
+   "tool": "search_logs",
+   "args": {
+    "query": "memory|oom|out of memory|killed|error|fail|refused|timeout"
+   },
+   "result": {
+    "matches": [
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/05 14:42:03 [error] 902#902: *8000 recv() failed (104: Connection reset by peer) while reading response header from upstream, client: 10.0.3.90, server: shop.example.test, request: \"GET /api/products HTTP/1.1\", upstream: \"http://10.0.2.5:8000/api/products\", host: \"shop.example.test\""
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/05 14:43:11 [error] 902#902: *8003 recv() failed (104: Connection reset by peer) while reading response header from upstream, client: 10.0.3.21, server: shop.example.test, request: \"GET /api/products HTTP/1.1\", upstream: \"http://10.0.2.5:8000/api/products\", host: \"shop.example.test\""
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/05 14:43:51 [error] 902#902: *8006 recv() failed (104: Connection reset by peer) while reading response header from upstream, client: 10.0.3.81, server: shop.example.test, request: \"GET /api/orders HTTP/1.1\", upstream: \"http://10.0.2.5:8000/api/orders\", host: \"shop.example.test\""
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/05 14:44:47 [error] 902#902: *8009 recv() failed (104: Connection reset by peer) while reading response header from upstream, client: 10.0.3.38, server: shop.example.test, request: \"GET /api/cart HTTP/1.1\", upstream: \"http://10.0.2.5:8000/api/cart\", host: \"shop.example.test\""
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/05 14:45:49 [error] 902#902: *8012 recv() failed (104: Connection reset by peer) while reading response header from upstream, client: 10.0.3.32, server: shop.example.test, request: \"GET /api/products HTTP/1.1\", upstream: \"http://10.0.2.5:8000/api/products\", host: \"shop.example.test\""
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  5 14:42:23 api-1 kernel: Out of memory: Killed process 4100 (gunicorn) total-vm:6200000kB, anon-rss:5100000kB, file-rss:0kB, shmem-rss:0kB, UID:998"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  5 14:42:24 api-1 systemd[1]: shop-api.service: A process of this unit has been killed by the OOM killer."
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  5 14:42:26 api-1 systemd[1]: shop-api.service: Failed with result 'oom-kill'."
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  5 14:44:28 api-1 kernel: Out of memory: Killed process 4137 (gunicorn) total-vm:6201000kB, anon-rss:5100900kB, file-rss:0kB, shmem-rss:0kB, UID:998"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  5 14:44:29 api-1 systemd[1]: shop-api.service: A process of this unit has been killed by the OOM killer."
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  5 14:44:31 api-1 systemd[1]: shop-api.service: Failed with result 'oom-kill'."
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  5 14:46:20 api-1 kernel: Out of memory: Killed process 4174 (gunicorn) total-vm:6202000kB, anon-rss:5101800kB, file-rss:0kB, shmem-rss:0kB, UID:998"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  5 14:46:21 api-1 systemd[1]: shop-api.service: A process of this unit has been killed by the OOM killer."
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  5 14:46:23 api-1 systemd[1]: shop-api.service: Failed with result 'oom-kill'."
+     }
+    ],
+    "total_matches": 14,
+    "files": [
+     "logs/nginx-access.log",
+     "logs/nginx-error.log",
+     "logs/postgresql.log",
+     "logs/systemd.log"
+    ]
+   }
+  },
+  {
+   "tool": "get_metric",
+   "args": {
+    "name": "memory",
+    "instance": "api-1"
+   },
+   "result": {
+    "series": [
+     {
+      "metric": "node_memory_available_ratio",
+      "labels": {
+       "instance": "api-1"
+      },
+      "points": [
+       [
+        "2026-11-05T14:00:00Z",
+        0.5549
+       ],
+       [
+        "2026-11-05T14:04:00Z",
+        0.5462
+       ],
+       [
+        "2026-11-05T14:08:00Z",
+        0.5448
+       ],
+       [
+        "2026-11-05T14:12:00Z",
+        0.5117
+       ],
+       [
+        "2026-11-05T14:16:00Z",
+        0.4464
+       ],
+       [
+        "2026-11-05T14:20:00Z",
+        0.3716
+       ],
+       [
+        "2026-11-05T14:24:00Z",
+        0.3001
+       ],
+       [
+        "2026-11-05T14:28:00Z",
+        0.2306
+       ],
+       [
+        "2026-11-05T14:32:00Z",
+        0.161
+       ],
+       [
+        "2026-11-05T14:36:00Z",
+        0.0909
+       ],
+       [
+        "2026-11-05T14:40:00Z",
+        0.0198
+       ],
+       [
+        "2026-11-05T14:44:00Z",
+        0.0199
+       ],
+       [
+        "2026-11-05T14:48:00Z",
+        0.02
+       ],
+       [
+        "2026-11-05T14:52:00Z",
+        0.0201
+       ],
+       [
+        "2026-11-05T14:56:00Z",
+        0.02
+       ],
+       [
+        "2026-11-05T15:00:00Z",
+        0.02
+       ]
+      ],
+      "min": 0.0198,
+      "max": 0.5549
+     }
+    ]
+   }
+  },
+  {
+   "tool": "recent_changes",
+   "args": {
+    "service": "shop-api"
+   },
+   "result": {
+    "changes": []
+   }
+  },
+  {
+   "tool": "submit_ticket",
+   "args": {
+    "title": "shop-api OOM kills on api-1 causing service restarts and order failures",
+    "severity": "P1",
+    "services": [
+     "shop-api"
+    ],
+    "start_time": "2026-11-05T14:40:00Z",
+    "alerts": [
+     "612254b846ce91c8",
+     "66c793fd402ae90f"
+    ],
+    "cause": "memory_exhaustion",
+    "cause_summary": "Available memory on api-1 fell to ~2%, triggering repeated OOM kills of gunicorn workers and shop-api restarts, breaking customer-facing API endpoints.",
+    "confidence": 0.95,
+    "evidence": [
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  5 14:42:23 api-1 kernel: Out of memory: Killed process 4100 (gunicorn) total-vm:6200000kB, anon-rss:5100000kB, file-rss:0kB, shmem-rss:0kB, UID:998"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  5 14:42:24 api-1 systemd[1]: shop-api.service: A process of this unit has been killed by the OOM killer."
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/05 14:43:51 [error] 902#902: *8006 recv() failed (104: Connection reset by peer) while reading response header from upstream, client: 10.0.3.81, server: shop.example.test, request: \"GET /api/orders HTTP/1.1\", upstream: \"http://10.0.2.5:8000/api/orders\", host: \"shop.example.test\""
+     }
+    ],
+    "next_steps": [
+     "Identify and reduce memory consumption on api-1 (gunicorn workers, memory leaks)",
+     "Restart shop-api or scale workers to restore customer-facing API",
+     "Add memory headroom or increase instance size on api-1",
+     "Tune OOM killer and alerting thresholds to catch memory pressure earlier"
+    ]
+   },
+   "result": {
+    "accepted": true,
+    "ticket_number": 1
+   }
+  }
+ ],
+ "tool_calls": 4,
+ "final_message": "Ticket 1 filed for memory exhaustion on api-1 causing shop-api OOM kills and customer-facing API failures.",
+ "latency_s": 51.84,
+ "tokens_in": 14868,
+ "tokens_out": 2320,
+ "cost_usd": 0.0,
+ "error": null
+}

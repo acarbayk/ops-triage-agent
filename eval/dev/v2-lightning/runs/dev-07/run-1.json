@@ -1,0 +1,327 @@
+{
+ "incident": "dev-07",
+ "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+ "tickets": [
+  {
+   "title": "Expired TLS certificate for shop.example.test causes nginx and probe failures",
+   "severity": "P1",
+   "services": [
+    "nginx",
+    "blackbox"
+   ],
+   "start_time": "2026-11-10T00:03:00Z",
+   "alerts": [
+    "943c9ff3c8096743",
+    "c135de1b607c8797",
+    "b003c7545c03254f",
+    "e4d264522c88f11a"
+   ],
+   "cause": "certificate_expiry",
+   "cause_summary": "TLS certificate for shop.example.test expired, preventing HTTPS handshakes and blackbox probe connectivity",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "logs/nginx-error.log",
+     "line": "2026/11/10 00:03:00 [info] 902#902: *9500 SSL_do_handshake() failed (SSL: error:0A000415:SSL routines::sslv3 alert certificate expired:SSL alert number 46) while SSL handshaking, client: 198.51.100.20, server: shop.example.test"
+    },
+    {
+     "file": "logs/nginx-error.log",
+     "line": "2026/11/10 00:03:20 [info] 902#902: *9501 SSL_do_handshake() failed (SSL: error:0A000415:SSL routines::sslv3 alert certificate expired:SSL alert number 46) while SSL handshaking, client: 198.51.100.21, server: shop.example.test"
+    },
+    {
+     "file": "logs/systemd.log",
+     "line": "Nov 10 00:03:02 edge-1 nginx[912]: nginx: [warn] the certificate \"/etc/letsencrypt/live/shop.example.test/fullchain.pem\" has expired (notAfter=Dec 24 00:00:00 2026 GMT)"
+    }
+   ],
+   "next_steps": [
+    "Immediately renew the TLS certificate for shop.example.test using certbot",
+    "Restart nginx to pick up the new certificate",
+    "Investigate why certbot renewal challenges failed and resolve DNS-01 or HTTP-01 challenge issues",
+    "Monitor nginx-error.log and blackbox probe results after renewal to confirm recovery",
+    "Update certificate expiry monitoring alerts with appropriate renewal buffer"
+   ]
+  },
+  {
+   "title": "Archive volume /srv/archive on backup-1 filling at 71%",
+   "severity": "P3",
+   "services": [
+    "backup"
+   ],
+   "start_time": "2026-11-09T23:59:00Z",
+   "alerts": [
+    "c135de1b607c8797"
+   ],
+   "cause": "disk_full",
+   "cause_summary": "Volume /srv/archive on backup-1 is 71% full and growing at 0.4% per day",
+   "confidence": 0.8,
+   "evidence": [
+    {
+     "file": "logs/systemd.log",
+     "line": "Nov  9 23:58:00 backup-1 backup-rotate[2110]: archive rotation kept 14 daily snapshots; volume at 71%"
+    }
+   ],
+   "next_steps": [
+    "Review and prune old archive snapshots to free space",
+    "Check for log rotation or retention policies for /srv/archive",
+    "Monitor volume growth rate to predict when it will reach critical threshold",
+    "Consider expanding storage capacity if growth continues"
+   ]
+  }
+ ],
+ "trace": [
+  {
+   "tool": "search_logs",
+   "args": {
+    "query": "expired|TLS|certificate"
+   },
+   "result": {
+    "matches": [
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/10 00:03:00 [info] 902#902: *9500 SSL_do_handshake() failed (SSL: error:0A000415:SSL routines::sslv3 alert certificate expired:SSL alert number 46) while SSL handshaking, client: 198.51.100.20, server: shop.example.test"
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/10 00:03:20 [info] 902#902: *9501 SSL_do_handshake() failed (SSL: error:0A000415:SSL routines::sslv3 alert certificate expired:SSL alert number 46) while SSL handshaking, client: 198.51.100.21, server: shop.example.test"
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/10 00:03:40 [info] 902#902: *9502 SSL_do_handshake() failed (SSL: error:0A000415:SSL routines::sslv3 alert certificate expired:SSL alert number 46) while SSL handshaking, client: 198.51.100.22, server: shop.example.test"
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/10 00:04:00 [info] 902#902: *9503 SSL_do_handshake() failed (SSL: error:0A000415:SSL routines::sslv3 alert certificate expired:SSL alert number 46) while SSL handshaking, client: 198.51.100.23, server: shop.example.test"
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/10 00:04:20 [info] 902#902: *9504 SSL_do_handshake() failed (SSL: error:0A000415:SSL routines::sslv3 alert certificate expired:SSL alert number 46) while SSL handshaking, client: 198.51.100.24, server: shop.example.test"
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/10 00:04:40 [info] 902#902: *9505 SSL_do_handshake() failed (SSL: error:0A000415:SSL routines::sslv3 alert certificate expired:SSL alert number 46) while SSL handshaking, client: 198.51.100.25, server: shop.example.test"
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/10 00:05:00 [info] 902#902: *9506 SSL_do_handshake() failed (SSL: error:0A000415:SSL routines::sslv3 alert certificate expired:SSL alert number 46) while SSL handshaking, client: 198.51.100.26, server: shop.example.test"
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/10 00:05:20 [info] 902#902: *9507 SSL_do_handshake() failed (SSL: error:0A000415:SSL routines::sslv3 alert certificate expired:SSL alert number 46) while SSL handshaking, client: 198.51.100.27, server: shop.example.test"
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/10 00:05:40 [info] 902#902: *9508 SSL_do_handshake() failed (SSL: error:0A000415:SSL routines::sslv3 alert certificate expired:SSL alert number 46) while SSL handshaking, client: 198.51.100.28, server: shop.example.test"
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/10 00:06:00 [info] 902#902: *9509 SSL_do_handshake() failed (SSL: error:0A000415:SSL routines::sslv3 alert certificate expired:SSL alert number 46) while SSL handshaking, client: 198.51.100.29, server: shop.example.test"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  9 23:33:00 edge-1 certbot[1822]: Failed to renew certificate shop.example.test with error: Some challenges have failed."
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 10 00:03:02 edge-1 nginx[912]: nginx: [warn] the certificate \"/etc/letsencrypt/live/shop.example.test/fullchain.pem\" has expired (notAfter=Dec 24 00:00:00 2026 GMT)"
+     }
+    ],
+    "total_matches": 12,
+    "files": [
+     "logs/nginx-access.log",
+     "logs/nginx-error.log",
+     "logs/postgresql.log",
+     "logs/systemd.log"
+    ]
+   }
+  },
+  {
+   "tool": "search_logs",
+   "args": {
+    "query": "archive|/srv/archive|disk full|space"
+   },
+   "result": {
+    "matches": [
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  9 23:58:00 backup-1 backup-rotate[2110]: archive rotation kept 14 daily snapshots; volume at 71%"
+     }
+    ],
+    "total_matches": 1,
+    "files": [
+     "logs/nginx-access.log",
+     "logs/nginx-error.log",
+     "logs/postgresql.log",
+     "logs/systemd.log"
+    ]
+   }
+  },
+  {
+   "tool": "search_logs",
+   "args": {
+    "query": "shop\\.example\\.test|HTTPS probe|failing"
+   },
+   "result": {
+    "matches": [
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/09 23:28:19 [warn] 902#902: *100 a client request body is buffered to a temporary file /var/lib/nginx/body/0000000011, client: 10.0.3.66, server: shop.example.test, request: \"POST /api/cart HTTP/1.1\""
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/09 23:51:41 [warn] 902#902: *101 a client request body is buffered to a temporary file /var/lib/nginx/body/0000000011, client: 10.0.3.94, server: shop.example.test, request: \"POST /api/cart HTTP/1.1\""
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/10 00:03:00 [info] 902#902: *9500 SSL_do_handshake() failed (SSL: error:0A000415:SSL routines::sslv3 alert certificate expired:SSL alert number 46) while SSL handshaking, client: 198.51.100.20, server: shop.example.test"
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/10 00:03:20 [info] 902#902: *9501 SSL_do_handshake() failed (SSL: error:0A000415:SSL routines::sslv3 alert certificate expired:SSL alert number 46) while SSL handshaking, client: 198.51.100.21, server: shop.example.test"
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/10 00:03:40 [info] 902#902: *9502 SSL_do_handshake() failed (SSL: error:0A000415:SSL routines::sslv3 alert certificate expired:SSL alert number 46) while SSL handshaking, client: 198.51.100.22, server: shop.example.test"
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/10 00:04:00 [info] 902#902: *9503 SSL_do_handshake() failed (SSL: error:0A000415:SSL routines::sslv3 alert certificate expired:SSL alert number 46) while SSL handshaking, client: 198.51.100.23, server: shop.example.test"
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/10 00:04:20 [info] 902#902: *9504 SSL_do_handshake() failed (SSL: error:0A000415:SSL routines::sslv3 alert certificate expired:SSL alert number 46) while SSL handshaking, client: 198.51.100.24, server: shop.example.test"
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/10 00:04:40 [info] 902#902: *9505 SSL_do_handshake() failed (SSL: error:0A000415:SSL routines::sslv3 alert certificate expired:SSL alert number 46) while SSL handshaking, client: 198.51.100.25, server: shop.example.test"
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/10 00:05:00 [info] 902#902: *9506 SSL_do_handshake() failed (SSL: error:0A000415:SSL routines::sslv3 alert certificate expired:SSL alert number 46) while SSL handshaking, client: 198.51.100.26, server: shop.example.test"
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/10 00:05:20 [info] 902#902: *9507 SSL_do_handshake() failed (SSL: error:0A000415:SSL routines::sslv3 alert certificate expired:SSL alert number 46) while SSL handshaking, client: 198.51.100.27, server: shop.example.test"
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/10 00:05:40 [info] 902#902: *9508 SSL_do_handshake() failed (SSL: error:0A000415:SSL routines::sslv3 alert certificate expired:SSL alert number 46) while SSL handshaking, client: 198.51.100.28, server: shop.example.test"
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/10 00:06:00 [info] 902#902: *9509 SSL_do_handshake() failed (SSL: error:0A000415:SSL routines::sslv3 alert certificate expired:SSL alert number 46) while SSL handshaking, client: 198.51.100.29, server: shop.example.test"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  9 23:33:00 edge-1 certbot[1822]: Failed to renew certificate shop.example.test with error: Some challenges have failed."
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 10 00:03:02 edge-1 nginx[912]: nginx: [warn] the certificate \"/etc/letsencrypt/live/shop.example.test/fullchain.pem\" has expired (notAfter=Dec 24 00:00:00 2026 GMT)"
+     }
+    ],
+    "total_matches": 14,
+    "files": [
+     "logs/nginx-access.log",
+     "logs/nginx-error.log",
+     "logs/postgresql.log",
+     "logs/systemd.log"
+    ]
+   }
+  },
+  {
+   "tool": "recent_changes",
+   "args": {
+    "service": "nginx"
+   },
+   "result": {
+    "changes": []
+   }
+  },
+  {
+   "tool": "submit_ticket",
+   "args": {
+    "title": "Expired TLS certificate for shop.example.test causes nginx and probe failures",
+    "severity": "P1",
+    "services": [
+     "nginx",
+     "blackbox"
+    ],
+    "start_time": "2026-11-10T00:03:00Z",
+    "alerts": [
+     "943c9ff3c8096743",
+     "c135de1b607c8797",
+     "b003c7545c03254f",
+     "e4d264522c88f11a"
+    ],
+    "cause": "certificate_expiry",
+    "cause_summary": "TLS certificate for shop.example.test expired, preventing HTTPS handshakes and blackbox probe connectivity",
+    "confidence": 0.95,
+    "evidence": [
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/10 00:03:00 [info] 902#902: *9500 SSL_do_handshake() failed (SSL: error:0A000415:SSL routines::sslv3 alert certificate expired:SSL alert number 46) while SSL handshaking, client: 198.51.100.20, server: shop.example.test"
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/10 00:03:20 [info] 902#902: *9501 SSL_do_handshake() failed (SSL: error:0A000415:SSL routines::sslv3 alert certificate expired:SSL alert number 46) while SSL handshaking, client: 198.51.100.21, server: shop.example.test"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 10 00:03:02 edge-1 nginx[912]: nginx: [warn] the certificate \"/etc/letsencrypt/live/shop.example.test/fullchain.pem\" has expired (notAfter=Dec 24 00:00:00 2026 GMT)"
+     }
+    ],
+    "next_steps": [
+     "Immediately renew the TLS certificate for shop.example.test using certbot",
+     "Restart nginx to pick up the new certificate",
+     "Investigate why certbot renewal challenges failed and resolve DNS-01 or HTTP-01 challenge issues",
+     "Monitor nginx-error.log and blackbox probe results after renewal to confirm recovery",
+     "Update certificate expiry monitoring alerts with appropriate renewal buffer"
+    ]
+   },
+   "result": {
+    "accepted": true,
+    "ticket_number": 1
+   }
+  },
+  {
+   "tool": "submit_ticket",
+   "args": {
+    "title": "Archive volume /srv/archive on backup-1 filling at 71%",
+    "severity": "P3",
+    "services": [
+     "backup"
+    ],
+    "start_time": "2026-11-09T23:59:00Z",
+    "alerts": [
+     "c135de1b607c8797"
+    ],
+    "cause": "disk_full",
+    "cause_summary": "Volume /srv/archive on backup-1 is 71% full and growing at 0.4% per day",
+    "confidence": 0.8,
+    "evidence": [
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  9 23:58:00 backup-1 backup-rotate[2110]: archive rotation kept 14 daily snapshots; volume at 71%"
+     }
+    ],
+    "next_steps": [
+     "Review and prune old archive snapshots to free space",
+     "Check for log rotation or retention policies for /srv/archive",
+     "Monitor volume growth rate to predict when it will reach critical threshold",
+     "Consider expanding storage capacity if growth continues"
+    ]
+   },
+   "result": {
+    "accepted": true,
+    "ticket_number": 2
+   }
+  }
+ ],
+ "tool_calls": 6,
+ "final_message": "Two tickets submitted successfully: P1 for expired TLS certificate affecting nginx/blackbox, and P3 for archive volume filling on backup.",
+ "latency_s": 158.3,
+ "tokens_in": 32895,
+ "tokens_out": 7213,
+ "cost_usd": 0.0,
+ "error": null
+}

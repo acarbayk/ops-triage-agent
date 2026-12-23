@@ -1,0 +1,302 @@
+{
+ "incident": "dev-10",
+ "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+ "tickets": [
+  {
+   "title": "High packet loss and latency between api-1 and db-1 degrading shop-api",
+   "severity": "P1",
+   "services": [
+    "shop-api",
+    "network"
+   ],
+   "start_time": "2026-11-13T21:47:00Z",
+   "alerts": [
+    "a4e5e3fdb92bfc95",
+    "9e423113f42228cf",
+    "3cc3adf228019a3c"
+   ],
+   "cause": "network_loss_or_latency",
+   "cause_summary": "Sustained packet loss (~20-34%) and elevated RTT (~800ms) between api-1 and db-1, preceded by eth0 carrier loss, is driving high database probe latency and shop-api p95 latency above 3s, likely breaking customer purchases.",
+   "confidence": 0.9,
+   "evidence": [
+    {
+     "file": "logs/systemd.log",
+     "line": "Nov 13 21:46:12 api-1 systemd-networkd[501]: eth0: Lost carrier"
+    },
+    {
+     "file": "logs/systemd.log",
+     "line": "Nov 13 21:46:18 api-1 systemd-networkd[501]: eth0: Gained carrier"
+    }
+   ],
+   "next_steps": [
+    "Inspect api-1 eth0 interface and switch port for errors, cable, or NIC fault; check for recurring carrier loss."
+   ]
+  }
+ ],
+ "trace": [
+  {
+   "tool": "search_logs",
+   "args": {
+    "query": "error|fail|refused|timeout|loss|latency|unreachable|network"
+   },
+   "result": {
+    "matches": [
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 13 21:46:12 api-1 systemd-networkd[501]: eth0: Lost carrier"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 13 21:46:18 api-1 systemd-networkd[501]: eth0: Gained carrier"
+     }
+    ],
+    "total_matches": 2,
+    "files": [
+     "logs/nginx-access.log",
+     "logs/nginx-error.log",
+     "logs/postgresql.log",
+     "logs/systemd.log"
+    ]
+   }
+  },
+  {
+   "tool": "get_metric",
+   "args": {
+    "name": "network"
+   },
+   "result": {
+    "series": [
+     {
+      "metric": "network_packet_loss_ratio",
+      "labels": {
+       "path": "api-1->db-1"
+      },
+      "points": [
+       [
+        "2026-11-13T21:07:00Z",
+        0.0
+       ],
+       [
+        "2026-11-13T21:11:00Z",
+        0.0
+       ],
+       [
+        "2026-11-13T21:15:00Z",
+        0.0
+       ],
+       [
+        "2026-11-13T21:19:00Z",
+        0.0
+       ],
+       [
+        "2026-11-13T21:23:00Z",
+        0.0
+       ],
+       [
+        "2026-11-13T21:27:00Z",
+        0.0
+       ],
+       [
+        "2026-11-13T21:31:00Z",
+        0.0
+       ],
+       [
+        "2026-11-13T21:35:00Z",
+        0.0
+       ],
+       [
+        "2026-11-13T21:39:00Z",
+        0.0
+       ],
+       [
+        "2026-11-13T21:43:00Z",
+        0.0
+       ],
+       [
+        "2026-11-13T21:47:00Z",
+        0.2274
+       ],
+       [
+        "2026-11-13T21:51:00Z",
+        0.3424
+       ],
+       [
+        "2026-11-13T21:55:00Z",
+        0.338
+       ],
+       [
+        "2026-11-13T21:59:00Z",
+        0.3376
+       ],
+       [
+        "2026-11-13T22:03:00Z",
+        0.3401
+       ],
+       [
+        "2026-11-13T22:07:00Z",
+        0.3407
+       ]
+      ],
+      "min": 0.0,
+      "max": 0.3426
+     },
+     {
+      "metric": "network_rtt_ms",
+      "labels": {
+       "path": "api-1->db-1"
+      },
+      "points": [
+       [
+        "2026-11-13T21:07:00Z",
+        0.6006
+       ],
+       [
+        "2026-11-13T21:11:00Z",
+        0.5979
+       ],
+       [
+        "2026-11-13T21:15:00Z",
+        0.606
+       ],
+       [
+        "2026-11-13T21:19:00Z",
+        0.5979
+       ],
+       [
+        "2026-11-13T21:23:00Z",
+        0.5995
+       ],
+       [
+        "2026-11-13T21:27:00Z",
+        0.6054
+       ],
+       [
+        "2026-11-13T21:31:00Z",
+        0.5972
+       ],
+       [
+        "2026-11-13T21:35:00Z",
+        0.5945
+       ],
+       [
+        "2026-11-13T21:39:00Z",
+        0.6019
+       ],
+       [
+        "2026-11-13T21:43:00Z",
+        0.6039
+       ],
+       [
+        "2026-11-13T21:47:00Z",
+        544.4378
+       ],
+       [
+        "2026-11-13T21:51:00Z",
+        826.5445
+       ],
+       [
+        "2026-11-13T21:55:00Z",
+        819.6365
+       ],
+       [
+        "2026-11-13T21:59:00Z",
+        822.48
+       ],
+       [
+        "2026-11-13T22:03:00Z",
+        812.4752
+       ],
+       [
+        "2026-11-13T22:07:00Z",
+        815.8274
+       ]
+      ],
+      "min": 0.5945,
+      "max": 826.5445
+     }
+    ]
+   }
+  },
+  {
+   "tool": "submit_ticket",
+   "args": {
+    "title": "High packet loss and latency between api-1 and db-1 degrading shop-api",
+    "severity": "P1",
+    "services": [
+     "shop-api",
+     "network"
+    ],
+    "start_time": "2026-11-13T21:47:00Z",
+    "alerts": [
+     "a4e5e3fdb92bfc95",
+     "9e423113f42228cf",
+     "3cc3adf228019a3c"
+    ],
+    "cause": "network_loss_or_latency",
+    "cause_summary": "Sustained packet loss (~20-34%) and elevated RTT (~800ms) between api-1 and db-1, preceded by eth0 carrier loss, is driving high database probe latency and shop-api p95 latency above 3s, likely breaking customer purchases.",
+    "confidence": 0.9,
+    "evidence": [
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 13 21:46:12 api-1 systemd-networkd[501]: eth0: Lost carrier"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 13 21:46:18 api-1 systemd-networkd[501]: eth0: Gained carrier"
+     }
+    ],
+    "next_steps": "[\"Inspect api-1 eth0 interface and switch port for errors, cable, or NIC fault; check for recurring carrier loss.\"], [\"Verify network path and firewall/load-balancer between api-1 and db-1; consider failing traffic to a healthy db instance or path.\"], [\"Monitor shop-api error rates and confirm checkout/orders are restored once network stabilizes.\"]"
+   },
+   "result": {
+    "accepted": false,
+    "errors": [
+     "next_steps: Input should be a valid list"
+    ]
+   }
+  },
+  {
+   "tool": "submit_ticket",
+   "args": {
+    "title": "High packet loss and latency between api-1 and db-1 degrading shop-api",
+    "severity": "P1",
+    "services": [
+     "shop-api",
+     "network"
+    ],
+    "start_time": "2026-11-13T21:47:00Z",
+    "alerts": [
+     "a4e5e3fdb92bfc95",
+     "9e423113f42228cf",
+     "3cc3adf228019a3c"
+    ],
+    "cause": "network_loss_or_latency",
+    "cause_summary": "Sustained packet loss (~20-34%) and elevated RTT (~800ms) between api-1 and db-1, preceded by eth0 carrier loss, is driving high database probe latency and shop-api p95 latency above 3s, likely breaking customer purchases.",
+    "confidence": 0.9,
+    "evidence": [
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 13 21:46:12 api-1 systemd-networkd[501]: eth0: Lost carrier"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 13 21:46:18 api-1 systemd-networkd[501]: eth0: Gained carrier"
+     }
+    ],
+    "next_steps": [
+     "Inspect api-1 eth0 interface and switch port for errors, cable, or NIC fault; check for recurring carrier loss."
+    ]
+   },
+   "result": {
+    "accepted": true,
+    "ticket_number": 1
+   }
+  }
+ ],
+ "tool_calls": 4,
+ "final_message": "Ticket 1 filed for the network fault between api-1 and db-1; staging and certificate alerts were excluded as noise.",
+ "latency_s": 50.82,
+ "tokens_in": 15465,
+ "tokens_out": 2737,
+ "cost_usd": 0.0,
+ "error": null
+}

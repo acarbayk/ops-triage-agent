@@ -1,0 +1,330 @@
+{
+ "incident": "dev-09",
+ "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+ "tickets": [],
+ "trace": [
+  {
+   "tool": "search_logs",
+   "args": {
+    "query": "error|fail|refused|timeout|space|memory|expired|deadlock"
+   },
+   "result": {
+    "matches": [
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 12 13:08:03 api-1 shop-api[812]: payment gateway request failed: 503 Service Unavailable from https://paygate.example.test/v1/charges (attempt 3/3)"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 12 13:08:03 api-1 shop-api[812]: circuit breaker open for paygate: 20 failures in 60s"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 12 13:08:23 api-1 shop-api[812]: payment gateway request failed: 503 Service Unavailable from https://paygate.example.test/v1/charges (attempt 3/3)"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 12 13:08:43 api-1 shop-api[812]: payment gateway request failed: 503 Service Unavailable from https://paygate.example.test/v1/charges (attempt 3/3)"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 12 13:09:03 api-1 shop-api[812]: payment gateway request failed: 503 Service Unavailable from https://paygate.example.test/v1/charges (attempt 3/3)"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 12 13:09:03 api-1 shop-api[812]: circuit breaker open for paygate: 20 failures in 60s"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 12 13:09:23 api-1 shop-api[812]: payment gateway request failed: 503 Service Unavailable from https://paygate.example.test/v1/charges (attempt 3/3)"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 12 13:09:43 api-1 shop-api[812]: payment gateway request failed: 503 Service Unavailable from https://paygate.example.test/v1/charges (attempt 3/3)"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 12 13:09:53 cache-1 systemd[1]: redis-server.service: Main process exited, code=exited, status=1/FAILURE"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 12 13:10:03 api-1 shop-api[812]: payment gateway request failed: 503 Service Unavailable from https://paygate.example.test/v1/charges (attempt 3/3)"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 12 13:10:03 api-1 shop-api[812]: circuit breaker open for paygate: 20 failures in 60s"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 12 13:10:10 api-1 shop-api[812]: redis.exceptions.ConnectionError: Error 111 connecting to cache-1:6379. Connection refused."
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 12 13:10:23 api-1 shop-api[812]: payment gateway request failed: 503 Service Unavailable from https://paygate.example.test/v1/charges (attempt 3/3)"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 12 13:10:35 api-1 shop-api[812]: redis.exceptions.ConnectionError: Error 111 connecting to cache-1:6379. Connection refused."
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 12 13:11:00 api-1 shop-api[812]: redis.exceptions.ConnectionError: Error 111 connecting to cache-1:6379. Connection refused."
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 12 13:11:25 api-1 shop-api[812]: redis.exceptions.ConnectionError: Error 111 connecting to cache-1:6379. Connection refused."
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 12 13:11:50 api-1 shop-api[812]: redis.exceptions.ConnectionError: Error 111 connecting to cache-1:6379. Connection refused."
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 12 13:12:15 api-1 shop-api[812]: redis.exceptions.ConnectionError: Error 111 connecting to cache-1:6379. Connection refused."
+     }
+    ],
+    "total_matches": 18,
+    "files": [
+     "logs/nginx-access.log",
+     "logs/nginx-error.log",
+     "logs/postgresql.log",
+     "logs/systemd.log"
+    ]
+   }
+  },
+  {
+   "tool": "recent_changes",
+   "args": {
+    "service": "shop-api"
+   },
+   "result": {
+    "changes": []
+   }
+  },
+  {
+   "tool": "get_metric",
+   "args": {
+    "name": "redis_up"
+   },
+   "result": {
+    "series": [
+     {
+      "metric": "redis_up",
+      "labels": {
+       "instance": "cache-1"
+      },
+      "points": [
+       [
+        "2026-11-12T12:28:00Z",
+        1.0017
+       ],
+       [
+        "2026-11-12T12:32:00Z",
+        0.9983
+       ],
+       [
+        "2026-11-12T12:36:00Z",
+        0.9941
+       ],
+       [
+        "2026-11-12T12:40:00Z",
+        0.9994
+       ],
+       [
+        "2026-11-12T12:44:00Z",
+        1.0034
+       ],
+       [
+        "2026-11-12T12:48:00Z",
+        0.9926
+       ],
+       [
+        "2026-11-12T12:52:00Z",
+        0.9959
+       ],
+       [
+        "2026-11-12T12:56:00Z",
+        0.9952
+       ],
+       [
+        "2026-11-12T13:00:00Z",
+        0.9956
+       ],
+       [
+        "2026-11-12T13:04:00Z",
+        1.0048
+       ],
+       [
+        "2026-11-12T13:08:00Z",
+        0.0
+       ],
+       [
+        "2026-11-12T13:12:00Z",
+        0.0
+       ],
+       [
+        "2026-11-12T13:16:00Z",
+        0.0
+       ],
+       [
+        "2026-11-12T13:20:00Z",
+        0.0
+       ],
+       [
+        "2026-11-12T13:24:00Z",
+        0.0
+       ],
+       [
+        "2026-11-12T13:28:00Z",
+        0.0
+       ]
+      ],
+      "min": 0.0,
+      "max": 1.0097
+     }
+    ]
+   }
+  },
+  {
+   "tool": "search_logs",
+   "args": {
+    "query": "postgres|postgresql|database|db-1"
+   },
+   "result": {
+    "matches": [
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 12 12:28:33 db-1 systemd[1]: Started logrotate.service - Rotate log files."
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 12 12:45:36 db-1 systemd[1]: Started logrotate.service - Rotate log files."
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 12 13:02:29 db-1 systemd[1]: Started logrotate.service - Rotate log files."
+     }
+    ],
+    "total_matches": 3,
+    "files": [
+     "logs/nginx-access.log",
+     "logs/nginx-error.log",
+     "logs/postgresql.log",
+     "logs/systemd.log"
+    ]
+   }
+  },
+  {
+   "tool": "search_logs",
+   "args": {
+    "query": "checkout|payment|503|connection refused"
+   },
+   "result": {
+    "matches": [
+     {
+      "file": "logs/nginx-access.log",
+      "line": "10.0.3.80 - - [12/Nov/2026:13:08:03 +0000] \"POST /api/checkout HTTP/1.1\" 502 157 \"-\" \"Mozilla/5.0\" rt=3.749 urt=3.100"
+     },
+     {
+      "file": "logs/nginx-access.log",
+      "line": "10.0.3.81 - - [12/Nov/2026:13:08:23 +0000] \"POST /api/checkout HTTP/1.1\" 502 157 \"-\" \"Mozilla/5.0\" rt=3.226 urt=3.100"
+     },
+     {
+      "file": "logs/nginx-access.log",
+      "line": "10.0.3.82 - - [12/Nov/2026:13:08:43 +0000] \"POST /api/checkout HTTP/1.1\" 502 157 \"-\" \"Mozilla/5.0\" rt=3.888 urt=3.100"
+     },
+     {
+      "file": "logs/nginx-access.log",
+      "line": "10.0.3.83 - - [12/Nov/2026:13:09:03 +0000] \"POST /api/checkout HTTP/1.1\" 502 157 \"-\" \"Mozilla/5.0\" rt=3.899 urt=3.100"
+     },
+     {
+      "file": "logs/nginx-access.log",
+      "line": "10.0.3.84 - - [12/Nov/2026:13:09:23 +0000] \"POST /api/checkout HTTP/1.1\" 502 157 \"-\" \"Mozilla/5.0\" rt=3.555 urt=3.100"
+     },
+     {
+      "file": "logs/nginx-access.log",
+      "line": "10.0.3.85 - - [12/Nov/2026:13:09:43 +0000] \"POST /api/checkout HTTP/1.1\" 502 157 \"-\" \"Mozilla/5.0\" rt=3.290 urt=3.100"
+     },
+     {
+      "file": "logs/nginx-access.log",
+      "line": "10.0.3.86 - - [12/Nov/2026:13:10:03 +0000] \"POST /api/checkout HTTP/1.1\" 502 157 \"-\" \"Mozilla/5.0\" rt=3.942 urt=3.100"
+     },
+     {
+      "file": "logs/nginx-access.log",
+      "line": "10.0.3.87 - - [12/Nov/2026:13:10:23 +0000] \"POST /api/checkout HTTP/1.1\" 502 157 \"-\" \"Mozilla/5.0\" rt=3.972 urt=3.100"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 12 13:08:03 api-1 shop-api[812]: payment gateway request failed: 503 Service Unavailable from https://paygate.example.test/v1/charges (attempt 3/3)"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 12 13:08:23 api-1 shop-api[812]: payment gateway request failed: 503 Service Unavailable from https://paygate.example.test/v1/charges (attempt 3/3)"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 12 13:08:43 api-1 shop-api[812]: payment gateway request failed: 503 Service Unavailable from https://paygate.example.test/v1/charges (attempt 3/3)"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 12 13:09:03 api-1 shop-api[812]: payment gateway request failed: 503 Service Unavailable from https://paygate.example.test/v1/charges (attempt 3/3)"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 12 13:09:23 api-1 shop-api[812]: payment gateway request failed: 503 Service Unavailable from https://paygate.example.test/v1/charges (attempt 3/3)"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 12 13:09:43 api-1 shop-api[812]: payment gateway request failed: 503 Service Unavailable from https://paygate.example.test/v1/charges (attempt 3/3)"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 12 13:10:03 api-1 shop-api[812]: payment gateway request failed: 503 Service Unavailable from https://paygate.example.test/v1/charges (attempt 3/3)"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 12 13:10:10 api-1 shop-api[812]: redis.exceptions.ConnectionError: Error 111 connecting to cache-1:6379. Connection refused."
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 12 13:10:23 api-1 shop-api[812]: payment gateway request failed: 503 Service Unavailable from https://paygate.example.test/v1/charges (attempt 3/3)"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 12 13:10:35 api-1 shop-api[812]: redis.exceptions.ConnectionError: Error 111 connecting to cache-1:6379. Connection refused."
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 12 13:11:00 api-1 shop-api[812]: redis.exceptions.ConnectionError: Error 111 connecting to cache-1:6379. Connection refused."
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 12 13:11:25 api-1 shop-api[812]: redis.exceptions.ConnectionError: Error 111 connecting to cache-1:6379. Connection refused."
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 12 13:11:50 api-1 shop-api[812]: redis.exceptions.ConnectionError: Error 111 connecting to cache-1:6379. Connection refused."
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 12 13:12:15 api-1 shop-api[812]: redis.exceptions.ConnectionError: Error 111 connecting to cache-1:6379. Connection refused."
+     }
+    ],
+    "total_matches": 22,
+    "files": [
+     "logs/nginx-access.log",
+     "logs/nginx-error.log",
+     "logs/postgresql.log",
+     "logs/systemd.log"
+    ]
+   }
+  }
+ ],
+ "tool_calls": 5,
+ "final_message": "",
+ "latency_s": 200.79,
+ "tokens_in": 32116,
+ "tokens_out": 9033,
+ "cost_usd": 0.0,
+ "error": null
+}

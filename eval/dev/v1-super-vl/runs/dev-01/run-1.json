@@ -1,0 +1,305 @@
+{
+ "incident": "dev-01",
+ "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+ "tickets": [
+  {
+   "title": "db-1 PostgreSQL disk full causing write failures and API errors",
+   "severity": "P1",
+   "services": [
+    "postgres",
+    "shop-api"
+   ],
+   "start_time": "2026-11-04T03:12:00Z",
+   "alerts": [
+    "c48aa21da2aa6434",
+    "f6b464487d3850c2",
+    "1cbeb3aaa211b34f"
+   ],
+   "cause": "disk_full",
+   "cause_summary": "The /var/lib/postgresql filesystem on db-1 filled to ~1%, causing PostgreSQL write failures and downstream shop-api 5xx errors.",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "logs/postgresql.log",
+     "line": "2026-11-04 03:12:12.000 UTC [3188] shop@shopdb ERROR:  could not extend file \"base/16384/16402\": No space left on device"
+    },
+    {
+     "file": "logs/postgresql.log",
+     "line": "2026-11-04 03:13:02.000 UTC [1204] PANIC:  could not write to file \"pg_wal/xlogtemp.1204\": No space left on device"
+    }
+   ],
+   "next_steps": [
+    "Free disk space on db-1 /var/lib/postgresql (remove old WAL segments, logs, or backups) to restore PostgreSQL writes.",
+    "Monitor node_filesystem_avail_ratio on db-1 until it stabilizes above a safe threshold.",
+    "Verify shop-api 5xx rate returns to normal after PostgreSQL recovers.",
+    "Add/adjust disk usage alerting and plan capacity increase for db-1 storage."
+   ]
+  }
+ ],
+ "trace": [
+  {
+   "tool": "search_logs",
+   "args": {
+    "query": "No space left|DiskSpaceCritical|write.*fail",
+    "file": "postgresql"
+   },
+   "result": {
+    "matches": [
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-04 03:12:12.000 UTC [3188] shop@shopdb ERROR:  could not extend file \"base/16384/16402\": No space left on device"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-04 03:13:02.000 UTC [1204] PANIC:  could not write to file \"pg_wal/xlogtemp.1204\": No space left on device"
+     }
+    ],
+    "total_matches": 2,
+    "files": [
+     "logs/nginx-access.log",
+     "logs/nginx-error.log",
+     "logs/postgresql.log",
+     "logs/systemd.log"
+    ]
+   }
+  },
+  {
+   "tool": "search_logs",
+   "args": {
+    "query": "No space left|cannot write|read-only",
+    "file": "nginx-error"
+   },
+   "result": {
+    "matches": [],
+    "total_matches": 0,
+    "files": [
+     "logs/nginx-access.log",
+     "logs/nginx-error.log",
+     "logs/postgresql.log",
+     "logs/systemd.log"
+    ]
+   }
+  },
+  {
+   "tool": "get_metric",
+   "args": {
+    "name": "disk",
+    "instance": "db-1"
+   },
+   "result": {
+    "error": "no metric matching disk",
+    "available": [
+     "http_requests_5xx_ratio",
+     "node_filesystem_avail_ratio",
+     "node_swap_used_ratio",
+     "up"
+    ]
+   }
+  },
+  {
+   "tool": "recent_changes",
+   "args": {
+    "service": "postgres"
+   },
+   "result": {
+    "changes": []
+   }
+  },
+  {
+   "tool": "search_logs",
+   "args": {
+    "query": "5xx|connection refused|database error",
+    "file": "nginx-error"
+   },
+   "result": {
+    "matches": [],
+    "total_matches": 0,
+    "files": [
+     "logs/nginx-access.log",
+     "logs/nginx-error.log",
+     "logs/postgresql.log",
+     "logs/systemd.log"
+    ]
+   }
+  },
+  {
+   "tool": "get_metric",
+   "args": {
+    "name": "node_filesystem_avail_ratio",
+    "instance": "db-1"
+   },
+   "result": {
+    "series": [
+     {
+      "metric": "node_filesystem_avail_ratio",
+      "labels": {
+       "instance": "db-1",
+       "mountpoint": "/var/lib/postgresql"
+      },
+      "points": [
+       [
+        "2026-11-04T02:32:00Z",
+        0.2088
+       ],
+       [
+        "2026-11-04T02:36:00Z",
+        0.2082
+       ],
+       [
+        "2026-11-04T02:40:00Z",
+        0.2117
+       ],
+       [
+        "2026-11-04T02:44:00Z",
+        0.1972
+       ],
+       [
+        "2026-11-04T02:48:00Z",
+        0.1701
+       ],
+       [
+        "2026-11-04T02:52:00Z",
+        0.1443
+       ],
+       [
+        "2026-11-04T02:56:00Z",
+        0.1157
+       ],
+       [
+        "2026-11-04T03:00:00Z",
+        0.0896
+       ],
+       [
+        "2026-11-04T03:04:00Z",
+        0.0635
+       ],
+       [
+        "2026-11-04T03:08:00Z",
+        0.0366
+       ],
+       [
+        "2026-11-04T03:12:00Z",
+        0.0101
+       ],
+       [
+        "2026-11-04T03:16:00Z",
+        0.01
+       ],
+       [
+        "2026-11-04T03:20:00Z",
+        0.0099
+       ],
+       [
+        "2026-11-04T03:24:00Z",
+        0.01
+       ],
+       [
+        "2026-11-04T03:28:00Z",
+        0.01
+       ],
+       [
+        "2026-11-04T03:32:00Z",
+        0.0101
+       ]
+      ],
+      "min": 0.0099,
+      "max": 0.2117
+     }
+    ]
+   }
+  },
+  {
+   "tool": "get_metric",
+   "args": {
+    "name": "http_requests_5xx_ratio",
+    "instance": "api-1"
+   },
+   "result": {
+    "error": "investigation budget used up; call submit_ticket now"
+   }
+  },
+  {
+   "tool": "submit_ticket",
+   "args": {
+    "title": "db-1 PostgreSQL disk full causing write failures and API errors",
+    "severity": "P1",
+    "services": [
+     "postgres",
+     "shop-api"
+    ],
+    "start_time": "2026-11-04T03:12:00Z",
+    "alerts": [
+     "c48aa21da2aa6434",
+     "f6b464487d3850c2",
+     "1cbeb3aaa211b34f"
+    ],
+    "cause": "disk_full",
+    "cause_summary": "The /var/lib/postgresql filesystem on db-1 filled to ~1%, causing PostgreSQL write failures and downstream shop-api 5xx errors.",
+    "confidence": 0.95,
+    "evidence": [
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-04 03:12:12.000 UTC [3188] shop@shopdb ERROR:  could not extend file \"base/16384/16402\": No space left on device"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-04 03:13:02.000 UTC [1204] PANIC:  could not write to file \"pg_wal/xlogtemp.1204\": No space left on device"
+     }
+    ],
+    "next_steps": "[\"Free disk space on db-1 /var/lib/postgresql (remove old WAL segments, logs, or backups) to restore PostgreSQL writes.\"], [\"Monitor node_filesystem_avail_ratio on db-1 until it stabilizes above a safe threshold.\"], [\"Verify shop-api 5xx rate returns to normal after PostgreSQL recovers.\"], [\"Add/adjust disk usage alerting and plan capacity increase for db-1 storage.\"]"
+   },
+   "result": {
+    "accepted": false,
+    "errors": [
+     "next_steps: Input should be a valid list"
+    ]
+   }
+  },
+  {
+   "tool": "submit_ticket",
+   "args": {
+    "title": "db-1 PostgreSQL disk full causing write failures and API errors",
+    "severity": "P1",
+    "services": [
+     "postgres",
+     "shop-api"
+    ],
+    "start_time": "2026-11-04T03:12:00Z",
+    "alerts": [
+     "c48aa21da2aa6434",
+     "f6b464487d3850c2",
+     "1cbeb3aaa211b34f"
+    ],
+    "cause": "disk_full",
+    "cause_summary": "The /var/lib/postgresql filesystem on db-1 filled to ~1%, causing PostgreSQL write failures and downstream shop-api 5xx errors.",
+    "confidence": 0.95,
+    "evidence": [
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-04 03:12:12.000 UTC [3188] shop@shopdb ERROR:  could not extend file \"base/16384/16402\": No space left on device"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-04 03:13:02.000 UTC [1204] PANIC:  could not write to file \"pg_wal/xlogtemp.1204\": No space left on device"
+     }
+    ],
+    "next_steps": [
+     "Free disk space on db-1 /var/lib/postgresql (remove old WAL segments, logs, or backups) to restore PostgreSQL writes.",
+     "Monitor node_filesystem_avail_ratio on db-1 until it stabilizes above a safe threshold.",
+     "Verify shop-api 5xx rate returns to normal after PostgreSQL recovers.",
+     "Add/adjust disk usage alerting and plan capacity increase for db-1 storage."
+    ]
+   },
+   "result": {
+    "accepted": true,
+    "ticket_number": 1
+   }
+  }
+ ],
+ "tool_calls": 8,
+ "latency_s": 38.22,
+ "tokens_in": 12323,
+ "tokens_out": 2254,
+ "cost_usd": 0.0,
+ "error": null
+}

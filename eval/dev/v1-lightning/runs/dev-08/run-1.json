@@ -1,0 +1,59 @@
+{
+ "incident": "dev-08",
+ "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+ "tickets": [],
+ "trace": [
+  {
+   "tool": "search_logs",
+   "args": {
+    "query": "internal.example.test",
+    "file": "nginx-error"
+   },
+   "result": {
+    "matches": [
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/11 02:15:04 [error] 902#902: *9700 payments.internal.example.test could not be resolved (2: Server failure), client: 10.0.3.70, server: shop.example.test, request: \"POST /api/checkout HTTP/1.1\""
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/11 02:15:29 [error] 902#902: *9701 payments.internal.example.test could not be resolved (2: Server failure), client: 10.0.3.71, server: shop.example.test, request: \"POST /api/checkout HTTP/1.1\""
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/11 02:15:54 [error] 902#902: *9702 payments.internal.example.test could not be resolved (2: Server failure), client: 10.0.3.72, server: shop.example.test, request: \"POST /api/checkout HTTP/1.1\""
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/11 02:16:19 [error] 902#902: *9703 payments.internal.example.test could not be resolved (2: Server failure), client: 10.0.3.73, server: shop.example.test, request: \"POST /api/checkout HTTP/1.1\""
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/11 02:16:44 [error] 902#902: *9704 payments.internal.example.test could not be resolved (2: Server failure), client: 10.0.3.74, server: shop.example.test, request: \"POST /api/checkout HTTP/1.1\""
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/11 02:17:09 [error] 902#902: *9705 payments.internal.example.test could not be resolved (2: Server failure), client: 10.0.3.75, server: shop.example.test, request: \"POST /api/checkout HTTP/1.1\""
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/11 02:17:34 [error] 902#902: *9706 payments.internal.example.test could not be resolved (2: Server failure), client: 10.0.3.76, server: shop.example.test, request: \"POST /api/checkout HTTP/1.1\""
+     }
+    ],
+    "total_matches": 7,
+    "files": [
+     "logs/nginx-access.log",
+     "logs/nginx-error.log",
+     "logs/postgresql.log",
+     "logs/systemd.log"
+    ]
+   }
+  }
+ ],
+ "tool_calls": 1,
+ "latency_s": 22.34,
+ "tokens_in": 2258,
+ "tokens_out": 647,
+ "cost_usd": 0.0,
+ "error": "RateLimitError: Error code: 429"
+}

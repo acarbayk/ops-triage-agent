@@ -1,0 +1,409 @@
+{
+ "incident": "dev-10",
+ "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+ "tickets": [
+  {
+   "title": "Network loss and latency between api-1 and db-1 degrading shop-api",
+   "severity": "P2",
+   "services": [
+    "shop-api",
+    "network",
+    "blackbox"
+   ],
+   "start_time": "2026-11-13T21:47:00Z",
+   "alerts": [
+    "a4e5e3fdb92bfc95",
+    "9e423113f42228cf",
+    "3cc3adf228019a3c"
+   ],
+   "cause": "network_loss_or_latency",
+   "cause_summary": "Packet loss between api-1 and db-1 rose from 0% to ~34% and RTT from ~0.6ms to ~820ms at 21:47Z, causing DB probe and API latency alerts.",
+   "confidence": 0.9,
+   "evidence": [
+    {
+     "file": "metrics/network_packet_loss_ratio",
+     "line": "2026-11-13T21:47:00Z 0.2274, 2026-11-13T21:51:00Z 0.3424 (path: api-1->db-1)"
+    },
+    {
+     "file": "metrics/network_rtt_ms",
+     "line": "2026-11-13T21:47:00Z 544.4378ms, 2026-11-13T21:51:00Z 826.5445ms (path: api-1->db-1, baseline ~0.6ms)"
+    }
+   ],
+   "next_steps": [
+    "Check network interface and switch port errors on api-1 and db-1",
+    "Inspect routing and firewall rules between api-1 and db-1",
+    "Contact network team to investigate packet loss on the api-1->db-1 path",
+    "Monitor shop-api error rates and failover to replica DB if available"
+   ]
+  }
+ ],
+ "trace": [
+  {
+   "tool": "search_logs",
+   "args": {
+    "query": "packet loss|Network is unreachable|Connection timed out|No route to host",
+    "file": "nginx-error"
+   },
+   "result": {
+    "matches": [],
+    "total_matches": 0,
+    "files": [
+     "logs/nginx-access.log",
+     "logs/nginx-error.log",
+     "logs/postgresql.log",
+     "logs/systemd.log"
+    ]
+   }
+  },
+  {
+   "tool": "search_logs",
+   "args": {
+    "query": "timeout|latency|connection refused",
+    "file": "postgresql"
+   },
+   "result": {
+    "matches": [],
+    "total_matches": 0,
+    "files": [
+     "logs/nginx-access.log",
+     "logs/nginx-error.log",
+     "logs/postgresql.log",
+     "logs/systemd.log"
+    ]
+   }
+  },
+  {
+   "tool": "recent_changes",
+   "args": {},
+   "result": {
+    "changes": [
+     {
+      "time": "2026-11-12T02:49:00Z",
+      "type": "config",
+      "service": "grafana",
+      "description": "Update dashboard folder permissions",
+      "author": "a.kaya"
+     },
+     {
+      "time": "2026-11-13T06:47:00Z",
+      "type": "deploy",
+      "service": "docs-site",
+      "description": "Deploy docs-site v0.9.4",
+      "author": "pipeline"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "get_metric",
+   "args": {
+    "name": "network"
+   },
+   "result": {
+    "series": [
+     {
+      "metric": "network_packet_loss_ratio",
+      "labels": {
+       "path": "api-1->db-1"
+      },
+      "points": [
+       [
+        "2026-11-13T21:07:00Z",
+        0.0
+       ],
+       [
+        "2026-11-13T21:11:00Z",
+        0.0
+       ],
+       [
+        "2026-11-13T21:15:00Z",
+        0.0
+       ],
+       [
+        "2026-11-13T21:19:00Z",
+        0.0
+       ],
+       [
+        "2026-11-13T21:23:00Z",
+        0.0
+       ],
+       [
+        "2026-11-13T21:27:00Z",
+        0.0
+       ],
+       [
+        "2026-11-13T21:31:00Z",
+        0.0
+       ],
+       [
+        "2026-11-13T21:35:00Z",
+        0.0
+       ],
+       [
+        "2026-11-13T21:39:00Z",
+        0.0
+       ],
+       [
+        "2026-11-13T21:43:00Z",
+        0.0
+       ],
+       [
+        "2026-11-13T21:47:00Z",
+        0.2274
+       ],
+       [
+        "2026-11-13T21:51:00Z",
+        0.3424
+       ],
+       [
+        "2026-11-13T21:55:00Z",
+        0.338
+       ],
+       [
+        "2026-11-13T21:59:00Z",
+        0.3376
+       ],
+       [
+        "2026-11-13T22:03:00Z",
+        0.3401
+       ],
+       [
+        "2026-11-13T22:07:00Z",
+        0.3407
+       ]
+      ],
+      "min": 0.0,
+      "max": 0.3426
+     },
+     {
+      "metric": "network_rtt_ms",
+      "labels": {
+       "path": "api-1->db-1"
+      },
+      "points": [
+       [
+        "2026-11-13T21:07:00Z",
+        0.6006
+       ],
+       [
+        "2026-11-13T21:11:00Z",
+        0.5979
+       ],
+       [
+        "2026-11-13T21:15:00Z",
+        0.606
+       ],
+       [
+        "2026-11-13T21:19:00Z",
+        0.5979
+       ],
+       [
+        "2026-11-13T21:23:00Z",
+        0.5995
+       ],
+       [
+        "2026-11-13T21:27:00Z",
+        0.6054
+       ],
+       [
+        "2026-11-13T21:31:00Z",
+        0.5972
+       ],
+       [
+        "2026-11-13T21:35:00Z",
+        0.5945
+       ],
+       [
+        "2026-11-13T21:39:00Z",
+        0.6019
+       ],
+       [
+        "2026-11-13T21:43:00Z",
+        0.6039
+       ],
+       [
+        "2026-11-13T21:47:00Z",
+        544.4378
+       ],
+       [
+        "2026-11-13T21:51:00Z",
+        826.5445
+       ],
+       [
+        "2026-11-13T21:55:00Z",
+        819.6365
+       ],
+       [
+        "2026-11-13T21:59:00Z",
+        822.48
+       ],
+       [
+        "2026-11-13T22:03:00Z",
+        812.4752
+       ],
+       [
+        "2026-11-13T22:07:00Z",
+        815.8274
+       ]
+      ],
+      "min": 0.5945,
+      "max": 826.5445
+     }
+    ]
+   }
+  },
+  {
+   "tool": "search_logs",
+   "args": {
+    "query": "db-1|api-1|timeout|unreachable",
+    "file": "nginx-access"
+   },
+   "result": {
+    "matches": [],
+    "total_matches": 0,
+    "files": [
+     "logs/nginx-access.log",
+     "logs/nginx-error.log",
+     "logs/postgresql.log",
+     "logs/systemd.log"
+    ]
+   }
+  },
+  {
+   "tool": "search_logs",
+   "args": {
+    "query": "connect|failed|error|fail",
+    "file": "systemd"
+   },
+   "result": {
+    "matches": [],
+    "total_matches": 0,
+    "files": [
+     "logs/nginx-access.log",
+     "logs/nginx-error.log",
+     "logs/postgresql.log",
+     "logs/systemd.log"
+    ]
+   }
+  },
+  {
+   "tool": "search_logs",
+   "args": {
+    "query": "error|fail|timeout|latency|slow",
+    "file": "nginx-error"
+   },
+   "result": {
+    "error": "investigation budget used up; call submit_ticket now"
+   }
+  },
+  {
+   "tool": "search_logs",
+   "args": {
+    "query": "POST|GET|500|502|503|504",
+    "file": "nginx-access"
+   },
+   "result": {
+    "error": "investigation budget used up; call submit_ticket now"
+   }
+  },
+  {
+   "tool": "search_logs",
+   "args": {
+    "query": "connection|network|packet|drop|retransmit"
+   },
+   "result": {
+    "error": "investigation budget used up; call submit_ticket now"
+   }
+  },
+  {
+   "tool": "submit_ticket",
+   "args": {
+    "title": "Network loss and latency between api-1 and db-1 degrading shop-api",
+    "severity": "P2",
+    "services": [
+     "shop-api",
+     "network",
+     "blackbox"
+    ],
+    "start_time": "2026-11-13T21:47:00Z",
+    "alerts": [
+     "a4e5e3fdb92bfc95",
+     "9e423113f42228cf",
+     "3cc3adf228019a3c"
+    ],
+    "cause": "network_loss_or_latency",
+    "cause_summary": "Packet loss between api-1 and db-1 rose from 0% to ~34% and RTT from ~0.6ms to ~820ms at 21:47Z, causing DB probe and API latency alerts.",
+    "confidence": 0.9,
+    "evidence": [],
+    "next_steps": [
+     "Check network interface and switch port errors on api-1 and db-1",
+     "Inspect routing and firewall rules between api-1 and db-1",
+     "Contact network team to investigate packet loss on the api-1->db-1 path",
+     "Monitor shop-api error rates and failover to replica DB if available"
+    ]
+   },
+   "result": {
+    "accepted": false,
+    "errors": [
+     "evidence: List should have at least 1 item after validation, not 0"
+    ]
+   }
+  },
+  {
+   "tool": "search_logs",
+   "args": {
+    "query": "21:47"
+   },
+   "result": {
+    "error": "investigation budget used up; call submit_ticket now"
+   }
+  },
+  {
+   "tool": "submit_ticket",
+   "args": {
+    "title": "Network loss and latency between api-1 and db-1 degrading shop-api",
+    "severity": "P2",
+    "services": [
+     "shop-api",
+     "network",
+     "blackbox"
+    ],
+    "start_time": "2026-11-13T21:47:00Z",
+    "alerts": [
+     "a4e5e3fdb92bfc95",
+     "9e423113f42228cf",
+     "3cc3adf228019a3c"
+    ],
+    "cause": "network_loss_or_latency",
+    "cause_summary": "Packet loss between api-1 and db-1 rose from 0% to ~34% and RTT from ~0.6ms to ~820ms at 21:47Z, causing DB probe and API latency alerts.",
+    "confidence": 0.9,
+    "evidence": [
+     {
+      "file": "metrics/network_packet_loss_ratio",
+      "line": "2026-11-13T21:47:00Z 0.2274, 2026-11-13T21:51:00Z 0.3424 (path: api-1->db-1)"
+     },
+     {
+      "file": "metrics/network_rtt_ms",
+      "line": "2026-11-13T21:47:00Z 544.4378ms, 2026-11-13T21:51:00Z 826.5445ms (path: api-1->db-1, baseline ~0.6ms)"
+     }
+    ],
+    "next_steps": [
+     "Check network interface and switch port errors on api-1 and db-1",
+     "Inspect routing and firewall rules between api-1 and db-1",
+     "Contact network team to investigate packet loss on the api-1->db-1 path",
+     "Monitor shop-api error rates and failover to replica DB if available"
+    ]
+   },
+   "result": {
+    "accepted": true,
+    "ticket_number": 1
+   }
+  }
+ ],
+ "tool_calls": 8,
+ "latency_s": 171.63,
+ "tokens_in": 27903,
+ "tokens_out": 7264,
+ "cost_usd": 0.0,
+ "error": null
+}

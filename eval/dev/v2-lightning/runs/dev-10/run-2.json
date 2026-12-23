@@ -1,0 +1,326 @@
+{
+ "incident": "dev-10",
+ "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+ "tickets": [],
+ "trace": [
+  {
+   "tool": "search_logs",
+   "args": {
+    "query": "packet loss|DbProbeLatency|ApiLatencyHigh"
+   },
+   "result": {
+    "matches": [],
+    "total_matches": 0,
+    "files": [
+     "logs/nginx-access.log",
+     "logs/nginx-error.log",
+     "logs/postgresql.log",
+     "logs/systemd.log"
+    ]
+   }
+  },
+  {
+   "tool": "search_logs",
+   "args": {
+    "query": "error|fail|timeout|refused"
+   },
+   "result": {
+    "matches": [],
+    "total_matches": 0,
+    "files": [
+     "logs/nginx-access.log",
+     "logs/nginx-error.log",
+     "logs/postgresql.log",
+     "logs/systemd.log"
+    ]
+   }
+  },
+  {
+   "tool": "recent_changes",
+   "args": {
+    "service": "shop-api"
+   },
+   "result": {
+    "changes": []
+   }
+  },
+  {
+   "tool": "get_metric",
+   "args": {
+    "name": "network_packet_loss"
+   },
+   "result": {
+    "series": [
+     {
+      "metric": "network_packet_loss_ratio",
+      "labels": {
+       "path": "api-1->db-1"
+      },
+      "points": [
+       [
+        "2026-11-13T21:07:00Z",
+        0.0
+       ],
+       [
+        "2026-11-13T21:11:00Z",
+        0.0
+       ],
+       [
+        "2026-11-13T21:15:00Z",
+        0.0
+       ],
+       [
+        "2026-11-13T21:19:00Z",
+        0.0
+       ],
+       [
+        "2026-11-13T21:23:00Z",
+        0.0
+       ],
+       [
+        "2026-11-13T21:27:00Z",
+        0.0
+       ],
+       [
+        "2026-11-13T21:31:00Z",
+        0.0
+       ],
+       [
+        "2026-11-13T21:35:00Z",
+        0.0
+       ],
+       [
+        "2026-11-13T21:39:00Z",
+        0.0
+       ],
+       [
+        "2026-11-13T21:43:00Z",
+        0.0
+       ],
+       [
+        "2026-11-13T21:47:00Z",
+        0.2274
+       ],
+       [
+        "2026-11-13T21:51:00Z",
+        0.3424
+       ],
+       [
+        "2026-11-13T21:55:00Z",
+        0.338
+       ],
+       [
+        "2026-11-13T21:59:00Z",
+        0.3376
+       ],
+       [
+        "2026-11-13T22:03:00Z",
+        0.3401
+       ],
+       [
+        "2026-11-13T22:07:00Z",
+        0.3407
+       ]
+      ],
+      "min": 0.0,
+      "max": 0.3426
+     }
+    ]
+   }
+  },
+  {
+   "tool": "search_logs",
+   "args": {
+    "query": "db-1|connection|timeout"
+   },
+   "result": {
+    "matches": [
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-13 21:47:02.000 UTC [7000] LOG:  could not receive data from client: Connection timed out"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-13 21:47:02.000 UTC [7000] shop@shopdb LOG:  unexpected EOF on client connection with an open transaction"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-13 21:47:24.000 UTC [7001] LOG:  could not receive data from client: Connection timed out"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-13 21:47:24.000 UTC [7001] shop@shopdb LOG:  unexpected EOF on client connection with an open transaction"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-13 21:47:46.000 UTC [7002] LOG:  could not receive data from client: Connection timed out"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-13 21:47:46.000 UTC [7002] shop@shopdb LOG:  unexpected EOF on client connection with an open transaction"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-13 21:48:08.000 UTC [7003] LOG:  could not receive data from client: Connection timed out"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-13 21:48:08.000 UTC [7003] shop@shopdb LOG:  unexpected EOF on client connection with an open transaction"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-13 21:48:30.000 UTC [7004] LOG:  could not receive data from client: Connection timed out"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-13 21:48:30.000 UTC [7004] shop@shopdb LOG:  unexpected EOF on client connection with an open transaction"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-13 21:48:52.000 UTC [7005] LOG:  could not receive data from client: Connection timed out"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-13 21:48:52.000 UTC [7005] shop@shopdb LOG:  unexpected EOF on client connection with an open transaction"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 13 21:07:36 db-1 systemd[1]: Started logrotate.service - Rotate log files."
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 13 21:24:56 db-1 systemd[1]: Started logrotate.service - Rotate log files."
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 13 21:41:29 db-1 systemd[1]: Started logrotate.service - Rotate log files."
+     }
+    ],
+    "total_matches": 15,
+    "files": [
+     "logs/nginx-access.log",
+     "logs/nginx-error.log",
+     "logs/postgresql.log",
+     "logs/systemd.log"
+    ]
+   }
+  },
+  {
+   "tool": "search_logs",
+   "args": {
+    "query": "shop-api|api-1.*error|latency"
+   },
+   "result": {
+    "matches": [],
+    "total_matches": 0,
+    "files": [
+     "logs/nginx-access.log",
+     "logs/nginx-error.log",
+     "logs/postgresql.log",
+     "logs/systemd.log"
+    ]
+   }
+  },
+  {
+   "tool": "submit_ticket",
+   "args": {
+    "title": "Network packet loss between api-1 and db-1 causing database timeouts and shop-api latency",
+    "severity": "P2",
+    "services": [
+     "shop-api",
+     "network"
+    ],
+    "start_time": "2026-11-13T21:47:00Z",
+    "alerts": [
+     "a4e5e3fdb92bfc95",
+     "9e423113f42228cf",
+     "3cc3adf228019a3c"
+    ],
+    "cause": "network_loss_or_latency",
+    "cause_summary": "Packet loss above 20% between api-1 and db-1 is causing database connection timeouts and elevated latency across shop-api",
+    "confidence": 0.85,
+    "evidence": [
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-13 21:47:02.000 UTC [7000] LOG: could not receive data from client: Connection timed out"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-13 21:47:02.000 UTC [7000] shop@shopdb LOG: unexpected EOF on client connection with an open transaction"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-13 21:47:24.000 UTC [7001] LOG: could not receive data from client: Connection timed out"
+     }
+    ],
+    "next_steps": [
+     "Investigate network infrastructure (routers, switches, links) between api-1 and db-1 for saturation or routing issues",
+     "Check and restore database connectivity, monitor latency and connection pool",
+     "If issue persists, consider failover or routing adjustment with network team",
+     "Implement additional network path monitoring to detect future path degradation",
+     "Review recent network changes or deployments that may have introduced the path issue"
+    ]
+   },
+   "result": {
+    "accepted": false,
+    "errors": [
+     "title: String should have at most 80 characters"
+    ]
+   }
+  },
+  {
+   "tool": "submit_ticket",
+   "args": {
+    "title": "Network packet loss between api-1 and db-1 causing DB timeouts and shop-api latency",
+    "severity": "P2",
+    "services": [
+     "shop-api",
+     "network"
+    ],
+    "start_time": "2026-11-13T21:47:00Z",
+    "alerts": [
+     "a4e5e3fdb92bfc95",
+     "9e423113f42228cf",
+     "3cc3adf228019a3c"
+    ],
+    "cause": "network_loss_or_latency",
+    "cause_summary": "Packet loss above 20% between api-1 and db-1 is causing database connection timeouts and elevated latency across shop-api",
+    "confidence": 0.85,
+    "evidence": [
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-13 21:47:02.000 UTC [7000] LOG: could not receive data from client: Connection timed out"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-13 21:47:02.000 UTC [7000] shop@shopdb LOG: unexpected EOF on client connection with an open transaction"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-13 21:47:24.000 UTC [7001] LOG: could not receive data from client: Connection timed out"
+     }
+    ],
+    "next_steps": [
+     "Investigate network infrastructure (routers, switches, links) between api-1 and db-1 for saturation or routing issues",
+     "Check and restore database connectivity, monitor latency and connection pool",
+     "If issue persists, consider failover or routing adjustment with network team",
+     "Implement additional network path monitoring to detect future path degradation",
+     "Review recent network changes or deployments that may have introduced the path issue"
+    ]
+   },
+   "result": {
+    "accepted": false,
+    "errors": [
+     "title: String should have at most 80 characters"
+    ]
+   }
+  }
+ ],
+ "tool_calls": 8,
+ "final_message": "",
+ "latency_s": 87.94,
+ "tokens_in": 26475,
+ "tokens_out": 5331,
+ "cost_usd": 0.0,
+ "error": null
+}

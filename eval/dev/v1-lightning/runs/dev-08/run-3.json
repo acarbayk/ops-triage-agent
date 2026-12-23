@@ -1,0 +1,12 @@
+{
+ "incident": "dev-08",
+ "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+ "tickets": [],
+ "trace": [],
+ "tool_calls": 0,
+ "latency_s": 8.62,
+ "tokens_in": 0,
+ "tokens_out": 0,
+ "cost_usd": 0.0,
+ "error": "RateLimitError: Error code: 429"
+}

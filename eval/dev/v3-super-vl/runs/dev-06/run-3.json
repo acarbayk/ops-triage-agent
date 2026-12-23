@@ -1,0 +1,258 @@
+{
+ "incident": "dev-06",
+ "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+ "tickets": [
+  {
+   "title": "shop-api v2.14.0 crashes on missing pricing_v3 module, breaking checkout",
+   "severity": "P1",
+   "services": [
+    "shop-api"
+   ],
+   "start_time": "2026-11-09T11:02:00Z",
+   "alerts": [
+    "772f1bfad0eeba59",
+    "3fbc0b576ca5821f"
+   ],
+   "cause": "bad_deploy_or_config_change",
+   "cause_summary": "Deploy of shop-api v2.14.0 at 10:59 UTC introduced a reference to a missing 'pricing_v3' module, causing the service to crash repeatedly and refuse connections, including to /api/checkout.",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "file": "logs/systemd.log",
+     "line": "Nov  9 11:02:05 api-1 shop-api[7100]: ModuleNotFoundError: No module named 'pricing_v3'"
+    },
+    {
+     "file": "logs/nginx-error.log",
+     "line": "2026/11/09 11:02:07 [error] 902#902: *8000 connect() failed (111: Connection refused) while reading response header from upstream, client: 10.0.3.60, server: shop.example.test, request: \"GET /api/cart HTTP/1.1\", upstream: \"http://10.0.2.5:8000/api/cart\", host: \"shop.example.test\""
+    },
+    {
+     "file": "logs/nginx-error.log",
+     "line": "2026/11/09 11:05:44 [error] 902#902: *8012 connect() failed (111: Connection refused) while reading response header from upstream, client: 10.0.3.25, server: shop.example.test, request: \"GET /api/checkout HTTP/1.1\", upstream: \"http://10.0.2.5:8000/api/checkout\", host: \"shop.example.test\""
+    }
+   ],
+   "next_steps": [
+    "Roll back shop-api to v2.13.2 immediately to restore checkout and ordering.",
+    "Verify the pricing_v3 module exists or fix the import in v2.14.0 before redeploying.",
+    "Monitor shop-api restarts and 5xx rate after rollback; confirm /api/checkout returns 200."
+   ]
+  }
+ ],
+ "trace": [
+  {
+   "tool": "search_logs",
+   "args": {
+    "query": "error|fail|refused|timeout|space|memory|expired|deadlock|panic|crash|OOM|5xx|connection"
+   },
+   "result": {
+    "matches": [
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/09 11:02:07 [error] 902#902: *8000 connect() failed (111: Connection refused) while reading response header from upstream, client: 10.0.3.60, server: shop.example.test, request: \"GET /api/cart HTTP/1.1\", upstream: \"http://10.0.2.5:8000/api/cart\", host: \"shop.example.test\""
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/09 11:03:06 [error] 902#902: *8003 connect() failed (111: Connection refused) while reading response header from upstream, client: 10.0.3.11, server: shop.example.test, request: \"GET /api/orders HTTP/1.1\", upstream: \"http://10.0.2.5:8000/api/orders\", host: \"shop.example.test\""
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/09 11:03:57 [error] 902#902: *8006 connect() failed (111: Connection refused) while reading response header from upstream, client: 10.0.3.32, server: shop.example.test, request: \"GET /api/cart HTTP/1.1\", upstream: \"http://10.0.2.5:8000/api/cart\", host: \"shop.example.test\""
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/09 11:04:56 [error] 902#902: *8009 connect() failed (111: Connection refused) while reading response header from upstream, client: 10.0.3.30, server: shop.example.test, request: \"GET /api/products HTTP/1.1\", upstream: \"http://10.0.2.5:8000/api/products\", host: \"shop.example.test\""
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/09 11:05:44 [error] 902#902: *8012 connect() failed (111: Connection refused) while reading response header from upstream, client: 10.0.3.25, server: shop.example.test, request: \"GET /api/checkout HTTP/1.1\", upstream: \"http://10.0.2.5:8000/api/checkout\", host: \"shop.example.test\""
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/09 11:06:37 [error] 902#902: *8015 connect() failed (111: Connection refused) while reading response header from upstream, client: 10.0.3.69, server: shop.example.test, request: \"GET /api/products HTTP/1.1\", upstream: \"http://10.0.2.5:8000/api/products\", host: \"shop.example.test\""
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  9 10:56:00 tools-1 kernel: swapped 12% of idle pages to disk; no memory pressure"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  9 11:02:05 api-1 shop-api[7100]: ModuleNotFoundError: No module named 'pricing_v3'"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  9 11:02:05 api-1 systemd[1]: shop-api.service: Main process exited, code=exited, status=1/FAILURE"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  9 11:02:50 api-1 shop-api[7101]: ModuleNotFoundError: No module named 'pricing_v3'"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  9 11:02:50 api-1 systemd[1]: shop-api.service: Main process exited, code=exited, status=1/FAILURE"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  9 11:03:35 api-1 shop-api[7102]: ModuleNotFoundError: No module named 'pricing_v3'"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  9 11:03:35 api-1 systemd[1]: shop-api.service: Main process exited, code=exited, status=1/FAILURE"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  9 11:04:20 api-1 shop-api[7103]: ModuleNotFoundError: No module named 'pricing_v3'"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  9 11:04:20 api-1 systemd[1]: shop-api.service: Main process exited, code=exited, status=1/FAILURE"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  9 11:05:05 api-1 shop-api[7104]: ModuleNotFoundError: No module named 'pricing_v3'"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  9 11:05:05 api-1 systemd[1]: shop-api.service: Main process exited, code=exited, status=1/FAILURE"
+     }
+    ],
+    "total_matches": 17,
+    "files": [
+     "logs/nginx-access.log",
+     "logs/nginx-error.log",
+     "logs/postgresql.log",
+     "logs/systemd.log"
+    ]
+   }
+  },
+  {
+   "tool": "recent_changes",
+   "args": {
+    "service": "shop-api"
+   },
+   "result": {
+    "changes": [
+     {
+      "time": "2026-11-09T10:59:00Z",
+      "type": "deploy",
+      "service": "shop-api",
+      "description": "Deploy shop-api v2.14.0 (was v2.13.2): new pricing module, ORDERS_SCHEMA=v3",
+      "author": "pipeline"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "read_runbook",
+   "args": {
+    "topic": "shop-api"
+   },
+   "result": {
+    "error": "no runbook shop-api",
+    "topics": [
+     "cpu-saturation",
+     "deploys-and-config",
+     "dns-resolution",
+     "filesystem-space",
+     "memory-pressure",
+     "network-health",
+     "postgres-connections",
+     "postgres-locks",
+     "redis-cache",
+     "scheduled-jobs",
+     "tls-certificates",
+     "upstream-dependencies"
+    ]
+   }
+  },
+  {
+   "tool": "submit_ticket",
+   "args": {
+    "title": "shop-api v2.14.0 deploy crashes with missing pricing_v3 module, breaking checkout",
+    "severity": "P1",
+    "services": [
+     "shop-api"
+    ],
+    "start_time": "2026-11-09T11:02:00Z",
+    "alerts": [
+     "772f1bfad0eeba59",
+     "3fbc0b576ca5821f"
+    ],
+    "cause": "bad_deploy_or_config_change",
+    "cause_summary": "Deploy of shop-api v2.14.0 at 10:59 UTC introduced a reference to a missing 'pricing_v3' module, causing the service to crash repeatedly and refuse connections, including to /api/checkout.",
+    "confidence": 0.95,
+    "evidence": [
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  9 11:02:05 api-1 shop-api[7100]: ModuleNotFoundError: No module named 'pricing_v3'"
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/09 11:02:07 [error] 902#902: *8000 connect() failed (111: Connection refused) while reading response header from upstream, client: 10.0.3.60, server: shop.example.test, request: \"GET /api/cart HTTP/1.1\", upstream: \"http://10.0.2.5:8000/api/cart\", host: \"shop.example.test\""
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/09 11:05:44 [error] 902#902: *8012 connect() failed (111: Connection refused) while reading response header from upstream, client: 10.0.3.25, server: shop.example.test, request: \"GET /api/checkout HTTP/1.1\", upstream: \"http://10.0.2.5:8000/api/checkout\", host: \"shop.example.test\""
+     }
+    ],
+    "next_steps": [
+     "Roll back shop-api to v2.13.2 immediately to restore checkout and ordering.",
+     "Verify the pricing_v3 module exists or fix the import in v2.14.0 before redeploying.",
+     "Monitor shop-api restarts and 5xx rate after rollback; confirm /api/checkout returns 200."
+    ]
+   },
+   "result": {
+    "accepted": false,
+    "errors": [
+     "title: String should have at most 80 characters"
+    ]
+   }
+  },
+  {
+   "tool": "submit_ticket",
+   "args": {
+    "title": "shop-api v2.14.0 crashes on missing pricing_v3 module, breaking checkout",
+    "severity": "P1",
+    "services": [
+     "shop-api"
+    ],
+    "start_time": "2026-11-09T11:02:00Z",
+    "alerts": [
+     "772f1bfad0eeba59",
+     "3fbc0b576ca5821f"
+    ],
+    "cause": "bad_deploy_or_config_change",
+    "cause_summary": "Deploy of shop-api v2.14.0 at 10:59 UTC introduced a reference to a missing 'pricing_v3' module, causing the service to crash repeatedly and refuse connections, including to /api/checkout.",
+    "confidence": 0.95,
+    "evidence": [
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  9 11:02:05 api-1 shop-api[7100]: ModuleNotFoundError: No module named 'pricing_v3'"
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/09 11:02:07 [error] 902#902: *8000 connect() failed (111: Connection refused) while reading response header from upstream, client: 10.0.3.60, server: shop.example.test, request: \"GET /api/cart HTTP/1.1\", upstream: \"http://10.0.2.5:8000/api/cart\", host: \"shop.example.test\""
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/09 11:05:44 [error] 902#902: *8012 connect() failed (111: Connection refused) while reading response header from upstream, client: 10.0.3.25, server: shop.example.test, request: \"GET /api/checkout HTTP/1.1\", upstream: \"http://10.0.2.5:8000/api/checkout\", host: \"shop.example.test\""
+     }
+    ],
+    "next_steps": [
+     "Roll back shop-api to v2.13.2 immediately to restore checkout and ordering.",
+     "Verify the pricing_v3 module exists or fix the import in v2.14.0 before redeploying.",
+     "Monitor shop-api restarts and 5xx rate after rollback; confirm /api/checkout returns 200."
+    ]
+   },
+   "result": {
+    "accepted": true,
+    "ticket_number": 1
+   }
+  }
+ ],
+ "tool_calls": 5,
+ "final_message": "Ticket 1 filed for the shop-api bad deploy breaking checkout; the staging/swap/restart alerts were noise and excluded.",
+ "latency_s": 46.43,
+ "tokens_in": 17592,
+ "tokens_out": 2500,
+ "cost_usd": 0.0,
+ "error": null
+}

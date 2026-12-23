@@ -1,0 +1,223 @@
+{
+ "incident": "dev-05",
+ "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+ "tickets": [
+  {
+   "title": "PostgreSQL lock contention causing slow checkout on db-1",
+   "severity": "P2",
+   "services": [
+    "postgres",
+    "shop-api"
+   ],
+   "start_time": "2026-11-08T16:30:00Z",
+   "alerts": [
+    "edb33e067e076fdc",
+    "ac3d294e0e3d2033"
+   ],
+   "cause": "database_locks",
+   "cause_summary": "Multiple PostgreSQL sessions waiting on ShareLock held by process 6021 on transaction 99231, with a deadlock detected at 16:32:12, slowing checkout on shop-api.",
+   "confidence": 0.9,
+   "evidence": [
+    {
+     "file": "logs/postgresql.log",
+     "line": "2026-11-08 16:30:00.000 UTC [6100] shop@shopdb LOG:  process 6100 still waiting for ShareLock on transaction 99231 after 1000.102 ms"
+    },
+    {
+     "file": "logs/postgresql.log",
+     "line": "2026-11-08 16:30:00.000 UTC [6100] shop@shopdb DETAIL:  Process holding the lock: 6021. Wait queue: 6100."
+    },
+    {
+     "file": "logs/postgresql.log",
+     "line": "2026-11-08 16:32:12.000 UTC [6107] shop@shopdb ERROR:  deadlock detected"
+    },
+    {
+     "file": "logs/postgresql.log",
+     "line": "2026-11-08 16:32:12.000 UTC [6107] shop@shopdb DETAIL:  Process 6107 waits for ShareLock on transaction 99240; blocked by process 6108."
+    }
+   ],
+   "next_steps": [
+    "Identify and terminate the blocking session (process 6021) holding the ShareLock on transaction 99231."
+   ]
+  }
+ ],
+ "trace": [
+  {
+   "tool": "search_logs",
+   "args": {
+    "query": "lock|waiting|deadlock|timeout|refused|error|fail"
+   },
+   "result": {
+    "matches": [
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-08 16:30:00.000 UTC [6100] shop@shopdb LOG:  process 6100 still waiting for ShareLock on transaction 99231 after 1000.102 ms"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-08 16:30:00.000 UTC [6100] shop@shopdb DETAIL:  Process holding the lock: 6021. Wait queue: 6100."
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-08 16:30:05.000 UTC [6101] shop@shopdb LOG:  process 6101 still waiting for ShareLock on transaction 99231 after 1000.103 ms"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-08 16:30:05.000 UTC [6101] shop@shopdb DETAIL:  Process holding the lock: 6021. Wait queue: 6101."
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-08 16:30:10.000 UTC [6102] shop@shopdb LOG:  process 6102 still waiting for ShareLock on transaction 99231 after 1000.104 ms"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-08 16:30:10.000 UTC [6102] shop@shopdb DETAIL:  Process holding the lock: 6021. Wait queue: 6102."
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-08 16:30:15.000 UTC [6103] shop@shopdb LOG:  process 6103 still waiting for ShareLock on transaction 99231 after 1000.105 ms"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-08 16:30:15.000 UTC [6103] shop@shopdb DETAIL:  Process holding the lock: 6021. Wait queue: 6103."
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-08 16:30:20.000 UTC [6104] shop@shopdb LOG:  process 6104 still waiting for ShareLock on transaction 99231 after 1000.106 ms"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-08 16:30:20.000 UTC [6104] shop@shopdb DETAIL:  Process holding the lock: 6021. Wait queue: 6104."
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-08 16:30:25.000 UTC [6105] shop@shopdb LOG:  process 6105 still waiting for ShareLock on transaction 99231 after 1000.107 ms"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-08 16:30:25.000 UTC [6105] shop@shopdb DETAIL:  Process holding the lock: 6021. Wait queue: 6105."
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-08 16:32:12.000 UTC [6107] shop@shopdb ERROR:  deadlock detected"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-08 16:32:12.000 UTC [6107] shop@shopdb DETAIL:  Process 6107 waits for ShareLock on transaction 99240; blocked by process 6108."
+     }
+    ],
+    "total_matches": 14,
+    "files": [
+     "logs/nginx-access.log",
+     "logs/nginx-error.log",
+     "logs/postgresql.log",
+     "logs/systemd.log"
+    ]
+   }
+  },
+  {
+   "tool": "read_runbook",
+   "args": {
+    "topic": "postgres locks"
+   },
+   "result": {
+    "topic": "postgres-locks",
+    "text": "PostgreSQL locks\n\nSymptoms: 'deadlock detected', 'canceling statement due to lock timeout', 'process ... still waiting for ShareLock', slow writes with low CPU.\nChecks: blocked and blocking queries, long transactions, a migration or batch update holding locks.\nSeverity: P2 for slow writes, P1 if orders fail.\nFirst actions: terminate the blocking session, retry the batch in smaller chunks, review the migration.\n"
+   }
+  },
+  {
+   "tool": "submit_ticket",
+   "args": {
+    "title": "PostgreSQL lock contention causing slow checkout on db-1",
+    "severity": "P2",
+    "services": [
+     "postgres",
+     "shop-api"
+    ],
+    "start_time": "2026-11-08T16:30:00Z",
+    "alerts": [
+     "edb33e067e076fdc",
+     "ac3d294e0e3d2033"
+    ],
+    "cause": "database_locks",
+    "cause_summary": "Multiple PostgreSQL sessions waiting on ShareLock held by process 6021 on transaction 99231, with a deadlock detected at 16:32:12, slowing checkout on shop-api.",
+    "confidence": 0.9,
+    "evidence": [
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-08 16:30:00.000 UTC [6100] shop@shopdb LOG:  process 6100 still waiting for ShareLock on transaction 99231 after 1000.102 ms"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-08 16:30:00.000 UTC [6100] shop@shopdb DETAIL:  Process holding the lock: 6021. Wait queue: 6100."
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-08 16:32:12.000 UTC [6107] shop@shopdb ERROR:  deadlock detected"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-08 16:32:12.000 UTC [6107] shop@shopdb DETAIL:  Process 6107 waits for ShareLock on transaction 99240; blocked by process 6108."
+     }
+    ],
+    "next_steps": "[\"Identify and terminate the blocking session (process 6021) holding the ShareLock on transaction 99231.\"], [\"Review long-running transactions and any migration or batch update holding locks.\"], [\"Retry the affected batch in smaller chunks and monitor lock wait queue.\"]"
+   },
+   "result": {
+    "accepted": false,
+    "errors": [
+     "next_steps: Input should be a valid list"
+    ]
+   }
+  },
+  {
+   "tool": "submit_ticket",
+   "args": {
+    "title": "PostgreSQL lock contention causing slow checkout on db-1",
+    "severity": "P2",
+    "services": [
+     "postgres",
+     "shop-api"
+    ],
+    "start_time": "2026-11-08T16:30:00Z",
+    "alerts": [
+     "edb33e067e076fdc",
+     "ac3d294e0e3d2033"
+    ],
+    "cause": "database_locks",
+    "cause_summary": "Multiple PostgreSQL sessions waiting on ShareLock held by process 6021 on transaction 99231, with a deadlock detected at 16:32:12, slowing checkout on shop-api.",
+    "confidence": 0.9,
+    "evidence": [
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-08 16:30:00.000 UTC [6100] shop@shopdb LOG:  process 6100 still waiting for ShareLock on transaction 99231 after 1000.102 ms"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-08 16:30:00.000 UTC [6100] shop@shopdb DETAIL:  Process holding the lock: 6021. Wait queue: 6100."
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-08 16:32:12.000 UTC [6107] shop@shopdb ERROR:  deadlock detected"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-08 16:32:12.000 UTC [6107] shop@shopdb DETAIL:  Process 6107 waits for ShareLock on transaction 99240; blocked by process 6108."
+     }
+    ],
+    "next_steps": [
+     "Identify and terminate the blocking session (process 6021) holding the ShareLock on transaction 99231."
+    ]
+   },
+   "result": {
+    "accepted": true,
+    "ticket_number": 1
+   }
+  }
+ ],
+ "tool_calls": 4,
+ "final_message": "Ticket 1 filed for the PostgreSQL lock contention fault covering both PostgresLocksWaiting and CheckoutSlow alerts; the staging scrape flapping alert was excluded as noise.",
+ "latency_s": 36.38,
+ "tokens_in": 14666,
+ "tokens_out": 2201,
+ "cost_usd": 0.0,
+ "error": null
+}

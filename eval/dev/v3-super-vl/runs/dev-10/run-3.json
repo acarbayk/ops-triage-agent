@@ -1,0 +1,199 @@
+{
+ "incident": "dev-10",
+ "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+ "tickets": [
+  {
+   "title": "Network loss between api-1 and db-1 raises API and DB latency",
+   "severity": "P2",
+   "services": [
+    "shop-api",
+    "network"
+   ],
+   "start_time": "2026-11-13T21:46:10Z",
+   "alerts": [
+    "a4e5e3fdb92bfc95",
+    "9e423113f42228cf",
+    "3cc3adf228019a3c"
+   ],
+   "cause": "network_loss_or_latency",
+   "cause_summary": "A flapping eth0 interface on api-1 (transmit queue timeout, lost carrier) caused packet loss to db-1, timing out database connections and raising API latency.",
+   "confidence": 0.9,
+   "evidence": [
+    {
+     "file": "logs/systemd.log",
+     "line": "Nov 13 21:46:10 api-1 kernel: NETDEV WATCHDOG: eth0 (ena): transmit queue 0 timed out"
+    },
+    {
+     "file": "logs/postgresql.log",
+     "line": "2026-11-13 21:47:02.000 UTC [7000] LOG:  could not receive data from client: Connection timed out"
+    },
+    {
+     "file": "logs/postgresql.log",
+     "line": "2026-11-13 21:47:02.000 UTC [7000] shop@shopdb LOG:  unexpected EOF on client connection with an open transaction"
+    }
+   ],
+   "next_steps": [
+    "Inspect api-1 eth0 interface and switch port for errors, cable, or transceiver faults.",
+    "Fail over or replace the faulty network path between api-1 and db-1.",
+    "Monitor DB connection timeouts and shop-api latency until stable."
+   ]
+  }
+ ],
+ "trace": [
+  {
+   "tool": "search_logs",
+   "args": {
+    "query": "error|fail|refused|timeout|loss|latency|unreachable|dropped"
+   },
+   "result": {
+    "matches": [],
+    "total_matches": 0,
+    "files": [
+     "logs/nginx-access.log",
+     "logs/nginx-error.log",
+     "logs/postgresql.log",
+     "logs/systemd.log"
+    ]
+   }
+  },
+  {
+   "tool": "search_logs",
+   "args": {
+    "query": "packet|db-1|api-1|connection|slow|latency|network|drop"
+   },
+   "result": {
+    "matches": [
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-13 21:47:02.000 UTC [7000] LOG:  could not receive data from client: Connection timed out"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-13 21:47:02.000 UTC [7000] shop@shopdb LOG:  unexpected EOF on client connection with an open transaction"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-13 21:47:24.000 UTC [7001] LOG:  could not receive data from client: Connection timed out"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-13 21:47:24.000 UTC [7001] shop@shopdb LOG:  unexpected EOF on client connection with an open transaction"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-13 21:47:46.000 UTC [7002] LOG:  could not receive data from client: Connection timed out"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-13 21:47:46.000 UTC [7002] shop@shopdb LOG:  unexpected EOF on client connection with an open transaction"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-13 21:48:08.000 UTC [7003] LOG:  could not receive data from client: Connection timed out"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-13 21:48:08.000 UTC [7003] shop@shopdb LOG:  unexpected EOF on client connection with an open transaction"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-13 21:48:30.000 UTC [7004] LOG:  could not receive data from client: Connection timed out"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-13 21:48:30.000 UTC [7004] shop@shopdb LOG:  unexpected EOF on client connection with an open transaction"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-13 21:48:52.000 UTC [7005] LOG:  could not receive data from client: Connection timed out"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-13 21:48:52.000 UTC [7005] shop@shopdb LOG:  unexpected EOF on client connection with an open transaction"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 13 21:07:36 db-1 systemd[1]: Started logrotate.service - Rotate log files."
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 13 21:24:56 db-1 systemd[1]: Started logrotate.service - Rotate log files."
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 13 21:41:29 db-1 systemd[1]: Started logrotate.service - Rotate log files."
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 13 21:46:10 api-1 kernel: NETDEV WATCHDOG: eth0 (ena): transmit queue 0 timed out"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 13 21:46:12 api-1 systemd-networkd[501]: eth0: Lost carrier"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 13 21:46:18 api-1 systemd-networkd[501]: eth0: Gained carrier"
+     }
+    ],
+    "total_matches": 18,
+    "files": [
+     "logs/nginx-access.log",
+     "logs/nginx-error.log",
+     "logs/postgresql.log",
+     "logs/systemd.log"
+    ]
+   }
+  },
+  {
+   "tool": "submit_ticket",
+   "args": {
+    "title": "Network loss between api-1 and db-1 raises API and DB latency",
+    "severity": "P2",
+    "services": [
+     "shop-api",
+     "network"
+    ],
+    "start_time": "2026-11-13T21:46:10Z",
+    "alerts": [
+     "a4e5e3fdb92bfc95",
+     "9e423113f42228cf",
+     "3cc3adf228019a3c"
+    ],
+    "cause": "network_loss_or_latency",
+    "cause_summary": "A flapping eth0 interface on api-1 (transmit queue timeout, lost carrier) caused packet loss to db-1, timing out database connections and raising API latency.",
+    "confidence": 0.9,
+    "evidence": [
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 13 21:46:10 api-1 kernel: NETDEV WATCHDOG: eth0 (ena): transmit queue 0 timed out"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-13 21:47:02.000 UTC [7000] LOG:  could not receive data from client: Connection timed out"
+     },
+     {
+      "file": "logs/postgresql.log",
+      "line": "2026-11-13 21:47:02.000 UTC [7000] shop@shopdb LOG:  unexpected EOF on client connection with an open transaction"
+     }
+    ],
+    "next_steps": [
+     "Inspect api-1 eth0 interface and switch port for errors, cable, or transceiver faults.",
+     "Fail over or replace the faulty network path between api-1 and db-1.",
+     "Monitor DB connection timeouts and shop-api latency until stable."
+    ]
+   },
+   "result": {
+    "accepted": true,
+    "ticket_number": 1
+   }
+  }
+ ],
+ "tool_calls": 3,
+ "final_message": "Ticket 1 filed for the api-1\u2194db-1 network loss fault; staging probe, staging scrape flapping, and the 38-day cert expiry were excluded as noise.",
+ "latency_s": 108.69,
+ "tokens_in": 13503,
+ "tokens_out": 3612,
+ "cost_usd": 0.0,
+ "error": null
+}

@@ -1,0 +1,328 @@
+{
+ "incident": "dev-09",
+ "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+ "tickets": [],
+ "trace": [
+  {
+   "tool": "search_logs",
+   "args": {
+    "query": "payment|paygate|redis|checkout|error|fail|timeout"
+   },
+   "result": {
+    "matches": [
+     {
+      "file": "logs/nginx-access.log",
+      "line": "10.0.3.80 - - [12/Nov/2026:13:08:03 +0000] \"POST /api/checkout HTTP/1.1\" 502 157 \"-\" \"Mozilla/5.0\" rt=3.749 urt=3.100"
+     },
+     {
+      "file": "logs/nginx-access.log",
+      "line": "10.0.3.81 - - [12/Nov/2026:13:08:23 +0000] \"POST /api/checkout HTTP/1.1\" 502 157 \"-\" \"Mozilla/5.0\" rt=3.226 urt=3.100"
+     },
+     {
+      "file": "logs/nginx-access.log",
+      "line": "10.0.3.82 - - [12/Nov/2026:13:08:43 +0000] \"POST /api/checkout HTTP/1.1\" 502 157 \"-\" \"Mozilla/5.0\" rt=3.888 urt=3.100"
+     },
+     {
+      "file": "logs/nginx-access.log",
+      "line": "10.0.3.83 - - [12/Nov/2026:13:09:03 +0000] \"POST /api/checkout HTTP/1.1\" 502 157 \"-\" \"Mozilla/5.0\" rt=3.899 urt=3.100"
+     },
+     {
+      "file": "logs/nginx-access.log",
+      "line": "10.0.3.84 - - [12/Nov/2026:13:09:23 +0000] \"POST /api/checkout HTTP/1.1\" 502 157 \"-\" \"Mozilla/5.0\" rt=3.555 urt=3.100"
+     },
+     {
+      "file": "logs/nginx-access.log",
+      "line": "10.0.3.85 - - [12/Nov/2026:13:09:43 +0000] \"POST /api/checkout HTTP/1.1\" 502 157 \"-\" \"Mozilla/5.0\" rt=3.290 urt=3.100"
+     },
+     {
+      "file": "logs/nginx-access.log",
+      "line": "10.0.3.86 - - [12/Nov/2026:13:10:03 +0000] \"POST /api/checkout HTTP/1.1\" 502 157 \"-\" \"Mozilla/5.0\" rt=3.942 urt=3.100"
+     },
+     {
+      "file": "logs/nginx-access.log",
+      "line": "10.0.3.87 - - [12/Nov/2026:13:10:23 +0000] \"POST /api/checkout HTTP/1.1\" 502 157 \"-\" \"Mozilla/5.0\" rt=3.972 urt=3.100"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 12 13:08:03 api-1 shop-api[812]: payment gateway request failed: 503 Service Unavailable from https://paygate.example.test/v1/charges (attempt 3/3)"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 12 13:08:03 api-1 shop-api[812]: circuit breaker open for paygate: 20 failures in 60s"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 12 13:08:23 api-1 shop-api[812]: payment gateway request failed: 503 Service Unavailable from https://paygate.example.test/v1/charges (attempt 3/3)"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 12 13:08:43 api-1 shop-api[812]: payment gateway request failed: 503 Service Unavailable from https://paygate.example.test/v1/charges (attempt 3/3)"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 12 13:09:03 api-1 shop-api[812]: payment gateway request failed: 503 Service Unavailable from https://paygate.example.test/v1/charges (attempt 3/3)"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 12 13:09:03 api-1 shop-api[812]: circuit breaker open for paygate: 20 failures in 60s"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 12 13:09:23 api-1 shop-api[812]: payment gateway request failed: 503 Service Unavailable from https://paygate.example.test/v1/charges (attempt 3/3)"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 12 13:09:43 api-1 shop-api[812]: payment gateway request failed: 503 Service Unavailable from https://paygate.example.test/v1/charges (attempt 3/3)"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 12 13:09:53 cache-1 systemd[1]: redis-server.service: Main process exited, code=exited, status=1/FAILURE"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 12 13:09:54 cache-1 redis-server[1402]: # Can't open the append only file: Permission denied"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 12 13:09:55 cache-1 systemd[1]: redis-server.service: Start request repeated too quickly."
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 12 13:10:03 api-1 shop-api[812]: payment gateway request failed: 503 Service Unavailable from https://paygate.example.test/v1/charges (attempt 3/3)"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 12 13:10:03 api-1 shop-api[812]: circuit breaker open for paygate: 20 failures in 60s"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 12 13:10:10 api-1 shop-api[812]: redis.exceptions.ConnectionError: Error 111 connecting to cache-1:6379. Connection refused."
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 12 13:10:23 api-1 shop-api[812]: payment gateway request failed: 503 Service Unavailable from https://paygate.example.test/v1/charges (attempt 3/3)"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 12 13:10:35 api-1 shop-api[812]: redis.exceptions.ConnectionError: Error 111 connecting to cache-1:6379. Connection refused."
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov 12 13:11:00 api-1 shop-api[812]: redis.exceptions.ConnectionError: Error 111 connecting to cache-1:6379. Connection refused."
+     }
+    ],
+    "total_matches": 28,
+    "files": [
+     "logs/nginx-access.log",
+     "logs/nginx-error.log",
+     "logs/postgresql.log",
+     "logs/systemd.log"
+    ]
+   }
+  },
+  {
+   "tool": "get_metric",
+   "args": {
+    "name": "redis_up"
+   },
+   "result": {
+    "series": [
+     {
+      "metric": "redis_up",
+      "labels": {
+       "instance": "cache-1"
+      },
+      "points": [
+       [
+        "2026-11-12T12:28:00Z",
+        1.0017
+       ],
+       [
+        "2026-11-12T12:32:00Z",
+        0.9983
+       ],
+       [
+        "2026-11-12T12:36:00Z",
+        0.9941
+       ],
+       [
+        "2026-11-12T12:40:00Z",
+        0.9994
+       ],
+       [
+        "2026-11-12T12:44:00Z",
+        1.0034
+       ],
+       [
+        "2026-11-12T12:48:00Z",
+        0.9926
+       ],
+       [
+        "2026-11-12T12:52:00Z",
+        0.9959
+       ],
+       [
+        "2026-11-12T12:56:00Z",
+        0.9952
+       ],
+       [
+        "2026-11-12T13:00:00Z",
+        0.9956
+       ],
+       [
+        "2026-11-12T13:04:00Z",
+        1.0048
+       ],
+       [
+        "2026-11-12T13:08:00Z",
+        0.0
+       ],
+       [
+        "2026-11-12T13:12:00Z",
+        0.0
+       ],
+       [
+        "2026-11-12T13:16:00Z",
+        0.0
+       ],
+       [
+        "2026-11-12T13:20:00Z",
+        0.0
+       ],
+       [
+        "2026-11-12T13:24:00Z",
+        0.0
+       ],
+       [
+        "2026-11-12T13:28:00Z",
+        0.0
+       ]
+      ],
+      "min": 0.0,
+      "max": 1.0097
+     }
+    ]
+   }
+  },
+  {
+   "tool": "get_metric",
+   "args": {
+    "name": "postgres_cpu"
+   },
+   "result": {
+    "error": "no metric matching postgres_cpu",
+    "available": [
+     "checkout_success_ratio",
+     "http_request_p95_seconds",
+     "job_start_delay_seconds",
+     "node_cpu_busy_ratio",
+     "node_memory_available_ratio",
+     "paygate_probe_success",
+     "pg_connections_ratio",
+     "redis_up",
+     "up"
+    ]
+   }
+  },
+  {
+   "tool": "get_metric",
+   "args": {
+    "name": "pg_connections_ratio"
+   },
+   "result": {
+    "series": [
+     {
+      "metric": "pg_connections_ratio",
+      "labels": {
+       "instance": "db-1"
+      },
+      "points": [
+       [
+        "2026-11-12T12:28:00Z",
+        0.2999
+       ],
+       [
+        "2026-11-12T12:32:00Z",
+        0.3019
+       ],
+       [
+        "2026-11-12T12:36:00Z",
+        0.2985
+       ],
+       [
+        "2026-11-12T12:40:00Z",
+        0.2986
+       ],
+       [
+        "2026-11-12T12:44:00Z",
+        0.2996
+       ],
+       [
+        "2026-11-12T12:48:00Z",
+        0.2995
+       ],
+       [
+        "2026-11-12T12:52:00Z",
+        0.3013
+       ],
+       [
+        "2026-11-12T12:56:00Z",
+        0.3
+       ],
+       [
+        "2026-11-12T13:00:00Z",
+        0.3081
+       ],
+       [
+        "2026-11-12T13:04:00Z",
+        0.3224
+       ],
+       [
+        "2026-11-12T13:08:00Z",
+        0.3429
+       ],
+       [
+        "2026-11-12T13:12:00Z",
+        0.3401
+       ],
+       [
+        "2026-11-12T13:16:00Z",
+        0.3397
+       ],
+       [
+        "2026-11-12T13:20:00Z",
+        0.3398
+       ],
+       [
+        "2026-11-12T13:24:00Z",
+        0.3391
+       ],
+       [
+        "2026-11-12T13:28:00Z",
+        0.34
+       ]
+      ],
+      "min": 0.2985,
+      "max": 0.3429
+     }
+    ]
+   }
+  },
+  {
+   "tool": "recent_changes",
+   "args": {
+    "service": "shop-api"
+   },
+   "result": {
+    "changes": []
+   }
+  }
+ ],
+ "tool_calls": 5,
+ "final_message": "",
+ "latency_s": 146.41,
+ "tokens_in": 34461,
+ "tokens_out": 7877,
+ "cost_usd": 0.0,
+ "error": null
+}

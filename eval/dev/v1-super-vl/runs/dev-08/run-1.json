@@ -1,0 +1,337 @@
+{
+ "incident": "dev-08",
+ "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+ "tickets": [],
+ "trace": [
+  {
+   "tool": "search_logs",
+   "args": {
+    "query": "DNS|no such host|NXDOMAIN|failed to resolve|resolution",
+    "file": "nginx-error"
+   },
+   "result": {
+    "matches": [],
+    "total_matches": 0,
+    "files": [
+     "logs/nginx-access.log",
+     "logs/nginx-error.log",
+     "logs/postgresql.log",
+     "logs/systemd.log"
+    ]
+   }
+  },
+  {
+   "tool": "recent_changes",
+   "args": {},
+   "result": {
+    "changes": [
+     {
+      "time": "2026-11-08T07:40:00Z",
+      "type": "deploy",
+      "service": "backup-agent",
+      "description": "Upgrade backup-agent to 3.2.1",
+      "author": "pipeline"
+     },
+     {
+      "time": "2026-11-09T20:32:00Z",
+      "type": "config",
+      "service": "grafana",
+      "description": "Update dashboard folder permissions",
+      "author": "a.kaya"
+     },
+     {
+      "time": "2026-11-10T02:17:00Z",
+      "type": "config",
+      "service": "report-batch",
+      "description": "Move report-batch.timer from 03:30 to 02:17 to match new finance deadline",
+      "author": "finance-automation"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "get_metric",
+   "args": {},
+   "result": {
+    "available": [
+     "http_request_p95_seconds{\"service\": \"shop-api\"}",
+     "http_requests_5xx_ratio{\"service\": \"nginx\"}",
+     "node_cpu_busy_ratio{\"instance\": \"api-1\"}",
+     "node_cpu_busy_ratio{\"instance\": \"db-1\"}",
+     "node_filesystem_avail_ratio{\"instance\": \"backup-1\", \"mountpoint\": \"/srv/archive\"}",
+     "pg_slow_queries{\"instance\": \"db-1\"}",
+     "probe_dns_success{\"resolver\": \"10.0.0.2\"}"
+    ]
+   }
+  },
+  {
+   "tool": "get_metric",
+   "args": {
+    "name": "probe_dns_success"
+   },
+   "result": {
+    "series": [
+     {
+      "metric": "probe_dns_success",
+      "labels": {
+       "resolver": "10.0.0.2"
+      },
+      "points": [
+       [
+        "2026-11-11T01:35:00Z",
+        1.0046
+       ],
+       [
+        "2026-11-11T01:39:00Z",
+        1.0065
+       ],
+       [
+        "2026-11-11T01:43:00Z",
+        1.0072
+       ],
+       [
+        "2026-11-11T01:47:00Z",
+        0.9939
+       ],
+       [
+        "2026-11-11T01:51:00Z",
+        0.9956
+       ],
+       [
+        "2026-11-11T01:55:00Z",
+        0.9908
+       ],
+       [
+        "2026-11-11T01:59:00Z",
+        0.9955
+       ],
+       [
+        "2026-11-11T02:03:00Z",
+        0.996
+       ],
+       [
+        "2026-11-11T02:07:00Z",
+        0.9952
+       ],
+       [
+        "2026-11-11T02:11:00Z",
+        0.9934
+       ],
+       [
+        "2026-11-11T02:15:00Z",
+        0.0
+       ],
+       [
+        "2026-11-11T02:19:00Z",
+        0.0
+       ],
+       [
+        "2026-11-11T02:23:00Z",
+        0.0
+       ],
+       [
+        "2026-11-11T02:27:00Z",
+        0.0
+       ],
+       [
+        "2026-11-11T02:31:00Z",
+        0.0
+       ],
+       [
+        "2026-11-11T02:35:00Z",
+        0.0
+       ]
+      ],
+      "min": 0.0,
+      "max": 1.0087
+     }
+    ]
+   }
+  },
+  {
+   "tool": "get_metric",
+   "args": {
+    "name": "http_requests_5xx_ratio"
+   },
+   "result": {
+    "series": [
+     {
+      "metric": "http_requests_5xx_ratio",
+      "labels": {
+       "service": "nginx"
+      },
+      "points": [
+       [
+        "2026-11-11T01:35:00Z",
+        0.002
+       ],
+       [
+        "2026-11-11T01:39:00Z",
+        0.002
+       ],
+       [
+        "2026-11-11T01:43:00Z",
+        0.002
+       ],
+       [
+        "2026-11-11T01:47:00Z",
+        0.002
+       ],
+       [
+        "2026-11-11T01:51:00Z",
+        0.002
+       ],
+       [
+        "2026-11-11T01:55:00Z",
+        0.002
+       ],
+       [
+        "2026-11-11T01:59:00Z",
+        0.002
+       ],
+       [
+        "2026-11-11T02:03:00Z",
+        0.002
+       ],
+       [
+        "2026-11-11T02:07:00Z",
+        0.002
+       ],
+       [
+        "2026-11-11T02:11:00Z",
+        0.002
+       ],
+       [
+        "2026-11-11T02:15:00Z",
+        0.002
+       ],
+       [
+        "2026-11-11T02:19:00Z",
+        0.1916
+       ],
+       [
+        "2026-11-11T02:23:00Z",
+        0.1903
+       ],
+       [
+        "2026-11-11T02:27:00Z",
+        0.1885
+       ],
+       [
+        "2026-11-11T02:31:00Z",
+        0.1889
+       ],
+       [
+        "2026-11-11T02:35:00Z",
+        0.1907
+       ]
+      ],
+      "min": 0.002,
+      "max": 0.1918
+     }
+    ]
+   }
+  },
+  {
+   "tool": "get_metric",
+   "args": {
+    "name": "node_cpu_busy_ratio",
+    "instance": "db-1"
+   },
+   "result": {
+    "series": [
+     {
+      "metric": "node_cpu_busy_ratio",
+      "labels": {
+       "instance": "db-1"
+      },
+      "points": [
+       [
+        "2026-11-11T01:35:00Z",
+        0.2783
+       ],
+       [
+        "2026-11-11T01:39:00Z",
+        0.2787
+       ],
+       [
+        "2026-11-11T01:43:00Z",
+        0.2807
+       ],
+       [
+        "2026-11-11T01:47:00Z",
+        0.2811
+       ],
+       [
+        "2026-11-11T01:51:00Z",
+        0.2776
+       ],
+       [
+        "2026-11-11T01:55:00Z",
+        0.2811
+       ],
+       [
+        "2026-11-11T01:59:00Z",
+        0.2821
+       ],
+       [
+        "2026-11-11T02:03:00Z",
+        0.2782
+       ],
+       [
+        "2026-11-11T02:07:00Z",
+        0.2809
+       ],
+       [
+        "2026-11-11T02:11:00Z",
+        0.2821
+       ],
+       [
+        "2026-11-11T02:15:00Z",
+        0.281
+       ],
+       [
+        "2026-11-11T02:19:00Z",
+        0.9641
+       ],
+       [
+        "2026-11-11T02:23:00Z",
+        0.9715
+       ],
+       [
+        "2026-11-11T02:27:00Z",
+        0.9717
+       ],
+       [
+        "2026-11-11T02:31:00Z",
+        0.9724
+       ],
+       [
+        "2026-11-11T02:35:00Z",
+        0.9616
+       ]
+      ],
+      "min": 0.2774,
+      "max": 0.9741
+     }
+    ]
+   }
+  },
+  {
+   "tool": "search_logs",
+   "args": {
+    "query": "error|fail|timeout|connection refused|database",
+    "file": "postgresql"
+   },
+   "result": {
+    "error": "investigation budget used up; call submit_ticket now"
+   }
+  }
+ ],
+ "tool_calls": 6,
+ "latency_s": 119.44,
+ "tokens_in": 14066,
+ "tokens_out": 7291,
+ "cost_usd": 0.0,
+ "error": null
+}

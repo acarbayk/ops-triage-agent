@@ -1,0 +1,404 @@
+{
+ "incident": "dev-06",
+ "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+ "tickets": [
+  {
+   "title": "shop-api v2.14.0 deploy crashes with ModuleNotFoundError, 502 errors",
+   "severity": "P1",
+   "services": [
+    "shop-api"
+   ],
+   "start_time": "2026-11-09T10:59:00Z",
+   "alerts": [
+    "772f1bfad0eeba59",
+    "3fbc0b576ca5821f"
+   ],
+   "cause": "bad_deploy_or_config_change",
+   "cause_summary": "Deploy of shop-api v2.14.0 at 10:59 introduced a missing pricing_v3 module, crashing the service and causing 502 errors on all API requests.",
+   "confidence": 0.97,
+   "evidence": [
+    {
+     "file": "logs/systemd.log",
+     "line": "Nov  9 11:02:05 api-1 shop-api[7100]: ModuleNotFoundError: No module named 'pricing_v3'"
+    },
+    {
+     "file": "logs/systemd.log",
+     "line": "Nov  9 11:02:05 api-1 systemd[1]: shop-api.service: Main process exited, code=exited, status=1/FAILURE"
+    },
+    {
+     "file": "logs/nginx-error.log",
+     "line": "2026/11/09 11:02:07 [error] 902#902: *8000 connect() failed (111: Connection refused) while reading response header from upstream, client: 10.0.3.60, server: shop.example.test, request: \"GET /api/cart HTTP/1.1\", upstream: \"http://10.0.2.5:8000/api/cart\", host: \"shop.example.test\""
+    }
+   ],
+   "next_steps": [
+    "Roll back shop-api to v2.13.2 immediately to restore service",
+    "Verify the pricing_v3 module is included in the deploy artifact before re-deploying",
+    "Re-deploy the fixed build and confirm health checks and 5xx rate recover"
+   ]
+  }
+ ],
+ "trace": [
+  {
+   "tool": "search_logs",
+   "args": {
+    "query": "shop-api|500|5xx|connection refused|FATAL|panic",
+    "file": "nginx-error"
+   },
+   "result": {
+    "matches": [
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/09 11:02:07 [error] 902#902: *8000 connect() failed (111: Connection refused) while reading response header from upstream, client: 10.0.3.60, server: shop.example.test, request: \"GET /api/cart HTTP/1.1\", upstream: \"http://10.0.2.5:8000/api/cart\", host: \"shop.example.test\""
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/09 11:03:06 [error] 902#902: *8003 connect() failed (111: Connection refused) while reading response header from upstream, client: 10.0.3.11, server: shop.example.test, request: \"GET /api/orders HTTP/1.1\", upstream: \"http://10.0.2.5:8000/api/orders\", host: \"shop.example.test\""
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/09 11:03:57 [error] 902#902: *8006 connect() failed (111: Connection refused) while reading response header from upstream, client: 10.0.3.32, server: shop.example.test, request: \"GET /api/cart HTTP/1.1\", upstream: \"http://10.0.2.5:8000/api/cart\", host: \"shop.example.test\""
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/09 11:04:56 [error] 902#902: *8009 connect() failed (111: Connection refused) while reading response header from upstream, client: 10.0.3.30, server: shop.example.test, request: \"GET /api/products HTTP/1.1\", upstream: \"http://10.0.2.5:8000/api/products\", host: \"shop.example.test\""
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/09 11:05:44 [error] 902#902: *8012 connect() failed (111: Connection refused) while reading response header from upstream, client: 10.0.3.25, server: shop.example.test, request: \"GET /api/checkout HTTP/1.1\", upstream: \"http://10.0.2.5:8000/api/checkout\", host: \"shop.example.test\""
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/09 11:06:37 [error] 902#902: *8015 connect() failed (111: Connection refused) while reading response header from upstream, client: 10.0.3.69, server: shop.example.test, request: \"GET /api/products HTTP/1.1\", upstream: \"http://10.0.2.5:8000/api/products\", host: \"shop.example.test\""
+     }
+    ],
+    "total_matches": 6,
+    "files": [
+     "logs/nginx-access.log",
+     "logs/nginx-error.log",
+     "logs/postgresql.log",
+     "logs/systemd.log"
+    ]
+   }
+  },
+  {
+   "tool": "recent_changes",
+   "args": {
+    "service": "shop-api"
+   },
+   "result": {
+    "changes": [
+     {
+      "time": "2026-11-09T10:59:00Z",
+      "type": "deploy",
+      "service": "shop-api",
+      "description": "Deploy shop-api v2.14.0 (was v2.13.2): new pricing module, ORDERS_SCHEMA=v3",
+      "author": "pipeline"
+     }
+    ]
+   }
+  },
+  {
+   "tool": "read_runbook",
+   "args": {},
+   "result": {
+    "topics": [
+     "cpu-saturation",
+     "deploys-and-config",
+     "dns-resolution",
+     "filesystem-space",
+     "memory-pressure",
+     "network-health",
+     "postgres-connections",
+     "postgres-locks",
+     "redis-cache",
+     "scheduled-jobs",
+     "tls-certificates",
+     "upstream-dependencies"
+    ]
+   }
+  },
+  {
+   "tool": "search_logs",
+   "args": {
+    "file": "systemd",
+    "query": "shop-api|api-1|restart|exit code"
+   },
+   "result": {
+    "matches": [
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  9 10:56:00 tools-1 dockerd[880]: container grafana restarted by user (docker restart grafana)"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  9 10:59:20 api-1 systemd[1]: Started shop-api.service - Shop API (v2.14.0)."
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  9 11:02:05 api-1 shop-api[7100]: ModuleNotFoundError: No module named 'pricing_v3'"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  9 11:02:05 api-1 systemd[1]: shop-api.service: Main process exited, code=exited, status=1/FAILURE"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  9 11:02:05 api-1 systemd[1]: shop-api.service: Scheduled restart job, restart counter is at 1."
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  9 11:02:50 api-1 shop-api[7101]: ModuleNotFoundError: No module named 'pricing_v3'"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  9 11:02:50 api-1 systemd[1]: shop-api.service: Main process exited, code=exited, status=1/FAILURE"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  9 11:02:50 api-1 systemd[1]: shop-api.service: Scheduled restart job, restart counter is at 2."
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  9 11:03:35 api-1 shop-api[7102]: ModuleNotFoundError: No module named 'pricing_v3'"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  9 11:03:35 api-1 systemd[1]: shop-api.service: Main process exited, code=exited, status=1/FAILURE"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  9 11:03:35 api-1 systemd[1]: shop-api.service: Scheduled restart job, restart counter is at 3."
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  9 11:04:20 api-1 shop-api[7103]: ModuleNotFoundError: No module named 'pricing_v3'"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  9 11:04:20 api-1 systemd[1]: shop-api.service: Main process exited, code=exited, status=1/FAILURE"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  9 11:04:20 api-1 systemd[1]: shop-api.service: Scheduled restart job, restart counter is at 4."
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  9 11:05:05 api-1 shop-api[7104]: ModuleNotFoundError: No module named 'pricing_v3'"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  9 11:05:05 api-1 systemd[1]: shop-api.service: Main process exited, code=exited, status=1/FAILURE"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  9 11:05:05 api-1 systemd[1]: shop-api.service: Scheduled restart job, restart counter is at 5."
+     }
+    ],
+    "total_matches": 17,
+    "files": [
+     "logs/nginx-access.log",
+     "logs/nginx-error.log",
+     "logs/postgresql.log",
+     "logs/systemd.log"
+    ]
+   }
+  },
+  {
+   "tool": "search_logs",
+   "args": {
+    "file": "postgresql",
+    "query": "FATAL|ERROR|connection|refused"
+   },
+   "result": {
+    "matches": [],
+    "total_matches": 0,
+    "files": [
+     "logs/nginx-access.log",
+     "logs/nginx-error.log",
+     "logs/postgresql.log",
+     "logs/systemd.log"
+    ]
+   }
+  },
+  {
+   "tool": "search_logs",
+   "args": {
+    "file": "nginx-access",
+    "query": "500|502|503|504"
+   },
+   "result": {
+    "matches": [
+     {
+      "file": "logs/nginx-access.log",
+      "line": "10.0.3.55 - - [09/Nov/2026:10:49:48 +0000] \"GET /static/app.js HTTP/1.1\" 200 6500 \"-\" \"Mozilla/5.0\" rt=0.116 urt=0.114"
+     },
+     {
+      "file": "logs/nginx-access.log",
+      "line": "10.0.3.60 - - [09/Nov/2026:11:02:07 +0000] \"GET /api/cart HTTP/1.1\" 502 157 \"-\" \"Mozilla/5.0\" rt=0.018 urt=0.004"
+     },
+     {
+      "file": "logs/nginx-access.log",
+      "line": "10.0.3.68 - - [09/Nov/2026:11:02:31 +0000] \"GET /api/checkout HTTP/1.1\" 502 157 \"-\" \"Mozilla/5.0\" rt=0.020 urt=0.004"
+     },
+     {
+      "file": "logs/nginx-access.log",
+      "line": "10.0.3.33 - - [09/Nov/2026:11:02:50 +0000] \"POST /api/checkout HTTP/1.1\" 502 157 \"-\" \"Mozilla/5.0\" rt=0.009 urt=0.004"
+     },
+     {
+      "file": "logs/nginx-access.log",
+      "line": "10.0.3.11 - - [09/Nov/2026:11:03:06 +0000] \"POST /api/orders HTTP/1.1\" 502 157 \"-\" \"Mozilla/5.0\" rt=0.005 urt=0.004"
+     },
+     {
+      "file": "logs/nginx-access.log",
+      "line": "10.0.3.25 - - [09/Nov/2026:11:03:18 +0000] \"POST /api/cart HTTP/1.1\" 502 157 \"-\" \"Mozilla/5.0\" rt=0.015 urt=0.004"
+     },
+     {
+      "file": "logs/nginx-access.log",
+      "line": "10.0.3.34 - - [09/Nov/2026:11:03:47 +0000] \"GET /api/products HTTP/1.1\" 502 157 \"-\" \"Mozilla/5.0\" rt=0.006 urt=0.004"
+     },
+     {
+      "file": "logs/nginx-access.log",
+      "line": "10.0.3.32 - - [09/Nov/2026:11:03:57 +0000] \"GET /api/cart HTTP/1.1\" 502 157 \"-\" \"Mozilla/5.0\" rt=0.010 urt=0.004"
+     },
+     {
+      "file": "logs/nginx-access.log",
+      "line": "10.0.3.13 - - [09/Nov/2026:11:04:19 +0000] \"GET /api/cart HTTP/1.1\" 502 157 \"-\" \"Mozilla/5.0\" rt=0.006 urt=0.004"
+     },
+     {
+      "file": "logs/nginx-access.log",
+      "line": "10.0.3.87 - - [09/Nov/2026:11:04:33 +0000] \"POST /api/checkout HTTP/1.1\" 502 157 \"-\" \"Mozilla/5.0\" rt=0.021 urt=0.004"
+     },
+     {
+      "file": "logs/nginx-access.log",
+      "line": "10.0.3.30 - - [09/Nov/2026:11:04:56 +0000] \"POST /api/products HTTP/1.1\" 502 157 \"-\" \"Mozilla/5.0\" rt=0.006 urt=0.004"
+     },
+     {
+      "file": "logs/nginx-access.log",
+      "line": "10.0.3.33 - - [09/Nov/2026:11:05:16 +0000] \"POST /api/products HTTP/1.1\" 502 157 \"-\" \"Mozilla/5.0\" rt=0.010 urt=0.004"
+     },
+     {
+      "file": "logs/nginx-access.log",
+      "line": "10.0.3.47 - - [09/Nov/2026:11:05:27 +0000] \"POST /api/orders HTTP/1.1\" 502 157 \"-\" \"Mozilla/5.0\" rt=0.014 urt=0.004"
+     },
+     {
+      "file": "logs/nginx-access.log",
+      "line": "10.0.3.25 - - [09/Nov/2026:11:05:44 +0000] \"POST /api/checkout HTTP/1.1\" 502 157 \"-\" \"Mozilla/5.0\" rt=0.017 urt=0.004"
+     },
+     {
+      "file": "logs/nginx-access.log",
+      "line": "10.0.3.88 - - [09/Nov/2026:11:06:12 +0000] \"POST /api/products HTTP/1.1\" 502 157 \"-\" \"Mozilla/5.0\" rt=0.024 urt=0.004"
+     },
+     {
+      "file": "logs/nginx-access.log",
+      "line": "10.0.3.15 - - [09/Nov/2026:11:06:23 +0000] \"POST /api/products HTTP/1.1\" 502 157 \"-\" \"Mozilla/5.0\" rt=0.009 urt=0.004"
+     },
+     {
+      "file": "logs/nginx-access.log",
+      "line": "10.0.3.69 - - [09/Nov/2026:11:06:37 +0000] \"GET /api/products HTTP/1.1\" 502 157 \"-\" \"Mozilla/5.0\" rt=0.011 urt=0.004"
+     },
+     {
+      "file": "logs/nginx-access.log",
+      "line": "10.0.3.42 - - [09/Nov/2026:11:06:58 +0000] \"GET /api/orders HTTP/1.1\" 502 157 \"-\" \"Mozilla/5.0\" rt=0.018 urt=0.004"
+     },
+     {
+      "file": "logs/nginx-access.log",
+      "line": "10.0.3.17 - - [09/Nov/2026:11:07:23 +0000] \"GET /api/products HTTP/1.1\" 502 157 \"-\" \"Mozilla/5.0\" rt=0.023 urt=0.004"
+     }
+    ],
+    "total_matches": 19,
+    "files": [
+     "logs/nginx-access.log",
+     "logs/nginx-error.log",
+     "logs/postgresql.log",
+     "logs/systemd.log"
+    ]
+   }
+  },
+  {
+   "tool": "submit_ticket",
+   "args": {
+    "title": "shop-api v2.14.0 deploy crashes with ModuleNotFoundError, 502 errors",
+    "severity": "P1",
+    "services": [
+     "shop-api"
+    ],
+    "start_time": "2026-11-09T10:59:00Z",
+    "alerts": [
+     "772f1bfad0eeba59",
+     "3fbc0b576ca5821f"
+    ],
+    "cause": "bad_deploy_or_config_change",
+    "cause_summary": "Deploy of shop-api v2.14.0 at 10:59 introduced a missing pricing_v3 module, crashing the service and causing 502 errors on all API requests.",
+    "confidence": 0.97,
+    "evidence": [
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  9 11:02:05 api-1 shop-api[7100]: ModuleNotFoundError: No module named 'pricing_v3'"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  9 11:02:05 api-1 systemd[1]: shop-api.service: Main process exited, code=exited, status=1/FAILURE"
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/09 11:02:07 [error] 902#902: *8000 connect() failed (111: Connection refused) while reading response header from upstream, client: 10.0.3.60, server: shop.example.test, request: \"GET /api/cart HTTP/1.1\", upstream: \"http://10.0.2.5:8000/api/cart\", host: \"shop.example.test\""
+     }
+    ],
+    "next_steps": "[\"Roll back shop-api to v2.13.2 immediately to restore service\"], [\"Verify the pricing_v3 module is included in the deploy artifact before re-deploying\"], [\"Re-deploy the fixed build and confirm health checks and 5xx rate recover\"]"
+   },
+   "result": {
+    "accepted": false,
+    "errors": [
+     "next_steps: Input should be a valid list"
+    ]
+   }
+  },
+  {
+   "tool": "submit_ticket",
+   "args": {
+    "title": "shop-api v2.14.0 deploy crashes with ModuleNotFoundError, 502 errors",
+    "severity": "P1",
+    "services": [
+     "shop-api"
+    ],
+    "start_time": "2026-11-09T10:59:00Z",
+    "alerts": [
+     "772f1bfad0eeba59",
+     "3fbc0b576ca5821f"
+    ],
+    "cause": "bad_deploy_or_config_change",
+    "cause_summary": "Deploy of shop-api v2.14.0 at 10:59 introduced a missing pricing_v3 module, crashing the service and causing 502 errors on all API requests.",
+    "confidence": 0.97,
+    "evidence": [
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  9 11:02:05 api-1 shop-api[7100]: ModuleNotFoundError: No module named 'pricing_v3'"
+     },
+     {
+      "file": "logs/systemd.log",
+      "line": "Nov  9 11:02:05 api-1 systemd[1]: shop-api.service: Main process exited, code=exited, status=1/FAILURE"
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/09 11:02:07 [error] 902#902: *8000 connect() failed (111: Connection refused) while reading response header from upstream, client: 10.0.3.60, server: shop.example.test, request: \"GET /api/cart HTTP/1.1\", upstream: \"http://10.0.2.5:8000/api/cart\", host: \"shop.example.test\""
+     }
+    ],
+    "next_steps": [
+     "Roll back shop-api to v2.13.2 immediately to restore service",
+     "Verify the pricing_v3 module is included in the deploy artifact before re-deploying",
+     "Re-deploy the fixed build and confirm health checks and 5xx rate recover"
+    ]
+   },
+   "result": {
+    "accepted": true,
+    "ticket_number": 1
+   }
+  }
+ ],
+ "tool_calls": 8,
+ "latency_s": 100.53,
+ "tokens_in": 19161,
+ "tokens_out": 3327,
+ "cost_usd": 0.0,
+ "error": null
+}

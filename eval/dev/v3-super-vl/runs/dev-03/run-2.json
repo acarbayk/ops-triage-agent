@@ -1,0 +1,213 @@
+{
+ "incident": "dev-03",
+ "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+ "tickets": [
+  {
+   "title": "shop-api api-1 CPU saturation causing checkout timeouts",
+   "severity": "P1",
+   "services": [
+    "shop-api"
+   ],
+   "start_time": "2026-11-06T10:05:00Z",
+   "alerts": [
+    "99558be831d277c9",
+    "90a1160d7587f487"
+   ],
+   "cause": "cpu_saturation",
+   "cause_summary": "CPU on shop-api api-1 saturated above 95% from ~10:05, starving the API and causing upstream timeouts on /api/checkout so customers cannot complete purchases.",
+   "confidence": 0.85,
+   "evidence": [
+    {
+     "file": "logs/nginx-error.log",
+     "line": "2026/11/06 10:07:29 [error] 902#902: *9100 upstream timed out (110: Connection timed out) while reading response header from upstream, client: 10.0.3.40, server: shop.example.test, request: \"GET /api/checkout HTTP/1.1\", upstream: \"http://10.0.2.5:8000/api/checkout\", host: \"shop.example.test\""
+    },
+    {
+     "file": "logs/nginx-error.log",
+     "line": "2026/11/06 10:08:20 [error] 902#902: *9101 upstream timed out (110: Connection timed out) while reading response header from upstream, client: 10.0.3.41, server: shop.example.test, request: \"GET /api/checkout HTTP/1.1\", upstream: \"http://10.0.2.5:8000/api/checkout\", host: \"shop.example.test\""
+    }
+   ],
+   "next_steps": [
+    "Identify and throttle the CPU-consuming process on api-1 (check top/ps and systemd units).",
+    "If a runaway request or deploy caused the spike, roll back or restart shop-api on api-1 to restore checkout.",
+    "Monitor node_cpu_busy_ratio and /api/checkout error rate until recovery; scale out api instances if saturation recurs."
+   ]
+  }
+ ],
+ "trace": [
+  {
+   "tool": "search_logs",
+   "args": {
+    "query": "error|fail|refused|timeout|space|memory|expired|deadlock"
+   },
+   "result": {
+    "matches": [
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/06 10:07:29 [error] 902#902: *9100 upstream timed out (110: Connection timed out) while reading response header from upstream, client: 10.0.3.40, server: shop.example.test, request: \"GET /api/checkout HTTP/1.1\", upstream: \"http://10.0.2.5:8000/api/checkout\", host: \"shop.example.test\""
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/06 10:08:20 [error] 902#902: *9101 upstream timed out (110: Connection timed out) while reading response header from upstream, client: 10.0.3.41, server: shop.example.test, request: \"GET /api/checkout HTTP/1.1\", upstream: \"http://10.0.2.5:8000/api/checkout\", host: \"shop.example.test\""
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/06 10:09:05 [error] 902#902: *9102 upstream timed out (110: Connection timed out) while reading response header from upstream, client: 10.0.3.42, server: shop.example.test, request: \"GET /api/checkout HTTP/1.1\", upstream: \"http://10.0.2.5:8000/api/checkout\", host: \"shop.example.test\""
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/06 10:10:08 [error] 902#902: *9103 upstream timed out (110: Connection timed out) while reading response header from upstream, client: 10.0.3.43, server: shop.example.test, request: \"GET /api/checkout HTTP/1.1\", upstream: \"http://10.0.2.5:8000/api/checkout\", host: \"shop.example.test\""
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/06 10:11:29 [error] 902#902: *9104 upstream timed out (110: Connection timed out) while reading response header from upstream, client: 10.0.3.44, server: shop.example.test, request: \"GET /api/checkout HTTP/1.1\", upstream: \"http://10.0.2.5:8000/api/checkout\", host: \"shop.example.test\""
+     }
+    ],
+    "total_matches": 5,
+    "files": [
+     "logs/nginx-access.log",
+     "logs/nginx-error.log",
+     "logs/postgresql.log",
+     "logs/systemd.log"
+    ]
+   }
+  },
+  {
+   "tool": "get_metric",
+   "args": {
+    "name": "cpu",
+    "instance": "api-1"
+   },
+   "result": {
+    "series": [
+     {
+      "metric": "node_cpu_busy_ratio",
+      "labels": {
+       "instance": "api-1"
+      },
+      "points": [
+       [
+        "2026-11-06T09:25:00Z",
+        0.3774
+       ],
+       [
+        "2026-11-06T09:29:00Z",
+        0.3811
+       ],
+       [
+        "2026-11-06T09:33:00Z",
+        0.3809
+       ],
+       [
+        "2026-11-06T09:37:00Z",
+        0.3805
+       ],
+       [
+        "2026-11-06T09:41:00Z",
+        0.3783
+       ],
+       [
+        "2026-11-06T09:45:00Z",
+        0.3828
+       ],
+       [
+        "2026-11-06T09:49:00Z",
+        0.3791
+       ],
+       [
+        "2026-11-06T09:53:00Z",
+        0.3797
+       ],
+       [
+        "2026-11-06T09:57:00Z",
+        0.5248
+       ],
+       [
+        "2026-11-06T10:01:00Z",
+        0.8274
+       ],
+       [
+        "2026-11-06T10:05:00Z",
+        0.971
+       ],
+       [
+        "2026-11-06T10:09:00Z",
+        0.9742
+       ],
+       [
+        "2026-11-06T10:13:00Z",
+        0.9731
+       ],
+       [
+        "2026-11-06T10:17:00Z",
+        0.9858
+       ],
+       [
+        "2026-11-06T10:21:00Z",
+        0.9715
+       ],
+       [
+        "2026-11-06T10:25:00Z",
+        0.9771
+       ]
+      ],
+      "min": 0.3766,
+      "max": 0.9892
+     }
+    ]
+   }
+  },
+  {
+   "tool": "recent_changes",
+   "args": {
+    "service": "shop-api"
+   },
+   "result": {
+    "changes": []
+   }
+  },
+  {
+   "tool": "submit_ticket",
+   "args": {
+    "title": "shop-api api-1 CPU saturation causing checkout timeouts",
+    "severity": "P1",
+    "services": [
+     "shop-api"
+    ],
+    "start_time": "2026-11-06T10:05:00Z",
+    "alerts": [
+     "99558be831d277c9",
+     "90a1160d7587f487"
+    ],
+    "cause": "cpu_saturation",
+    "cause_summary": "CPU on shop-api api-1 saturated above 95% from ~10:05, starving the API and causing upstream timeouts on /api/checkout so customers cannot complete purchases.",
+    "confidence": 0.85,
+    "evidence": [
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/06 10:07:29 [error] 902#902: *9100 upstream timed out (110: Connection timed out) while reading response header from upstream, client: 10.0.3.40, server: shop.example.test, request: \"GET /api/checkout HTTP/1.1\", upstream: \"http://10.0.2.5:8000/api/checkout\", host: \"shop.example.test\""
+     },
+     {
+      "file": "logs/nginx-error.log",
+      "line": "2026/11/06 10:08:20 [error] 902#902: *9101 upstream timed out (110: Connection timed out) while reading response header from upstream, client: 10.0.3.41, server: shop.example.test, request: \"GET /api/checkout HTTP/1.1\", upstream: \"http://10.0.2.5:8000/api/checkout\", host: \"shop.example.test\""
+     }
+    ],
+    "next_steps": [
+     "Identify and throttle the CPU-consuming process on api-1 (check top/ps and systemd units).",
+     "If a runaway request or deploy caused the spike, roll back or restart shop-api on api-1 to restore checkout.",
+     "Monitor node_cpu_busy_ratio and /api/checkout error rate until recovery; scale out api instances if saturation recurs."
+    ]
+   },
+   "result": {
+    "accepted": true,
+    "ticket_number": 1
+   }
+  }
+ ],
+ "tool_calls": 4,
+ "final_message": "Ticket 1 filed for the shop-api api-1 CPU saturation fault causing checkout timeouts; the staging probe, late job, and single container restart were excluded as noise.",
+ "latency_s": 37.24,
+ "tokens_in": 10835,
+ "tokens_out": 1816,
+ "cost_usd": 0.0,
+ "error": null
+}
