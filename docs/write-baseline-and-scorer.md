@@ -24,8 +24,11 @@ Run all tests any time with `python -m pytest -q`. Twelve fail on purpose until 
 4. **`classify`**. For each cause and pattern in `KEYWORDS`: add 3 for every alert whose text matches, add 1 for every nearby log line (window: first alert start to start plus `WINDOW`) that matches, and remember the first matching log line per cause. The winner is the highest vote; a tie goes to the cause listed first; no votes at all means `DEFAULT_CAUSE`. Evidence is that cause's first matching line, or an empty list.
 5. **`run_baseline`**. For each group, build one ticket dict with the keys of `triage.ticket.Ticket` (`title`, `severity`, `services`, `start_time`, `alerts`, `cause`, `cause_summary`, `confidence`, `evidence`, `next_steps`). The severity is the smallest `SEVERITY` value among the group's alerts (P1 sorts before P2); an unknown severity counts as P3. Finish by returning the run record shown in the docstring.
 
-        python -m pytest -q -k baseline
+        python -m pytest -q tests/test_triage.py -k baseline
         python -m triage baseline dev-01
+
+    Two more baseline tests, in `tests/test_guard_saved_runs.py`, score the baseline's tickets, so they pass
+    only once Part 2 is done.
 
 Try it on your own incidents too: `python -m triage baseline work-01` prints the tickets. Compare its cause
 with the one in your `truth.json`. Where the rules guess wrong, ask why.
@@ -40,18 +43,23 @@ Start with cause accuracy because it is the headline number.
 
 2. **`score_run`, part A: cause accuracy.** Get `incident.truth()["groups"]`, match, and count the groups whose matched ticket has the true `cause`. A group without a ticket counts as wrong. Fill the other keys with the stub's zeros for now.
 
-        python -m pytest -q -k "wrong_cause or no_tickets"
+        python -m pytest -q -k no_tickets
 
 3. **`_pairs` and `pairwise_f1`**. All pairs of fingerprints inside each group (`itertools.combinations`), as a set. Precision is hits over predicted pairs, recall is hits over true pairs, F1 combines them. Handle the empty cases from the docstring.
 
-        python -m pytest -q -k "splitting_a_group or unrelated_alert"
+        python -m pytest -q -k splitting_a_group
 
 4. **`score_run`, part B.** Add severity match, evidence rate (a true evidence line counts when the ticket quotes the same file and line), grouping F1, and the fabricated-line count using `log_lines_of`.
 
-        python -m pytest -q -k "perfect_tickets or invented_evidence"
+        python -m pytest -q -k "perfect_tickets or invented_evidence or wrong_cause or unrelated_alert"
+
+    The last two need part B: one checks severity and grouping, the other the grouping F1 that `score_run`
+    now reports.
 
 5. **`log_lines_of`**: write it when part B asks for it.
 6. **`per_incident`** and **`overall`**. The first is a mean per key. The second weights by group counts: add up correct groups over all runs, then divide by total groups (not the mean of the percentages). `cause_accuracy_per_run` needs the runs grouped by `run_index`.
+
+        python -m pytest -q tests/test_guard_saved_runs.py
 
 ## Finish
 
