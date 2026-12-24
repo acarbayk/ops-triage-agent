@@ -1,0 +1,16 @@
+[
+  {
+    "time": "2026-12-03T11:00:00Z",
+    "type": "deploy",
+    "service": "shop-api",
+    "description": "Deploy shop-api v5.2.1",
+    "author": "pipeline"
+  },
+  {
+    "time": "2026-12-04T08:55:00Z",
+    "type": "config",
+    "service": "reports",
+    "description": "Rotate reports-sync API token",
+    "author": "s.arslan"
+  }
+]

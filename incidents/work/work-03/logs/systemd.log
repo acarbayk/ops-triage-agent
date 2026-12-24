@@ -1,0 +1,4 @@
+Dec  4 09:06:02 db-1 systemd[1]: Started logrotate.service - Rotate log files.
+Dec  4 09:14:30 reports-1 reports-sync[2204]: x509: certificate has expired or is not yet valid: current time 2026-12-04T09:14:30Z is after 2026-12-04T09:00:00Z
+Dec  4 09:14:36 reports-1 systemd[1]: reports-sync.service: Failed with result 'exit-code'.
+Dec  4 09:40:12 db-1 systemd[1]: Started logrotate.service - Rotate log files.

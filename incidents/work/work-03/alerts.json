@@ -1,0 +1,93 @@
+{
+  "version": "4",
+  "groupKey": "{}:{severity=~\"critical|warning|info\"}",
+  "truncatedAlerts": 0,
+  "status": "firing",
+  "receiver": "ops-triage",
+  "groupLabels": {},
+  "commonLabels": {},
+  "commonAnnotations": {},
+  "externalURL": "http://alertmanager.example.test:9093",
+  "alerts": [
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "LowSwapUsage",
+        "instance": "tools-1",
+        "service": "node",
+        "severity": "info"
+      },
+      "annotations": {
+        "summary": "Swap usage on tools-1 at 12%"
+      },
+      "startsAt": "2026-12-04T09:05:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=LowSwapUsage",
+      "fingerprint": "174b96c9da319c34"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "ReportSyncFailed",
+        "instance": "reports-1",
+        "service": "reports",
+        "severity": "warning"
+      },
+      "annotations": {
+        "summary": "reports-sync.service entered failed state"
+      },
+      "startsAt": "2026-12-04T09:16:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=ReportSyncFailed",
+      "fingerprint": "c2eef5250da75b68"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "ReportsProbeFailing",
+        "instance": "reports-1",
+        "service": "reports",
+        "severity": "warning"
+      },
+      "annotations": {
+        "summary": "HTTPS probe of reports.example.test failing for 5 minutes"
+      },
+      "startsAt": "2026-12-04T09:20:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=ReportsProbeFailing",
+      "fingerprint": "d709b30632338045"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "PostgresLocksWaiting",
+        "instance": "db-1",
+        "service": "postgres",
+        "severity": "warning"
+      },
+      "annotations": {
+        "summary": "More than 5 sessions waiting on locks for 5 minutes"
+      },
+      "startsAt": "2026-12-04T09:36:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=PostgresLocksWaiting",
+      "fingerprint": "94ceb38f063f673c"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "CheckoutSlow",
+        "instance": "api-1",
+        "service": "shop-api",
+        "severity": "warning"
+      },
+      "annotations": {
+        "summary": "Checkout p95 latency above 3s for 5 minutes"
+      },
+      "startsAt": "2026-12-04T09:37:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=CheckoutSlow",
+      "fingerprint": "bf19a760cecec675"
+    }
+  ]
+}

@@ -21,7 +21,7 @@ from triage.tools import Toolbox  # noqa: E402
 
 @pytest.fixture
 def tree(tmp_path, monkeypatch):
-    shutil.copytree(ROOT / "incidents", tmp_path / "incidents")
+    shutil.copytree(ROOT / "incidents", tmp_path / "incidents", ignore=shutil.ignore_patterns("work"))
     monkeypatch.setattr(val, "INCIDENTS", tmp_path / "incidents")
     return tmp_path / "incidents"
 

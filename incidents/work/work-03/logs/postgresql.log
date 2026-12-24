@@ -1,0 +1,23 @@
+2026-12-04 09:03:00.210 UTC [1100] LOG:  checkpoint starting: time
+2026-12-04 09:03:30.582 UTC [1100] LOG:  checkpoint complete: wrote 412 buffers (2.5%); write=30.012 s, sync=0.004 s
+2026-12-04 09:14:00.142 UTC [1101] LOG:  checkpoint starting: time
+2026-12-04 09:14:30.208 UTC [1101] LOG:  checkpoint complete: wrote 412 buffers (2.5%); write=30.012 s, sync=0.004 s
+2026-12-04 09:25:00.114 UTC [1102] LOG:  checkpoint starting: time
+2026-12-04 09:25:30.329 UTC [1102] LOG:  checkpoint complete: wrote 412 buffers (2.5%); write=30.012 s, sync=0.004 s
+2026-12-04 09:30:00.559 UTC [7388] shop@shopdb LOG:  statement: BEGIN
+2026-12-04 09:30:12.407 UTC [7388] shop@shopdb LOG:  statement: UPDATE stock SET quantity = quantity - 1 WHERE sku = 'TS-204'
+2026-12-04 09:33:00.776 UTC [7421] shop@shopdb LOG:  process 7421 still waiting for ShareLock on transaction 51822 after 1000.118 ms
+2026-12-04 09:33:00.469 UTC [7421] shop@shopdb DETAIL:  Process holding the lock: 7388. Wait queue: 7421, 7433.
+2026-12-04 09:33:00.505 UTC [7421] shop@shopdb STATEMENT:  UPDATE stock SET quantity = quantity - 2 WHERE sku = 'TS-204'
+2026-12-04 09:36:00.565 UTC [1103] LOG:  checkpoint starting: time
+2026-12-04 09:36:00.078 UTC [7433] shop@shopdb LOG:  process 7433 still waiting for ShareLock on transaction 51822 after 1000.093 ms
+2026-12-04 09:36:30.945 UTC [1103] LOG:  checkpoint complete: wrote 412 buffers (2.5%); write=30.012 s, sync=0.004 s
+2026-12-04 09:41:00.704 UTC [7421] shop@shopdb ERROR:  canceling statement due to lock timeout
+2026-12-04 09:41:00.603 UTC [7421] shop@shopdb CONTEXT:  while updating tuple (12,4) in relation "stock"
+2026-12-04 09:47:00.852 UTC [1104] LOG:  checkpoint starting: time
+2026-12-04 09:47:00.368 UTC [7450] shop@shopdb LOG:  process 7450 still waiting for ShareLock on transaction 51822 after 1000.140 ms
+2026-12-04 09:47:30.808 UTC [1104] LOG:  checkpoint complete: wrote 412 buffers (2.5%); write=30.012 s, sync=0.004 s
+2026-12-04 09:58:00.253 UTC [1105] LOG:  checkpoint starting: time
+2026-12-04 09:58:30.994 UTC [1105] LOG:  checkpoint complete: wrote 412 buffers (2.5%); write=30.012 s, sync=0.004 s
+2026-12-04 10:09:00.810 UTC [1106] LOG:  checkpoint starting: time
+2026-12-04 10:09:30.136 UTC [1106] LOG:  checkpoint complete: wrote 412 buffers (2.5%); write=30.012 s, sync=0.004 s

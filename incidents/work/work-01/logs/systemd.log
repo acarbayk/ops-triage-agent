@@ -1,0 +1,18 @@
+Dec  2 08:02:00 app-2 shop-web[640]: log level set to DEBUG by reload (SIGHUP)
+Dec  2 08:04:00 app-2 shop-web[640]: DEBUG request trace id=8994892 cart items=5 ms=202
+Dec  2 08:06:54 app-2 systemd[1]: Started logrotate.service - Rotate log files.
+Dec  2 08:07:00 app-2 shop-web[640]: DEBUG request trace id=2822234 cart items=2 ms=254
+Dec  2 08:10:00 app-2 shop-web[640]: DEBUG request trace id=1493490 cart items=3 ms=106
+Dec  2 08:13:00 app-2 shop-web[640]: DEBUG request trace id=1382284 cart items=1 ms=139
+Dec  2 08:16:00 app-2 shop-web[640]: DEBUG request trace id=3609344 cart items=2 ms=46
+Dec  2 08:19:00 app-2 shop-web[640]: DEBUG request trace id=5766088 cart items=3 ms=221
+Dec  2 08:22:00 app-2 shop-web[640]: DEBUG request trace id=5101469 cart items=5 ms=295
+Dec  2 08:25:00 app-2 shop-web[640]: DEBUG request trace id=2759686 cart items=4 ms=102
+Dec  2 08:28:00 app-2 shop-web[640]: DEBUG request trace id=9564249 cart items=5 ms=168
+Dec  2 08:31:00 app-2 shop-web[640]: DEBUG request trace id=4317339 cart items=6 ms=263
+Dec  2 08:34:00 app-2 shop-web[640]: DEBUG request trace id=1390070 cart items=4 ms=251
+Dec  2 08:37:00 app-2 shop-web[640]: DEBUG request trace id=9880980 cart items=5 ms=121
+Dec  2 08:40:00 app-2 shop-web[640]: DEBUG request trace id=4427018 cart items=6 ms=151
+Dec  2 08:40:56 app-2 systemd[1]: Started logrotate.service - Rotate log files.
+Dec  2 08:43:00 app-2 shop-web[640]: DEBUG request trace id=9885532 cart items=2 ms=109
+Dec  2 08:46:18 app-2 systemd-journald[310]: Failed to write entry (23 items, 612 bytes), ignoring: No space left on device
