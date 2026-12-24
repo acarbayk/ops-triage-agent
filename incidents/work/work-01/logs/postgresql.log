@@ -1,0 +1,17 @@
+2026-12-02 08:03:00.469 UTC [1100] LOG:  checkpoint starting: time
+2026-12-02 08:03:30.423 UTC [1100] LOG:  checkpoint complete: wrote 412 buffers (2.5%); write=30.012 s, sync=0.004 s
+2026-12-02 08:14:00.942 UTC [1101] LOG:  checkpoint starting: time
+2026-12-02 08:14:30.979 UTC [1101] LOG:  checkpoint complete: wrote 412 buffers (2.5%); write=30.012 s, sync=0.004 s
+2026-12-02 08:25:00.819 UTC [1102] LOG:  checkpoint starting: time
+2026-12-02 08:25:30.945 UTC [1102] LOG:  checkpoint complete: wrote 412 buffers (2.5%); write=30.012 s, sync=0.004 s
+2026-12-02 08:36:00.413 UTC [1103] LOG:  checkpoint starting: time
+2026-12-02 08:36:30.275 UTC [1103] LOG:  checkpoint complete: wrote 412 buffers (2.5%); write=30.012 s, sync=0.004 s
+2026-12-02 08:46:06.238 UTC [2210] shop@shopdb ERROR:  could not extend file "base/16384/24576": No space left on device
+2026-12-02 08:46:06.936 UTC [2210] shop@shopdb HINT:  Check free disk space.
+2026-12-02 08:46:30.758 UTC [2210] shop@shopdb STATEMENT:  INSERT INTO orders (customer_id, total) VALUES (4411, 82.40)
+2026-12-02 08:47:00.252 UTC [1104] LOG:  checkpoint starting: time
+2026-12-02 08:47:30.484 UTC [1104] LOG:  checkpoint complete: wrote 412 buffers (2.5%); write=30.012 s, sync=0.004 s
+2026-12-02 08:58:00.504 UTC [1105] LOG:  checkpoint starting: time
+2026-12-02 08:58:30.130 UTC [1105] LOG:  checkpoint complete: wrote 412 buffers (2.5%); write=30.012 s, sync=0.004 s
+2026-12-02 09:09:00.347 UTC [1106] LOG:  checkpoint starting: time
+2026-12-02 09:09:30.444 UTC [1106] LOG:  checkpoint complete: wrote 412 buffers (2.5%); write=30.012 s, sync=0.004 s

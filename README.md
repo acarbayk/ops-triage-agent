@@ -43,9 +43,10 @@ the noise of 3 runs. Super VL was chosen for its higher cause accuracy.
 
 ## The demo site
 
-`site/` is a static page that replays the saved runs: an incident picker, raw alerts, answer-key
-groups, the agent's tool calls step by step, the ticket drafts, an Evaluation page and an About
-page. It has no server and no model key; it only reads JSON files from `site/data/`.
+`site/` is a static page that replays the saved runs: score tiles against the rule baseline, an
+incident picker, the alerts, the agent's tool calls step by step (a step list beside a detail view,
+with the raw JSON one click away), the ticket drafts checked against the answer key, an Evaluation
+page and an About page. Live demo: https://acarbayk.github.io/ops-triage-agent/ It has no server and no model key; it only reads JSON files from `site/data/`.
 
 ```
 python tools/build_site.py           # rebuild site/data from incidents/ and eval/
@@ -142,5 +143,40 @@ python -m pytest
 
 The validator checks counts, file set, Alertmanager fields, log line formats, that every
 alert is accounted for in `truth.json`, and that every evidence line appears verbatim in a log.
+It also checks an optional `incidents/work/` folder of hand-written incidents with the same file,
+field, log format, evidence and invented-name rules, but no count or two-fault rule.
+`python tools/make_metrics.py spec.json incidents/work/work-01/metrics.json` writes a
+`metrics.json` from a few values per series (see the script's header for the spec).
+
+## Guard tests
+
+`tests/test_guard_saved_runs.py` replays the committed saved runs so a rewritten piece of the agent
+cannot change a published score unnoticed: every recorded tool call through `Toolbox.call`, all 75
+saved runs through `run_agent` with a scripted model, a re-score of the 45 test runs and of the
+rule baseline against `eval/results.json`, every saved `submit_ticket` argument through `Ticket`,
+and `triage.cli.main` for `run`, `baseline` and `eval`.
+
+## Who wrote what
+
+Plan B: Kaya Acarbay writes the pieces marked "Kaya" below, in rounds, with the crew writing the
+guard tests, step guides and review. Until a piece is rewritten, the crew wrote it.
+
+| Piece | Author now | Planned author |
+|---|---|---|
+| `triage/ticket.py` (Ticket, Evidence) | Kaya with Claude (round 1) | Kaya |
+| `triage/tools.py` (four tools) | Kaya (round 1) | Kaya |
+| Hand-written incidents in `incidents/work/` | crew (written at the captain's request; work-01 severity and timing fixes also by the crew; Kaya reviews) | Kaya |
+| `triage/baseline.py` (rule baseline) | Kaya (round 3; stub until written) | Kaya |
+| `triage/scoring.py` (scorer) | Kaya (round 3; stub until written) | Kaya |
+| `triage/cli.py` (command line) | crew | Kaya |
+| `triage/agent.py` (agent loop, `run_agent`, `_submit`) | crew | Kaya |
+| `triage/prompt.py`, `triage/incident.py`, `triage/evaluate.py` | crew | crew |
+| `tools/validate_incidents.py`, `tools/make_metrics.py`, other `tools/` | crew | crew |
+| `tools/generate_incidents.py` and the 25 generated incidents | crew | crew |
+| `lab/`, `site/`, `.github/` | crew | crew |
+| `tests/` (guard tests and earlier tests) | crew | crew |
+| Case study sections "What I learned" and "What I would change" | not written yet | Kaya |
+
+This table changes as each rewrite lands.
 
 Requires Python 3.12 or later. MIT licensed.

@@ -1,0 +1,20 @@
+Dec  3 13:00:00 api-1 shop-api[812]: sms sent to provider ok status=200 template=order_shipped
+Dec  3 13:06:00 api-1 shop-api[812]: sms sent to provider ok status=200 template=order_shipped
+Dec  3 13:06:22 api-1 systemd[1]: Started logrotate.service - Rotate log files.
+Dec  3 13:12:00 api-1 shop-api[812]: sms sent to provider ok status=200 template=order_shipped
+Dec  3 13:18:00 api-1 shop-api[812]: sms sent to provider ok status=200 template=order_shipped
+Dec  3 13:21:00 api-1 shop-api[812]: sms provider request failed: 503 Service Unavailable from https://api.texthub.example.test/v2/send
+Dec  3 13:21:24 api-1 shop-api[812]: sms provider request failed: 503 Service Unavailable from https://api.texthub.example.test/v2/send; retry 1 of 5 queued
+Dec  3 13:22:00 api-1 shop-api[812]: sms provider request failed: 503 Service Unavailable from https://api.texthub.example.test/v2/send; retry 4 of 5 queued
+Dec  3 13:25:00 api-1 shop-api[812]: sms provider request failed: 503 Service Unavailable from https://api.texthub.example.test/v2/send; retry 2 of 5 queued
+Dec  3 13:28:00 api-1 shop-api[812]: sms provider request failed: 503 Service Unavailable from https://api.texthub.example.test/v2/send; retry 2 of 5 queued
+Dec  3 13:31:00 api-1 shop-api[812]: sms provider request failed: 503 Service Unavailable from https://api.texthub.example.test/v2/send; retry 2 of 5 queued
+Dec  3 13:34:00 api-1 shop-api[812]: sms provider request failed: 503 Service Unavailable from https://api.texthub.example.test/v2/send; retry 4 of 5 queued
+Dec  3 13:37:00 api-1 shop-api[812]: sms provider request failed: 503 Service Unavailable from https://api.texthub.example.test/v2/send; retry 4 of 5 queued
+Dec  3 13:40:00 api-1 shop-api[812]: sms provider request failed: 503 Service Unavailable from https://api.texthub.example.test/v2/send; retry 2 of 5 queued
+Dec  3 13:40:04 api-1 systemd[1]: Started logrotate.service - Rotate log files.
+Dec  3 13:43:00 api-1 shop-api[812]: sms provider request failed: 503 Service Unavailable from https://api.texthub.example.test/v2/send; retry 1 of 5 queued
+Dec  3 13:46:00 api-1 shop-api[812]: sms provider request failed: 503 Service Unavailable from https://api.texthub.example.test/v2/send; retry 3 of 5 queued
+Dec  3 13:49:00 api-1 shop-api[812]: sms provider request failed: 503 Service Unavailable from https://api.texthub.example.test/v2/send; retry 3 of 5 queued
+Dec  3 13:52:00 api-1 shop-api[812]: sms provider request failed: 503 Service Unavailable from https://api.texthub.example.test/v2/send; retry 1 of 5 queued
+Dec  3 13:55:00 api-1 shop-api[812]: sms provider request failed: 503 Service Unavailable from https://api.texthub.example.test/v2/send; retry 4 of 5 queued

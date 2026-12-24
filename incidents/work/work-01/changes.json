@@ -1,0 +1,23 @@
+[
+  {
+    "time": "2026-11-30T14:05:00Z",
+    "type": "deploy",
+    "service": "shop-web",
+    "description": "Deploy shop-web v3.8.1",
+    "author": "pipeline"
+  },
+  {
+    "time": "2026-12-01T09:20:00Z",
+    "type": "config",
+    "service": "backup",
+    "description": "Move nightly backup start from 01:00 to 01:30",
+    "author": "s.arslan"
+  },
+  {
+    "time": "2026-12-02T08:02:00Z",
+    "type": "config",
+    "service": "shop-web",
+    "description": "Set shop-web log level to DEBUG while investigating a slow cart report",
+    "author": "m.demir"
+  }
+]

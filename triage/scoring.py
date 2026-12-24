@@ -9,72 +9,51 @@
 
 from __future__ import annotations
 
-from itertools import combinations
-from statistics import mean, pstdev
-
-from triage.incident import LOG_FILES, Incident
+from triage.incident import Incident
 
 METRICS = ["cause_accuracy", "grouping_f1", "evidence_rate", "severity_match"]
 
 
+
+
 def match_tickets(truth_groups: list[dict], tickets: list[dict]) -> dict[int, int | None]:
-    """Map each true group to the ticket sharing most alerts with it; a ticket serves one group."""
-    pairs = sorted(
-        ((len(set(g["alerts"]) & set(t["alerts"])), gi, ti)
-         for gi, g in enumerate(truth_groups) for ti, t in enumerate(tickets)),
-        reverse=True)
-    matched: dict[int, int | None] = {gi: None for gi in range(len(truth_groups))}
-    used: set[int] = set()
-    for overlap, gi, ti in pairs:
-        if overlap and matched[gi] is None and ti not in used:
-            matched[gi] = ti
-            used.add(ti)
-    return matched
+    """Map each true group (by index) to the index of the ticket sharing most alerts with it.
+
+    A ticket serves one group only; a group with no overlapping ticket maps to None.
+    """
+    return {gi: None for gi in range(len(truth_groups))}
 
 
 def _pairs(groups: list[list[str]]) -> set[frozenset]:
-    return {frozenset(p) for g in groups for p in combinations(sorted(set(g)), 2)}
+    """Every pair of alert fingerprints that sit in the same group."""
+    return set()
 
 
 def pairwise_f1(truth_groups: list[list[str]], ticket_groups: list[list[str]]) -> float:
-    t, p = _pairs(truth_groups), _pairs(ticket_groups)
-    if not t and not p:
-        return 1.0
-    hit = len(t & p)
-    if not hit:
-        return 0.0
-    precision, recall = hit / len(p), hit / len(t)
-    return 2 * precision * recall / (precision + recall)
+    """F1 of the alert pairs filed together against the alert pairs truly together.
+
+    1.0 when both sides have no pairs, 0.0 when none of the pairs agree.
+    """
+    return 0.0
 
 
 def log_lines_of(incident: Incident) -> set[tuple[str, str]]:
-    return {(rel, ln) for rel in LOG_FILES for ln in incident.log_lines(rel)}
+    """Every (log file, line) of the incident, to check that quoted evidence is real."""
+    return set()
 
 
 def score_run(incident: Incident, run: dict, run_index: int = 0) -> dict:
-    truth = incident.truth()
-    groups, tickets = truth["groups"], run["tickets"]
-    matched = match_tickets(groups, tickets)
-    cause = sev = evid = 0
-    for gi, g in enumerate(groups):
-        ti = matched[gi]
-        if ti is None:
-            continue
-        t = tickets[ti]
-        cause += t["cause"] == g["cause"]
-        sev += t["severity"] == g["severity"]
-        key = {(e["file"], e["line"]) for e in g["evidence"]}
-        evid += any((e["file"], e["line"]) in key for e in t["evidence"])
-    n = len(groups)
-    real = log_lines_of(incident)
-    quoted = [(e["file"], e["line"]) for t in tickets for e in t["evidence"]]
+    """Score one run (its tickets) against the incident's answer key.
+
+    Returns a dict with: incident, run_index, groups, cause_correct, severity_correct, evidence_hit,
+    cause_accuracy, severity_match, evidence_rate, grouping_f1, tickets, fabricated_lines, quoted_lines,
+    latency_s, cost_usd, tokens_in, tokens_out, tool_calls, error.
+    """
     return {
         "incident": incident.id, "run_index": run_index,
-        "groups": n, "cause_correct": cause, "severity_correct": sev, "evidence_hit": evid,
-        "cause_accuracy": cause / n, "severity_match": sev / n, "evidence_rate": evid / n,
-        "grouping_f1": pairwise_f1([g["alerts"] for g in groups], [t["alerts"] for t in tickets]),
-        "tickets": len(tickets),
-        "fabricated_lines": sum(q not in real for q in quoted), "quoted_lines": len(quoted),
+        "groups": 0, "cause_correct": 0, "severity_correct": 0, "evidence_hit": 0,
+        "cause_accuracy": 0.0, "severity_match": 0.0, "evidence_rate": 0.0, "grouping_f1": 0.0,
+        "tickets": 0, "fabricated_lines": 0, "quoted_lines": 0,
         "latency_s": run["latency_s"], "cost_usd": run["cost_usd"],
         "tokens_in": run["tokens_in"], "tokens_out": run["tokens_out"],
         "tool_calls": run["tool_calls"], "error": run["error"],
@@ -82,35 +61,21 @@ def score_run(incident: Incident, run: dict, run_index: int = 0) -> dict:
 
 
 def per_incident(scores: list[dict]) -> dict:
-    """Mean over the runs of one incident."""
+    """Mean over the runs of one incident, for each of METRICS and latency_s, cost_usd, tokens_in,
+    tokens_out, tool_calls and fabricated_lines, plus "runs" (the number of runs)."""
     keys = [*METRICS, "latency_s", "cost_usd", "tokens_in", "tokens_out", "tool_calls", "fabricated_lines"]
-    out = {k: mean(s[k] for s in scores) for k in keys}
-    out["runs"] = len(scores)
-    return out
+    return {**{k: 0.0 for k in keys}, "runs": len(scores)}
 
 
 def overall(scores: list[dict]) -> dict:
-    """Group-weighted rates over every run; means for grouping F1, latency and cost."""
-    groups = sum(s["groups"] for s in scores)
-    out = {
-        "cause_accuracy": sum(s["cause_correct"] for s in scores) / groups,
-        "severity_match": sum(s["severity_correct"] for s in scores) / groups,
-        "evidence_rate": sum(s["evidence_hit"] for s in scores) / groups,
-        "grouping_f1": mean(s["grouping_f1"] for s in scores),
-        "latency_s": mean(s["latency_s"] for s in scores),
-        "cost_usd": mean(s["cost_usd"] for s in scores),
-        "tokens_in": mean(s["tokens_in"] for s in scores),
-        "tokens_out": mean(s["tokens_out"] for s in scores),
-        "tool_calls": mean(s["tool_calls"] for s in scores),
-        "fabricated_lines": sum(s["fabricated_lines"] for s in scores),
-        "quoted_lines": sum(s["quoted_lines"] for s in scores),
-        "failed_runs": sum(1 for s in scores if s["error"]),
-        "runs": len(scores),
-    }
-    by_run: dict[int, list[dict]] = {}
-    for s in scores:
-        by_run.setdefault(s["run_index"], []).append(s)
-    accs = [sum(s["cause_correct"] for s in v) / sum(s["groups"] for s in v) for v in by_run.values()]
-    out["cause_accuracy_per_run"] = accs
-    out["cause_accuracy_stdev"] = pstdev(accs)
-    return out
+    """Roll all runs up. Cause accuracy, severity match and evidence rate are group-weighted (total correct
+    over total groups); grouping_f1, latency_s, cost_usd, tokens_in, tokens_out and tool_calls are means.
+
+    Also returns fabricated_lines and quoted_lines (sums), failed_runs (runs with an error), runs,
+    cause_accuracy_per_run (one cause accuracy per run_index) and cause_accuracy_stdev (population
+    standard deviation of those).
+    """
+    keys = ["cause_accuracy", "severity_match", "evidence_rate", "grouping_f1", "latency_s", "cost_usd",
+            "tokens_in", "tokens_out", "tool_calls", "fabricated_lines", "quoted_lines", "failed_runs"]
+    return {**{k: 0.0 for k in keys}, "runs": len(scores),
+            "cause_accuracy_per_run": [], "cause_accuracy_stdev": 0.0}

@@ -1,0 +1,33 @@
+{
+  "id": "work-01",
+  "split": "work",
+  "groups": [
+    {
+      "alerts": [
+        "4e4f4763d1c960c3",
+        "78e753fb7e7922de",
+        "7206a8224312c77e"
+      ],
+      "cause": "disk_full",
+      "severity": "P1",
+      "evidence": [
+        {
+          "file": "logs/postgresql.log",
+          "line": "2026-12-02 08:46:06.238 UTC [2210] shop@shopdb ERROR:  could not extend file \"base/16384/24576\": No space left on device"
+        },
+        {
+          "file": "logs/systemd.log",
+          "line": "Dec  2 08:46:18 app-2 systemd-journald[310]: Failed to write entry (23 items, 612 bytes), ignoring: No space left on device"
+        },
+        {
+          "file": "logs/nginx-error.log",
+          "line": "2026/12/02 08:46:36 [crit] 902#902: *5100 pwrite() \"/var/lib/nginx/body/0000003817\" failed (28: No space left on device), client: 10.0.3.44, server: shop.example.test, request: \"POST /api/orders HTTP/1.1\", host: \"shop.example.test\""
+        }
+      ]
+    }
+  ],
+  "unrelated_alerts": [
+    "cf420bca7b06fe0b",
+    "646d4da91a9ac5e6"
+  ]
+}

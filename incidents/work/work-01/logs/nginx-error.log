@@ -1,0 +1,1 @@
+2026/12/02 08:46:36 [crit] 902#902: *5100 pwrite() "/var/lib/nginx/body/0000003817" failed (28: No space left on device), client: 10.0.3.44, server: shop.example.test, request: "POST /api/orders HTTP/1.1", host: "shop.example.test"

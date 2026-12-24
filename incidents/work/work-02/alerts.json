@@ -1,0 +1,78 @@
+{
+  "version": "4",
+  "groupKey": "{}:{severity=~\"critical|warning|info\"}",
+  "truncatedAlerts": 0,
+  "status": "firing",
+  "receiver": "ops-triage",
+  "groupLabels": {},
+  "commonLabels": {},
+  "commonAnnotations": {},
+  "externalURL": "http://alertmanager.example.test:9093",
+  "alerts": [
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "DiskSpaceWarning",
+        "instance": "archive-1",
+        "service": "node",
+        "severity": "info",
+        "mountpoint": "/srv/archive"
+      },
+      "annotations": {
+        "summary": "Filesystem /srv/archive on archive-1 is 82% full"
+      },
+      "startsAt": "2026-12-03T13:08:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=DiskSpaceWarning",
+      "fingerprint": "464297cd4edf341f"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "StagingScrapeFlapping",
+        "instance": "staging-1",
+        "service": "prometheus",
+        "severity": "info"
+      },
+      "annotations": {
+        "summary": "Scrape target staging-1:9100 flapped twice in an hour"
+      },
+      "startsAt": "2026-12-03T13:12:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=StagingScrapeFlapping",
+      "fingerprint": "511c39520e9e22d5"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "SmsDeliveryFailures",
+        "instance": "api-1",
+        "service": "shop-api",
+        "severity": "warning"
+      },
+      "annotations": {
+        "summary": "SMS send failure rate above 50% for 5 minutes"
+      },
+      "startsAt": "2026-12-03T13:26:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=SmsDeliveryFailures",
+      "fingerprint": "4a6dbd0b08e401f8"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "NotificationQueueBacklog",
+        "instance": "api-1",
+        "service": "shop-api",
+        "severity": "warning"
+      },
+      "annotations": {
+        "summary": "Notification queue holds more than 200 messages"
+      },
+      "startsAt": "2026-12-03T13:34:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=NotificationQueueBacklog",
+      "fingerprint": "5072635dff8dc4c9"
+    }
+  ]
+}

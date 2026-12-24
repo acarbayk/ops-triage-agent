@@ -1,0 +1,94 @@
+{
+  "version": "4",
+  "groupKey": "{}:{severity=~\"critical|warning|info\"}",
+  "truncatedAlerts": 0,
+  "status": "firing",
+  "receiver": "ops-triage",
+  "groupLabels": {},
+  "commonLabels": {},
+  "commonAnnotations": {},
+  "externalURL": "http://alertmanager.example.test:9093",
+  "alerts": [
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "BackupJobSlow",
+        "instance": "backup-1",
+        "service": "backup",
+        "severity": "info"
+      },
+      "annotations": {
+        "summary": "Nightly backup took 41 minutes, 12 above its usual duration"
+      },
+      "startsAt": "2026-12-02T08:15:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=BackupJobSlow",
+      "fingerprint": "cf420bca7b06fe0b"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "TlsCertExpiresSoon",
+        "instance": "edge-1",
+        "service": "nginx",
+        "severity": "info"
+      },
+      "annotations": {
+        "summary": "Certificate for shop.example.test expires in 21 days"
+      },
+      "startsAt": "2026-12-02T08:20:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=TlsCertExpiresSoon",
+      "fingerprint": "646d4da91a9ac5e6"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "DiskSpaceCritical",
+        "instance": "app-2",
+        "service": "node",
+        "severity": "critical",
+        "mountpoint": "/"
+      },
+      "annotations": {
+        "summary": "Filesystem / on app-2 has less than 5% space left"
+      },
+      "startsAt": "2026-12-02T08:38:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=DiskSpaceCritical",
+      "fingerprint": "4e4f4763d1c960c3"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "PostgresWriteErrors",
+        "instance": "app-2",
+        "service": "postgres",
+        "severity": "critical"
+      },
+      "annotations": {
+        "summary": "PostgreSQL on app-2 is failing writes"
+      },
+      "startsAt": "2026-12-02T08:47:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=PostgresWriteErrors",
+      "fingerprint": "78e753fb7e7922de"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "CheckoutErrorRate",
+        "instance": "app-2",
+        "service": "shop-web",
+        "severity": "warning"
+      },
+      "annotations": {
+        "summary": "shop-web checkout 5xx rate above 5% for 3 minutes"
+      },
+      "startsAt": "2026-12-02T08:49:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.example.test:9090/graph?g0.expr=CheckoutErrorRate",
+      "fingerprint": "7206a8224312c77e"
+    }
+  ]
+}

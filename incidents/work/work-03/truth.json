@@ -1,0 +1,45 @@
+{
+  "id": "work-03",
+  "split": "work",
+  "groups": [
+    {
+      "alerts": [
+        "94ceb38f063f673c",
+        "bf19a760cecec675"
+      ],
+      "cause": "database_locks",
+      "severity": "P2",
+      "evidence": [
+        {
+          "file": "logs/postgresql.log",
+          "line": "2026-12-04 09:33:00.776 UTC [7421] shop@shopdb LOG:  process 7421 still waiting for ShareLock on transaction 51822 after 1000.118 ms"
+        },
+        {
+          "file": "logs/postgresql.log",
+          "line": "2026-12-04 09:41:00.704 UTC [7421] shop@shopdb ERROR:  canceling statement due to lock timeout"
+        }
+      ]
+    },
+    {
+      "alerts": [
+        "d709b30632338045",
+        "c2eef5250da75b68"
+      ],
+      "cause": "certificate_expiry",
+      "severity": "P3",
+      "evidence": [
+        {
+          "file": "logs/nginx-error.log",
+          "line": "2026/12/04 09:14:00 [error] 902#902: *9600 upstream SSL certificate verify error: (10:certificate has expired) while SSL handshaking to upstream, client: 10.0.3.77, server: reports.example.test, request: \"GET /reports/daily HTTP/1.1\", upstream: \"https://10.0.4.9:8443/reports/daily\", host: \"reports.example.test\""
+        },
+        {
+          "file": "logs/systemd.log",
+          "line": "Dec  4 09:14:30 reports-1 reports-sync[2204]: x509: certificate has expired or is not yet valid: current time 2026-12-04T09:14:30Z is after 2026-12-04T09:00:00Z"
+        }
+      ]
+    }
+  ],
+  "unrelated_alerts": [
+    "174b96c9da319c34"
+  ]
+}

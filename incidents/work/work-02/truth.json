@@ -1,0 +1,32 @@
+{
+  "id": "work-02",
+  "split": "work",
+  "groups": [
+    {
+      "alerts": [
+        "4a6dbd0b08e401f8",
+        "5072635dff8dc4c9"
+      ],
+      "cause": "upstream_dependency_down",
+      "severity": "P3",
+      "evidence": [
+        {
+          "file": "logs/systemd.log",
+          "line": "Dec  3 13:21:00 api-1 shop-api[812]: sms provider request failed: 503 Service Unavailable from https://api.texthub.example.test/v2/send"
+        },
+        {
+          "file": "logs/systemd.log",
+          "line": "Dec  3 13:21:24 api-1 shop-api[812]: sms provider request failed: 503 Service Unavailable from https://api.texthub.example.test/v2/send; retry 1 of 5 queued"
+        },
+        {
+          "file": "logs/nginx-error.log",
+          "line": "2026/12/03 13:24:12 [error] 902#902: *7300 upstream timed out (110: Connection timed out) while reading response header from upstream, client: 10.0.3.61, server: shop.example.test, request: \"POST /api/notify HTTP/1.1\", upstream: \"http://10.0.2.5:8000/api/notify\", host: \"shop.example.test\""
+        }
+      ]
+    }
+  ],
+  "unrelated_alerts": [
+    "464297cd4edf341f",
+    "511c39520e9e22d5"
+  ]
+}
