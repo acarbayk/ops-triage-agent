@@ -41,6 +41,20 @@ each, results in `eval/dev/`). The prompt changed three times, against dev only.
 I kept v3 because it raised severity match by 14 points while cause accuracy stayed within
 the noise of 3 runs. Super VL was chosen for its higher cause accuracy.
 
+## The demo site
+
+`site/` is a static page that replays the saved runs: an incident picker, raw alerts, answer-key
+groups, the agent's tool calls step by step, the ticket drafts, an Evaluation page and an About
+page. It has no server and no model key; it only reads JSON files from `site/data/`.
+
+```
+python tools/build_site.py           # rebuild site/data from incidents/ and eval/
+python -m http.server -d site 8000   # open http://localhost:8000
+```
+
+`.github/workflows/pages.yml` publishes `site/` to GitHub Pages. Pages must be switched on once in
+the repository settings (Pages source: GitHub Actions).
+
 ## Run it
 
 ```
