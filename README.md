@@ -43,9 +43,10 @@ the noise of 3 runs. Super VL was chosen for its higher cause accuracy.
 
 ## The demo site
 
-`site/` is a static page that replays the saved runs: an incident picker, raw alerts, answer-key
-groups, the agent's tool calls step by step, the ticket drafts, an Evaluation page and an About
-page. It has no server and no model key; it only reads JSON files from `site/data/`.
+`site/` is a static page that replays the saved runs: score tiles against the rule baseline, an
+incident picker, the alerts, the agent's tool calls step by step (a step list beside a detail view,
+with the raw JSON one click away), the ticket drafts checked against the answer key, an Evaluation
+page and an About page. Live demo: https://acarbayk.github.io/ops-triage-agent/ It has no server and no model key; it only reads JSON files from `site/data/`.
 
 ```
 python tools/build_site.py           # rebuild site/data from incidents/ and eval/
