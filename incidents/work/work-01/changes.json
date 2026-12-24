@@ -14,7 +14,7 @@
     "author": "s.arslan"
   },
   {
-    "time": "2026-12-02T07:41:00Z",
+    "time": "2026-12-02T08:02:00Z",
     "type": "config",
     "service": "shop-web",
     "description": "Set shop-web log level to DEBUG while investigating a slow cart report",

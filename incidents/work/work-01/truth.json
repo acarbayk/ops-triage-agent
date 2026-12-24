@@ -9,7 +9,7 @@
         "7206a8224312c77e"
       ],
       "cause": "disk_full",
-      "severity": "P2",
+      "severity": "P1",
       "evidence": [
         {
           "file": "logs/postgresql.log",
