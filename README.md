@@ -164,7 +164,7 @@ guard tests, step guides and review. Until a piece is rewritten, the crew wrote 
 |---|---|---|
 | `triage/ticket.py` (Ticket, Evidence) | Kaya with Claude (round 1) | Kaya |
 | `triage/tools.py` (four tools) | Kaya (round 1) | Kaya |
-| Hand-written incidents in `incidents/work/` | none yet | Kaya |
+| Hand-written incidents in `incidents/work/` | Kaya (round 2) | Kaya |
 | `triage/baseline.py` (rule baseline) | crew | Kaya |
 | `triage/scoring.py` (scorer) | crew | Kaya |
 | `triage/cli.py` (command line) | crew | Kaya |
