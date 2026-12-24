@@ -14,7 +14,8 @@ RESULTS = {"test": ROOT / "eval" / "results.json", "dev": ROOT / "eval" / "dev" 
 
 def write(path: Path, obj) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(obj, separators=(",", ":"), sort_keys=True) + "\n", encoding="utf-8")
+    with path.open("w", encoding="utf-8", newline="\n") as f:
+        f.write(json.dumps(obj, separators=(",", ":"), sort_keys=True) + "\n")
 
 
 def alert_view(a: dict) -> dict:

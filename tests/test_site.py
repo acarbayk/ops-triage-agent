@@ -1,4 +1,4 @@
-"""Intent: SCR-90 demo-site part. One English static page replays the recorded runs, shows the
+"""Intent: the demo-site part of the ops triage plan. One English static page replays the recorded runs, shows the
 held-out scores, holds no model key and calls no server."""
 import json
 import re

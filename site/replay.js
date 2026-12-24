@@ -23,7 +23,7 @@
   }
 
   function stepLabel(step) {
-    if (step.tool === "submit_ticket") return step.result && step.result.accepted ? "submit_ticket (accepted)" : "submit_ticket (rejected, model retries)";
+    if (step.tool === "submit_ticket") return step.result && step.result.accepted ? "submit_ticket (accepted)" : "submit_ticket (rejected)";
     return step.tool;
   }
 

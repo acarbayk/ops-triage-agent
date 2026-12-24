@@ -33,7 +33,7 @@
   async function demo(id) {
     setNav("demo");
     const index = await getJSON("data/index.json");
-    const current = index.find((i) => i.id === id) || index[0];
+    const current = index.find((i) => i.id === id) || index.find((i) => i.split === "test");
     const data = await getJSON("data/" + current.id + ".json");
 
     const picker = el("select", { id: "picker" },
@@ -77,46 +77,47 @@
 
   function replayView(data) {
     let runIdx = 0, shown = 0, timer = null;
-    const box = el("div", {});
     const stop = () => { if (timer) { clearInterval(timer); timer = null; } };
+    const total = () => data.runs[runIdx].trace.length;
+    const runSel = el("select", { "aria-label": "Recorded run" }, data.runs.map((_, i) => el("option", { value: i }, "Run " + (i + 1))));
+    const reset = el("button", { onclick: () => { stop(); shown = 0; update(); } }, "Reset");
+    const back = el("button", { onclick: () => { stop(); shown--; update(); } }, "Back");
+    const next = el("button", { class: "primary", onclick: () => { stop(); shown++; update(); } }, "Next step");
+    const play = el("button", { onclick: () => {
+      if (timer) { stop(); update(); return; }
+      if (shown >= total()) shown = 0;
+      timer = setInterval(() => { shown++; if (shown >= total()) stop(); update(); }, 1400);
+      update();
+    } }, "Play");
+    const counter = el("span", { class: "muted", "aria-live": "polite" });
+    runSel.addEventListener("change", () => { stop(); runIdx = +runSel.value; shown = 0; update(); });
+    const body = el("div", {});
+    const box = el("div", {}, el("p", { class: "muted" }, "The model reads the alerts, calls up to 8 tools and files tickets."),
+      el("div", { class: "controls" }, runSel, reset, back, next, play, counter), body);
 
-    function render() {
+    // The controls and the live counter persist so the pressed button keeps focus; only the trace below is rebuilt.
+    function update() {
       const run = data.runs[runIdx];
-      const total = run.trace.length;
-      const runSel = el("select", { "aria-label": "Recorded run" }, data.runs.map((_, i) => {
-        const o = el("option", { value: i }, "Run " + (i + 1)); if (i === runIdx) o.selected = true; return o;
-      }));
-      runSel.addEventListener("change", () => { stop(); runIdx = +runSel.value; shown = 0; render(); });
-      const btn = (label, fn, dis, cls) => el("button", { class: cls || "", onclick: fn, ...(dis ? { disabled: "" } : {}) }, label);
-      const controls = el("div", { class: "controls" }, runSel,
-        btn("Reset", () => { stop(); shown = 0; render(); }, shown === 0),
-        btn("Back", () => { stop(); shown--; render(); }, shown === 0),
-        btn("Next step", () => { stop(); shown++; render(); }, shown >= total, "primary"),
-        btn(timer ? "Pause" : "Play", () => {
-          if (timer) { stop(); render(); return; }
-          if (shown >= total) shown = 0;
-          timer = setInterval(() => { shown++; if (shown >= total) stop(); render(); }, 1400);
-          render();
-        }, false),
-        el("span", { class: "muted", "aria-live": "polite" }, "Step " + shown + " of " + total));
+      reset.disabled = back.disabled = shown === 0;
+      next.disabled = shown >= total();
+      play.textContent = timer ? "Pause" : "Play";
+      counter.textContent = "Step " + shown + " of " + total();
 
       const steps = run.trace.slice(0, shown).map((s, i) => el("div", { class: "step" + (s.tool === "submit_ticket" && !(s.result && s.result.accepted) ? " rejected" : "") },
         el("strong", {}, (i + 1) + ". " + R.stepLabel(s)),
         el("div", { class: "muted" }, "Arguments"), el("pre", {}, pretty(s.args)),
         el("div", { class: "muted" }, "Result"), el("pre", {}, pretty(s.result))));
-
       const tickets = R.revealedTickets(run, shown).map((t) => ticketView(t, data.groups));
-      box.replaceChildren(el("div", {},
-        el("p", { class: "muted" }, "The model reads the alerts, calls up to 8 tools and files tickets."),
-        controls,
+      const done = shown >= total();
+      body.replaceChildren(el("div", {},
         shown === 0 ? el("p", { class: "muted" }, "Press Next step to see the agent's first tool call.") : null,
         steps,
         tickets.length ? el("h3", {}, "Ticket draft" + (tickets.length > 1 ? "s" : "")) : null,
         tickets,
-        shown >= total && !run.tickets.length ? el("p", { class: "card" }, "This run filed no ticket.") : null,
-        shown >= total ? el("p", { class: "muted" }, "Run finished in " + run.latency_s + " s using " + run.tokens_in + " tokens in and " + run.tokens_out + " out." + (run.error ? " Run error: " + run.error : "")) : null));
+        done && !run.tickets.length ? el("p", { class: "card" }, "This run filed no ticket.") : null,
+        done ? el("p", { class: "muted" }, "Run finished in " + run.latency_s + " s using " + run.tokens_in + " tokens in and " + run.tokens_out + " out." + (run.error ? " Run error: " + run.error : "")) : null));
     }
-    render();
+    update();
     return box;
   }
 
@@ -188,7 +189,7 @@
         el("li", {}, "The answer keys come from the generator, so the score measures this set, not real production traffic."),
         el("li", {}, "10 incidents were used to tune the prompt; 15 were held out and scored once.")),
       el("h2", {}, "AI assistance"),
-      el("p", {}, "This code, the data generator and this page were built with AI coding agents under the direction of the project's owner, who checks the answer keys and the ticket format. The agent being demonstrated calls an AI model (NVIDIA's Nemotron 3.5 Super VL through an OpenAI-compatible interface)."),
+      el("p", {}, "This project was developed by Kaya Acarbay with AI coding assistants, including the code, the data generator and this page. The owner checks the answer keys and the ticket format. The agent being demonstrated calls an AI model (NVIDIA's Nemotron 3.5 Super VL through an OpenAI-compatible interface)."),
       el("h2", {}, "Limits"),
       el("p", {}, "Severity matching is weak. Latency was measured on a shared free trial key. Three runs per incident is a small sample, so single percentages move by several points between runs."),
       el("p", {}, el("a", { href: "#/evaluation" }, "See the scores"))));

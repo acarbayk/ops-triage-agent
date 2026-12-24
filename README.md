@@ -24,7 +24,7 @@ answer key says P2. Latency was measured with three runs in parallel on a shared
 The incidents are generated, so the score says how the agent does on this set, not on real
 production traffic. The agent quoted 2 evidence lines out of 125 that are not in the logs.
 
-**This code was built with AI coding agents under the direction of its owner.** The incident
+**This project was developed by Kaya Acarbay with AI coding assistants.** The incident
 data is generated and holds no company data.
 
 ## How the model was chosen

@@ -9,7 +9,7 @@ const run = d.runs[0];
 assert.strictEqual(run.trace.length, 5);
 assert.strictEqual(R.revealedTickets(run, 4).length, 0);
 assert.strictEqual(R.revealedTickets(run, 5).length, 1);
-assert.strictEqual(R.stepLabel(run.trace[3]), "submit_ticket (rejected, model retries)");
+assert.strictEqual(R.stepLabel(run.trace[3]), "submit_ticket (rejected)");
 assert.strictEqual(R.stepLabel(run.trace[4]), "submit_ticket (accepted)");
 const g = R.matchGroup(run.tickets[0], d.groups);
 assert.strictEqual(g.cause, "memory_exhaustion");
