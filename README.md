@@ -142,5 +142,40 @@ python -m pytest
 
 The validator checks counts, file set, Alertmanager fields, log line formats, that every
 alert is accounted for in `truth.json`, and that every evidence line appears verbatim in a log.
+It also checks an optional `incidents/work/` folder of hand-written incidents with the same file,
+field, log format, evidence and invented-name rules, but no count or two-fault rule.
+`python tools/make_metrics.py spec.json incidents/work/work-01/metrics.json` writes a
+`metrics.json` from a few values per series (see the script's header for the spec).
+
+## Guard tests
+
+`tests/test_guard_saved_runs.py` replays the committed saved runs so a rewritten piece of the agent
+cannot change a published score unnoticed: every recorded tool call through `Toolbox.call`, all 75
+saved runs through `run_agent` with a scripted model, a re-score of the 45 test runs and of the
+rule baseline against `eval/results.json`, every saved `submit_ticket` argument through `Ticket`,
+and `triage.cli.main` for `run`, `baseline` and `eval`.
+
+## Who wrote what
+
+Plan B: Kaya Acarbay writes the pieces marked "Kaya" below, in rounds, with the crew writing the
+guard tests, step guides and review. Until a piece is rewritten, the crew wrote it.
+
+| Piece | Author now | Planned author |
+|---|---|---|
+| `triage/ticket.py` (Ticket, Evidence) | crew | Kaya |
+| `triage/tools.py` (four tools) | crew | Kaya |
+| Hand-written incidents in `incidents/work/` | none yet | Kaya |
+| `triage/baseline.py` (rule baseline) | crew | Kaya |
+| `triage/scoring.py` (scorer) | crew | Kaya |
+| `triage/cli.py` (command line) | crew | Kaya |
+| `triage/agent.py` (agent loop, `run_agent`, `_submit`) | crew | Kaya |
+| `triage/prompt.py`, `triage/incident.py`, `triage/evaluate.py` | crew | crew |
+| `tools/validate_incidents.py`, `tools/make_metrics.py`, other `tools/` | crew | crew |
+| `tools/generate_incidents.py` and the 25 generated incidents | crew | crew |
+| `lab/`, `site/`, `.github/` | crew | crew |
+| `tests/` (guard tests and earlier tests) | crew | crew |
+| Case study sections "What I learned" and "What I would change" | not written yet | Kaya |
+
+This table changes as each rewrite lands.
 
 Requires Python 3.12 or later. MIT licensed.

@@ -43,6 +43,11 @@ def validate() -> list[str]:
                 two_fault += 1
     if not 3 <= two_fault <= 5:
         problems.append(f"two-fault incidents: expected 3 to 5, found {two_fault}")
+    # incidents/work is optional: hand-written incidents, any number, any mix of one or two faults.
+    work = INCIDENTS / "work"
+    if work.is_dir():
+        for d in sorted(p for p in work.iterdir() if p.is_dir()):
+            problems += _incident(d, "work")
     return problems
 
 
@@ -67,7 +72,7 @@ def _incident(d: Path, split: str) -> list[str]:
             p.append(f"{name}: alert missing webhook fields")
     grouped = [fp for g in truth["groups"] for fp in g["alerts"]]
     unrelated = truth["unrelated_alerts"]
-    if not 1 <= len(unrelated) <= 4:
+    if split != "work" and not 1 <= len(unrelated) <= 4:
         p.append(f"{name}: expected 1 to 4 unrelated alerts, found {len(unrelated)}")
     if sorted(grouped + unrelated) != sorted(fps):
         p.append(f"{name}: truth does not account for every alert exactly once")
