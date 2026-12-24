@@ -162,7 +162,7 @@ guard tests, step guides and review. Until a piece is rewritten, the crew wrote 
 
 | Piece | Author now | Planned author |
 |---|---|---|
-| `triage/ticket.py` (Ticket, Evidence) | Kaya (round 1, in progress) | Kaya |
+| `triage/ticket.py` (Ticket, Evidence) | Kaya with Claude (round 1) | Kaya |
 | `triage/tools.py` (four tools) | Kaya (round 1, in progress) | Kaya |
 | Hand-written incidents in `incidents/work/` | none yet | Kaya |
 | `triage/baseline.py` (rule baseline) | crew | Kaya |

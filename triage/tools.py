@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import math
 import re
 from datetime import datetime, timezone
 from pathlib import Path
@@ -37,7 +38,16 @@ class Toolbox:
         Returns {"matches": [{"file": ..., "line": ...}], "total_matches": number, "files": LOG_FILES},
         or {"error": ..., "files": LOG_FILES} when the file filter matches no log file.
         """
-        return {"matches": [], "total_matches": 0, "files": LOG_FILES}
+        files = [f for f in LOG_FILES if file is None or file in f]
+        if not files:
+            return {"error": f"unknown file {file}", "files": LOG_FILES}
+        try:
+            pattern = re.compile(query, re.IGNORECASE)
+        except re.error:  # not a valid regex, so search for it as plain text
+            pattern = re.compile(re.escape(query), re.IGNORECASE)
+        hits = [{"file": f, "line": line}
+                for f in files for line in self.incident.log_lines(f) if pattern.search(line)]
+        return {"matches": hits[:MAX_LINES], "total_matches": len(hits), "files": LOG_FILES}
 
     def _series(self) -> list[dict]:
         return json.loads((self.incident.path / "metrics.json").read_text(encoding="utf-8"))["series"]
@@ -47,21 +57,51 @@ class Toolbox:
 
         Returns {"available": [...]}, {"series": [...]}, or {"error": ..., "available": [...]}.
         """
-        return {"available": []}
+        series = self._series()
+        if not name:
+            labelled = {s["metric"] + json.dumps(s["labels"], sort_keys=True) for s in series}
+            return {"available": sorted(labelled)}
+        picked = [s for s in series
+                  if name.lower() in s["metric"].lower()
+                  and (instance is None or instance.lower() in json.dumps(s["labels"]).lower())]
+        if not picked:
+            return {"error": f"no metric matching {name}", "available": sorted({s["metric"] for s in series})}
+        return {"series": [self._summary(s) for s in picked]}
+
+    @staticmethod
+    def _summary(series: dict) -> dict:
+        """One series with at most MAX_POINTS readable points, and the min and max of all of them."""
+        values = series["values"]
+        step = max(1, math.ceil(len(values) / MAX_POINTS))
+        points = [[datetime.fromtimestamp(t, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), v]
+                  for t, v in values[::step]]
+        numbers = [v for _, v in values]
+        return {"metric": series["metric"], "labels": series["labels"], "points": points,
+                "min": min(numbers), "max": max(numbers)}
 
     def recent_changes(self, service: str | None = None) -> dict:
         """List the recent deploys and configuration changes, optionally for one service.
 
         Returns {"changes": [...]}.
         """
-        return {"changes": []}
+        changes = json.loads((self.incident.path / "changes.json").read_text(encoding="utf-8"))
+        if service:
+            changes = [c for c in changes if service.lower() in c["service"].lower()]
+        return {"changes": changes}
 
     def read_runbook(self, topic: str | None = None) -> dict:
         """Without a topic, list the runbook topics. With one, return that runbook's text.
 
         Returns {"topics": [...]}, {"topic": ..., "text": ...}, or {"error": ..., "topics": [...]}.
         """
-        return {"topics": []}
+        topics = sorted(p.stem for p in self.runbooks.glob("*.md"))
+        if not topic:
+            return {"topics": topics}
+        wanted = topic.lower().strip().replace(" ", "-")
+        if wanted not in topics:
+            close = [t for t in topics if wanted in t or t in wanted]
+            return {"error": f"no runbook {topic}", "topics": close or topics}
+        return {"topic": wanted, "text": (self.runbooks / f"{wanted}.md").read_text(encoding="utf-8")}
 
 
 CAUSE_ENUM = [
