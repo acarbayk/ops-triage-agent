@@ -16,25 +16,14 @@ CAUSES: tuple[str, ...] = Cause.__args__  # type: ignore[attr-defined]
 
 
 class Evidence(BaseModel):
-    file: str
-    line: str = Field(min_length=1)
+    """One log line that backs up the cause: the file it came from and the line, copied exactly.
+
+    Round 1, step 1 (Kaya writes the fields). See docs/ticket-template.md.
+    """
 
 
 class Ticket(BaseModel):
-    title: str = Field(min_length=1, max_length=80)
-    severity: Literal["P1", "P2", "P3", "P4"]
-    services: list[str] = Field(min_length=1)
-    start_time: datetime
-    alerts: list[str] = Field(min_length=1)
-    cause: Cause
-    cause_summary: str = Field(min_length=1)
-    confidence: float = Field(ge=0, le=1)
-    evidence: list[Evidence] = Field(min_length=1)
-    next_steps: list[str] = Field(min_length=1, max_length=5)
+    """The ticket the agent files for one group of related alerts.
 
-    @field_validator("title")
-    @classmethod
-    def one_line(cls, v: str) -> str:
-        if "\n" in v:
-            raise ValueError("title must be one line")
-        return v
+    Round 1, step 2 (Kaya writes the fields and the one-line title rule). See docs/ticket-template.md.
+    """
