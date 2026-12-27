@@ -156,25 +156,6 @@ saved runs through `run_agent` with a scripted model, a re-score of the 45 test 
 rule baseline against `eval/results.json`, every saved `submit_ticket` argument through `Ticket`,
 and `triage.cli.main` for `run`, `baseline` and `eval`.
 
-## Who wrote what
-
-Plan B: Kaya Acarbay writes the pieces marked "Kaya" below, in rounds, with the crew writing the
-guard tests, step guides and review. Until a piece is rewritten, the crew wrote it.
-
-| Piece | Author now | Planned author |
-|---|---|---|
-| `triage/ticket.py` (Ticket, Evidence) | Kaya with Claude (round 1) | Kaya |
-| `triage/tools.py` (four tools) | Kaya (round 1) | Kaya |
-| Hand-written incidents in `incidents/work/` | crew (written at the captain's request; work-01 severity and timing fixes also by the crew; Kaya reviews) | Kaya |
-| `triage/baseline.py` (rule baseline) | Kaya (round 3; stub until written) | Kaya |
-| `triage/scoring.py` (scorer) | Kaya (round 3; stub until written) | Kaya |
-| `triage/cli.py` (command line) | crew | Kaya |
-| `triage/agent.py` (agent loop, `run_agent`, `_submit`) | crew | Kaya |
-| `triage/prompt.py`, `triage/incident.py`, `triage/evaluate.py` | crew | crew |
-| `tools/validate_incidents.py`, `tools/make_metrics.py`, other `tools/` | crew | crew |
-| `tools/generate_incidents.py` and the 25 generated incidents | crew | crew |
-| `lab/`, `site/`, `.github/` | crew | crew |
-| `tests/` (guard tests and earlier tests) | crew | crew |
 | Case study sections "What I learned" and "What I would change" | not written yet | Kaya |
 
 This table changes as each rewrite lands.
