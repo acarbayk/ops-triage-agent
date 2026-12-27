@@ -3,7 +3,8 @@ name = "ops-triage-agent"
 version = "0.1.0"
 description = "An agent that triages Prometheus Alertmanager alerts into tickets, with an evaluation set of sample incidents."
 readme = "README.md"
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.12"
 dependencies = ["pydantic>=2", "openai>=1.50"]
 
@@ -15,7 +16,7 @@ testpaths = ["tests"]
 pythonpath = ["."]
 
 [build-system]
-requires = ["setuptools>=69"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools]
