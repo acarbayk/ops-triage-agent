@@ -126,7 +126,8 @@ Two sources share one format:
 
 1. **Generated scenarios (the committed set).** `tools/generate_incidents.py` writes all 25
    incidents deterministically, modeled on public postmortem patterns, with realistic
-   log formats. Run `python tools/generate_incidents.py` to rebuild; the output is identical.
+   log formats. Run `python tools/generate_incidents.py` to rebuild `incidents/dev/` and
+   `incidents/test/`; the output is identical, and the hand-written `incidents/work/` is left alone.
 2. **Fault-injection lab (`lab/`).** A docker compose stack (nginx, a small Python shop
    API, PostgreSQL, Redis, Prometheus, Alertmanager) with one fault script per cause in
    `lab/faults/`. The workflow `.github/workflows/record-incidents.yml` injects each fault

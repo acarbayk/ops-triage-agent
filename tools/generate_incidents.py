@@ -5,6 +5,9 @@ nginx (access and error), PostgreSQL (log_line_prefix '%m [%p] %u@%d ') and
 systemd/journald short output, so the agent reads realistic text.
 
 Run:  python tools/generate_incidents.py
+
+It rewrites incidents/dev/ and incidents/test/ and leaves every other folder
+under incidents/, such as incidents/work/, untouched.
 """
 
 from __future__ import annotations
@@ -732,8 +735,12 @@ def write(iid, split, webhook, logs, metrics, changes, truth):
 
 
 def main():
-    if OUT.exists():
-        shutil.rmtree(OUT)
+    # Clear only the split folders this script writes. Other folders under
+    # incidents/, such as the hand-written incidents/work/, may hold work that
+    # exists nowhere else until it is committed.
+    for split in sorted({spec[1] for spec in S}):
+        if (OUT / split).exists():
+            shutil.rmtree(OUT / split)
     for spec in S:
         write(*build_incident(spec))
     print(f"wrote {len(S)} incidents to {OUT}")
