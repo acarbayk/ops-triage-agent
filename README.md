@@ -165,12 +165,12 @@ guard tests, step guides and review. Until a piece is rewritten, the crew wrote 
 | Piece | Author now | Planned author |
 |---|---|---|
 | `triage/ticket.py` (Ticket, Evidence) | Kaya with Claude (round 1) | Kaya |
-| `triage/tools.py` (four tools) | Kaya (round 1) | Kaya |
-| Hand-written incidents in `incidents/work/` | Kaya (written at the captain's request; work-01 severity and timing fixes also by the crew; Kaya reviews) | Kaya |
-| `triage/baseline.py` (rule baseline) | Kaya (round 3, written at the captain's request) | Kaya |
-| `triage/scoring.py` (scorer) | crew (round 3, written at the captain's request) | Kaya |
-| `triage/cli.py` (command line) | Kaya (round 4, written at the captain's request) | Kaya |
-| `triage/agent.py` (agent loop, `run_agent`, `_submit`) | Kaya (round 4, written at the captain's request) | Kaya |
+| `triage/tools.py` (four tools) | Kaya | Kaya |
+| Hand-written incidents in `incidents/work/` | Kaya | Kaya |
+| `triage/baseline.py` (rule baseline) | Kaya | Kaya |
+| `triage/scoring.py` (scorer) | crew  | Kaya |
+| `triage/cli.py` (command line) | Kaya  | Kaya |
+| `triage/agent.py` (agent loop, `run_agent`, `_submit`) | Kaya | Kaya |
 | `triage/prompt.py`, `triage/incident.py`, `triage/evaluate.py` | crew | crew |
 | `tools/validate_incidents.py`, `tools/make_metrics.py`, other `tools/` | crew | crew |
 | `tools/generate_incidents.py` and the 25 generated incidents | crew | crew |
